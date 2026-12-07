@@ -1,0 +1,13 @@
+reference vectors: ok
+add cat 17718013163177550631 193488125 [1, 6, 1] 0100001000
+add dog 14604957094952335593 193489663 [3, 6, 9] 0101001001
+query cat 17718013163177550631 193488125 [1, 6, 1] possibly present
+query dog 14604957094952335593 193489663 [3, 6, 9] possibly present
+query fox 15902916278065163150 193491858 [0, 8, 6] not present
+query sun 9399471027606505921 193506203 [1, 4, 7] not present
+query acb 16655379155269289421 193485995 [1, 6, 1] possibly present
+hand trace incl. acb false positive: ok
+non-ascii c3a9 775207407765167617 5866513
+non-ascii ff80616263 11765716754628327582 210894668490
+non-ascii values: ok
+baseline parity property (10000 random byte strings): lowest bits always equal

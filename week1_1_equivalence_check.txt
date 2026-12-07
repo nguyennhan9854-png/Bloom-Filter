@@ -1,0 +1,36 @@
+Week 1.1 equivalence check: Week 1 BloomFilter vs Week 1.1 optimized BloomFilter
+Date: 2026-12-07. OS: Linux 6.18.44-fc-v1252, Ubuntu 24.04.5 LTS. Compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 -O2.
+Method: the same driver program was compiled once against the Week 1 sources and once against the Week 1.1 sources.
+Data: DataGenerator(42), 50000 members inserted, all 100000 words queried.
+Each line: m, k, set-bit count, FNV-1a hash of the 100000-character string of query results.
+
+Week 1:
+250000 3 set=109854 q=92bc814cd6527192
+400000 5 set=179028 q=df931db11d8b4f5c
+500000 7 set=240359 q=9e41f61609ec0c6c
+800000 11 set=377647 q=4c8d35f2b5e7200e
+250007 3 set=112900 q=6a6277debbca9919
+400009 5 set=185668 q=fcd2f42b69e67634
+500009 7 set=251756 q=46f16e8bd0c2982b
+800011 11 set=397566 q=7d7299572a956d6d
+1 3 set=1 q=a8399317dc7e2105
+2 2 set=2 q=a8399317dc7e2105
+97 20 set=97 q=a8399317dc7e2105
+
+Week 1.1:
+250000 3 set=109854 q=92bc814cd6527192
+400000 5 set=179028 q=df931db11d8b4f5c
+500000 7 set=240359 q=9e41f61609ec0c6c
+800000 11 set=377647 q=4c8d35f2b5e7200e
+250007 3 set=112900 q=6a6277debbca9919
+400009 5 set=185668 q=fcd2f42b69e67634
+500009 7 set=251756 q=46f16e8bd0c2982b
+800011 11 set=397566 q=7d7299572a956d6d
+1 3 set=1 q=a8399317dc7e2105
+2 2 set=2 q=a8399317dc7e2105
+97 20 set=97 q=a8399317dc7e2105
+
+RESULT: identical for all 11 configurations.
+
+Hand-trace demo output (bloom_demo option 6) is byte-identical to the Week 1 saved output.
+DataGenerator(42).generate(50000, 50000) output is byte-identical to Week 1 (FNV-1a of all words: 2ee55e92ea65d866).

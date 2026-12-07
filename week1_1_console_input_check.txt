@@ -1,0 +1,158 @@
+Week 1.1 console input check (scripted stdin). Date 2026-12-07. OS: Linux 6.18.44-fc-v1252, Ubuntu 24.04.5 LTS.
+Input lines: abc | 9 | -1 | (empty) | 99999999999999999999 | 1 | 0 | 10 | 1000000000 | 0 | 65 | 3 | 2 | hello | 3 | hello | 3 | (empty) | 4 | 5 | 7 | 5 | 0
+
+
+========================================
+BLOOM FILTER - WEEK 1 DEMO
+Current: m = 10, k = 3
+========================================
+1. Configure Bloom Filter
+2. Insert an item
+3. Check membership
+4. Display bit array
+5. Display filter statistics
+6. Run hand-trace demonstration
+7. Reset Bloom Filter
+0. Exit
+========================================
+Choose an option:   Invalid input. Enter a whole number from 0 to 7.
+Choose an option:   Invalid input. Enter a whole number from 0 to 7.
+Choose an option:   Invalid input. Enter a whole number from 0 to 7.
+Choose an option:   Invalid input. Enter a whole number from 0 to 7.
+Choose an option:   Invalid input. Enter a whole number from 0 to 7.
+Choose an option:   Enter bit-array size m (1-100000000):   Invalid input. Enter a whole number from 1 to 100000000.
+  Enter bit-array size m (1-100000000):   Enter number of hash functions k (1-64):   Invalid input. Enter a whole number from 1 to 64.
+  Enter number of hash functions k (1-64):   Invalid input. Enter a whole number from 1 to 64.
+  Enter number of hash functions k (1-64):   Invalid input. Enter a whole number from 1 to 64.
+  Enter number of hash functions k (1-64):   New Bloom filter created with m = 10, k = 3. All bits are 0.
+
+========================================
+BLOOM FILTER - WEEK 1 DEMO
+Current: m = 10, k = 3
+========================================
+1. Configure Bloom Filter
+2. Insert an item
+3. Check membership
+4. Display bit array
+5. Display filter statistics
+6. Run hand-trace demonstration
+7. Reset Bloom Filter
+0. Exit
+========================================
+Choose an option:   Enter item to insert:   Inserted "hello" at indices [1, 2, 3]
+  Bits: 0111000000
+
+========================================
+BLOOM FILTER - WEEK 1 DEMO
+Current: m = 10, k = 3
+========================================
+1. Configure Bloom Filter
+2. Insert an item
+3. Check membership
+4. Display bit array
+5. Display filter statistics
+6. Run hand-trace demonstration
+7. Reset Bloom Filter
+0. Exit
+========================================
+Choose an option:   Enter item to check:   Indices [1, 2, 3]
+  Result: POSSIBLY PRESENT
+
+========================================
+BLOOM FILTER - WEEK 1 DEMO
+Current: m = 10, k = 3
+========================================
+1. Configure Bloom Filter
+2. Insert an item
+3. Check membership
+4. Display bit array
+5. Display filter statistics
+6. Run hand-trace demonstration
+7. Reset Bloom Filter
+0. Exit
+========================================
+Choose an option:   Enter item to check:   Indices [7, 8, 9]
+  Result: DEFINITELY NOT PRESENT
+
+========================================
+BLOOM FILTER - WEEK 1 DEMO
+Current: m = 10, k = 3
+========================================
+1. Configure Bloom Filter
+2. Insert an item
+3. Check membership
+4. Display bit array
+5. Display filter statistics
+6. Run hand-trace demonstration
+7. Reset Bloom Filter
+0. Exit
+========================================
+Choose an option:   Bits: 0111000000
+
+========================================
+BLOOM FILTER - WEEK 1 DEMO
+Current: m = 10, k = 3
+========================================
+1. Configure Bloom Filter
+2. Insert an item
+3. Check membership
+4. Display bit array
+5. Display filter statistics
+6. Run hand-trace demonstration
+7. Reset Bloom Filter
+0. Exit
+========================================
+Choose an option:   Bit-array size (m)    : 10
+  Hash functions (k)    : 3
+  Bits currently set    : 3
+  Fill ratio            : 0.3000
+  add() calls so far    : 1
+
+========================================
+BLOOM FILTER - WEEK 1 DEMO
+Current: m = 10, k = 3
+========================================
+1. Configure Bloom Filter
+2. Insert an item
+3. Check membership
+4. Display bit array
+5. Display filter statistics
+6. Run hand-trace demonstration
+7. Reset Bloom Filter
+0. Exit
+========================================
+Choose an option:   Filter reset. All bits are 0.
+
+========================================
+BLOOM FILTER - WEEK 1 DEMO
+Current: m = 10, k = 3
+========================================
+1. Configure Bloom Filter
+2. Insert an item
+3. Check membership
+4. Display bit array
+5. Display filter statistics
+6. Run hand-trace demonstration
+7. Reset Bloom Filter
+0. Exit
+========================================
+Choose an option:   Bit-array size (m)    : 10
+  Hash functions (k)    : 3
+  Bits currently set    : 0
+  Fill ratio            : 0.0000
+  add() calls so far    : 0
+
+========================================
+BLOOM FILTER - WEEK 1 DEMO
+Current: m = 10, k = 3
+========================================
+1. Configure Bloom Filter
+2. Insert an item
+3. Check membership
+4. Display bit array
+5. Display filter statistics
+6. Run hand-trace demonstration
+7. Reset Bloom Filter
+0. Exit
+========================================
+Choose an option: Goodbye.

@@ -1,0 +1,28 @@
+Week 1 Final EOF and sanitizer checks. Date: 2026-12-07. OS: Ubuntu 24.04.5 LTS (Linux 6.18.44-fc-v1252).
+
+### stdin: '1\n' then end of input
+Select an option: 
+End of input. Goodbye.
+exit code: 0
+
+### stdin: '2\nx\n1\n' then end of input
+Select an option: 
+End of input. Goodbye.
+exit code: 0
+
+### stdin: '8\n10\n' then end of input
+Select an option: 
+End of input. Goodbye.
+exit code: 0
+
+### stdin: '3\n' then end of input
+Select an option: 
+End of input. Goodbye.
+exit code: 0
+
+### stdin: '' then end of input
+Select an option: 
+End of input. Goodbye.
+exit code: 0
+
+### Full scripted session under ASan+UBSan: exit 0, sanitizer reports: 0

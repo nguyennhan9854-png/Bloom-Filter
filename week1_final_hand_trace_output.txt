@@ -1,0 +1,115 @@
+
+============================================
+                 BLOOM LAB
+      Probabilistic Data Structure
+============================================
+Bit array size : 10
+Hash count     : 3
+Hash strategy  : Standard (FNV-1a + DJB2)
+Set bits       : 0 / 10
+Fill ratio     : 0.00% [------------------------------]
+Insert calls   : 0
+============================================
+[1] Configure Bloom Filter
+[2] Insert Item
+[3] Check Membership
+[4] Visualize Bit Array
+[5] Filter Statistics
+[6] Hand-Trace Demonstration
+[7] Reset Filter
+[8] Membership Evaluation
+[0] Exit
+============================================
+Select an option: ========================================
+PART A: TOY HASH (for calculation by hand)
+  m = 10, k = 3
+  h1 = sum of ASCII codes
+  h2 = 1 + (ASCII code of first character mod 7)
+  index(i) = (h1 mod m + i * step) mod m, step = h2 mod m (0 -> 1)
+========================================
+  Initial bits     : 0000000000
+  add("cat"): h1 = 312, h2 = 2, indices = [2, 4, 6]
+    bits after insert: 0010101000
+  add("dog"): h1 = 314, h2 = 3, indices = [4, 7, 0]
+    bits after insert: 1010101100
+
+  Inserted: cat, dog
+  might_contain("cat"): h1 = 312, h2 = 2, indices = [2, 4, 6] -> POSSIBLY PRESENT
+  might_contain("dog"): h1 = 314, h2 = 3, indices = [4, 7, 0] -> POSSIBLY PRESENT
+  might_contain("fox"): h1 = 333, h2 = 5, indices = [3, 8, 3] -> DEFINITELY NOT PRESENT
+  might_contain("pig"): h1 = 320, h2 = 1, indices = [0, 1, 2] -> DEFINITELY NOT PRESENT
+  might_contain("sun"): h1 = 342, h2 = 4, indices = [2, 6, 0] -> POSSIBLY PRESENT
+  Note: "sun" was never inserted, so POSSIBLY PRESENT is a false positive.
+  Note: "fox" has step 5 and m = 10, so its indices repeat (3, 8, 3).
+
+========================================
+PART B: PRODUCTION HASH (FNV-1a 64 + DJB2 64)
+  m = 10, k = 3. Values checked with an independent script.
+========================================
+  Initial bits     : 0000000000
+  add("cat"): h1 = 17718013163177550631, h2 = 193488125, indices = [1, 6, 1]
+    bits after insert: 0100001000
+  add("dog"): h1 = 14604957094952335593, h2 = 193489663, indices = [3, 6, 9]
+    bits after insert: 0101001001
+
+  Inserted: cat, dog
+  might_contain("cat"): h1 = 17718013163177550631, h2 = 193488125, indices = [1, 6, 1] -> POSSIBLY PRESENT
+  might_contain("dog"): h1 = 14604957094952335593, h2 = 193489663, indices = [3, 6, 9] -> POSSIBLY PRESENT
+  might_contain("fox"): h1 = 15902916278065163150, h2 = 193491858, indices = [0, 8, 6] -> DEFINITELY NOT PRESENT
+  might_contain("sun"): h1 = 9399471027606505921, h2 = 193506203, indices = [1, 4, 7] -> DEFINITELY NOT PRESENT
+  might_contain("acb"): h1 = 16655379155269289421, h2 = 193485995, indices = [1, 6, 1] -> POSSIBLY PRESENT
+  Note: "acb" was never inserted, so POSSIBLY PRESENT is a false positive.
+  Note: "cat" has step 5 and m = 10, so it uses only 2 distinct bits (1, 6).
+========================================
+
+========================================
+PART C: TOY HASH, m = 11, k = 3 (student verification)
+  Insert: ant, bee. Query: ant, bee, atn, fox.
+========================================
+  Initial bits     : 00000000000
+  add("ant")
+    ASCII          : a=97 n=110 t=116
+    h1, h2         : 323, 7
+    start, step    : 4, 7
+    indices        : [4, 0, 7]
+    bits after     : 10001001000
+  add("bee")
+    ASCII          : b=98 e=101 e=101
+    h1, h2         : 300, 1
+    start, step    : 3, 1
+    indices        : [3, 4, 5]
+    bits after     : 10011101000
+
+  query("ant"): indices [4, 0, 7], checked 3/3 -> POSSIBLY PRESENT | inserted: yes -> TRUE POSITIVE
+  query("bee"): indices [3, 4, 5], checked 3/3 -> POSSIBLY PRESENT | inserted: yes -> TRUE POSITIVE
+  query("atn"): indices [4, 0, 7], checked 3/3 -> POSSIBLY PRESENT | inserted: no -> FALSE POSITIVE
+  query("fox"): indices [3, 8, 2], checked 2/3 -> DEFINITELY NOT PRESENT | inserted: no -> TRUE NEGATIVE
+
+  TP = 2, TN = 1, FP = 1, FN = 0
+  FPR = FP / (FP + TN) = 1 / 2 = 50.00%
+  Note: "atn" has the same letters and first letter as "ant", so the toy hash gives
+        identical h1 and h2. This is a hash collision, not a filter error.
+========================================
+
+============================================
+                 BLOOM LAB
+      Probabilistic Data Structure
+============================================
+Bit array size : 10
+Hash count     : 3
+Hash strategy  : Standard (FNV-1a + DJB2)
+Set bits       : 0 / 10
+Fill ratio     : 0.00% [------------------------------]
+Insert calls   : 0
+============================================
+[1] Configure Bloom Filter
+[2] Insert Item
+[3] Check Membership
+[4] Visualize Bit Array
+[5] Filter Statistics
+[6] Hand-Trace Demonstration
+[7] Reset Filter
+[8] Membership Evaluation
+[0] Exit
+============================================
+Select an option: Goodbye.

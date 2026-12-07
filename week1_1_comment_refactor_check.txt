@@ -1,0 +1,782 @@
+Week 1.1 comment refactoring check
+Date: 2026-12-07. OS: Ubuntu 24.04.5 LTS (Linux 6.18.44-fc-v1252). Compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, C++17.
+Windows: not run.
+
+1. Object files (g++ -std=c++17 -O2, no debug info), before vs after:
+   BloomFilter.cpp.o: f899de448af4ef1834b16d36a5fb96f1 -> f899de448af4ef1834b16d36a5fb96f1  identical
+   DataGenerator.cpp.o: 956c0efe315a156213b3e3722c108206 -> 956c0efe315a156213b3e3722c108206  identical
+   HashFunctions.cpp.o: 307af56e0ca479839870453b0e9856a8 -> 307af56e0ca479839870453b0e9856a8  identical
+   hash_diagnostic.cpp.o: c2c198e34c7f9a8c64b39b75a3e963b3 -> c2c198e34c7f9a8c64b39b75a3e963b3  identical
+   main.cpp.o: 92510e3eb4c8cf534d36e4823728b649 -> 92510e3eb4c8cf534d36e4823728b649  identical
+   test_bloom.cpp.o: 1a677541591c4b6c89b53bb9652c449f -> 1a677541591c4b6c89b53bb9652c449f  identical
+
+2. Code with all comments stripped (g++ -fpreprocessed -E), whitespace-normalized:
+   identical for all 9 source files (3 headers, 4 src, test, diagnostic).
+
+3. Clean CMake Release build: 0 warnings. bloom_tests: 41/41 PASS, exit 0. CTest: 100% passed.
+4. Test output, hand-trace output, diagnostic output and scripted console session are byte-identical to the saved Week 1.1 results.
+5. ASan/UBSan build of bloom_tests: 41/41 PASS, no reports. independent_hashes.py: all assertions pass.
+
+Comment lines (lines containing //), before -> after:
+   include/BloomFilter.h: 38 -> 17
+   include/DataGenerator.h: 27 -> 12
+   include/HashFunctions.h: 34 -> 14
+   src/BloomFilter.cpp: 30 -> 16
+   src/DataGenerator.cpp: 32 -> 21
+   src/HashFunctions.cpp: 5 -> 9
+   src/main.cpp: 22 -> 19
+   tests/test_bloom.cpp: 19 -> 17
+   tools/hash_diagnostic.cpp: 11 -> 7
+
+Full diff of the source changes:
+
+diff --git a/include/BloomFilter.h b/include/BloomFilter.h
+index 18bbd4b..6264bb5 100644
+--- a/include/BloomFilter.h
++++ b/include/BloomFilter.h
+@@ -1,17 +1,6 @@
+ // BloomFilter.h
+-// A standard Bloom filter for strings.
+-//
+-//  - m bits, all 0 at the start.
+-//  - k hash positions per item, made with double hashing from two base
+-//    hashes h1 and h2:
+-//        start = h1 mod m
+-//        step  = h2 mod m, and if step == 0 then step = 1
+-//        index(i) = (start + i * step) mod m,   i = 0 .. k-1
+-//    When step is not adjusted, this equals (h1 + i * h2) mod m.
+-//    When step was 0 and is replaced by 1, it does NOT equal that formula.
+-//  - add() sets the k bits to 1.
+-//  - might_contain() returns false if any of the k bits is 0
+-//    ("definitely not present"), and true otherwise ("possibly present").
++// Standard Bloom filter for strings: m bits, k positions per item (double hashing).
++// A positive answer means "possibly present"; a negative answer is always correct.
+ 
+ #ifndef BLOOM_BLOOM_FILTER_H
+ #define BLOOM_BLOOM_FILTER_H
+@@ -26,41 +15,35 @@ namespace bloom {
+ 
+ class BloomFilter {
+ public:
+-    // Largest bit array that getBitArrayString() will print.
++    // Larger bit arrays are not printed.
+     static constexpr std::size_t kMaxDisplayBits = 128;
+ 
+-    // Throws std::invalid_argument if m == 0, k == 0, m is too large for the
+-    // overflow-safe index calculation, or hasher is null.
++    // Throws std::invalid_argument for m == 0, k == 0, m > SIZE_MAX / 2 or a null hasher.
+     BloomFilter(std::size_t m, std::size_t k,
+                 BaseHasher hasher = &productionBaseHashes);
+ 
+-    // Core operations. Both hash the item once and use O(1) extra memory.
+     void add(const std::string& item);
+     bool might_contain(const std::string& item) const;
+ 
+-    // Set every bit back to 0.
+     void clear();
+ 
+-    // Inspection (read-only). None of these give write access to the bits.
+-    std::size_t getBitArraySize() const;   // m
+-    std::size_t getHashCount() const;      // k
+-    std::size_t getSetBitCount() const;    // number of bits equal to 1
+-    double getFillRatio() const;           // set bits / m
+-    std::size_t getInsertCount() const;    // number of add() calls
++    // Read-only inspection; no access to modify the bits.
++    std::size_t getBitArraySize() const;
++    std::size_t getHashCount() const;
++    std::size_t getSetBitCount() const;
++    double getFillRatio() const;
++    std::size_t getInsertCount() const;    // includes duplicate insertions
+     BaseHashes getBaseHashes(const std::string& item) const;
+ 
+-    // All k indices as a vector. For debugging, display and tests only.
+-    // add() and might_contain() do not call this (it allocates O(k) memory).
++    // Debug and test helper; allocates O(k), so add() and might_contain() do not use it.
+     std::vector<std::size_t> getHashIndices(const std::string& item) const;
+ 
+-    // Bits as a string of '0' and '1', bit 0 first.
+-    // Throws std::length_error if m > kMaxDisplayBits.
++    // Bit 0 first. Throws std::length_error if m > kMaxDisplayBits.
+     std::string getBitArrayString() const;
+ 
+ private:
+-    // First index and step of an item's index sequence.
+-    // This is the single place where double hashing is set up, so add(),
+-    // might_contain() and getHashIndices() always agree.
++    // Start position and step of the double-hashing sequence.
++    // Shared by all operations so they always generate the same positions.
+     struct ProbeSequence {
+         std::size_t start;
+         std::size_t step;
+@@ -70,8 +53,8 @@ private:
+     std::size_t bitCount_;      // m
+     std::size_t hashCount_;     // k
+     BaseHasher hasher_;
+-    std::vector<bool> bits_;    // packed: about 1 bit of memory per entry
+-    std::size_t setBitCount_;   // kept up to date by add() and clear()
++    std::vector<bool> bits_;    // packed bit array
++    std::size_t setBitCount_;   // bits equal to 1, kept by add() and clear()
+     std::size_t insertCount_;
+ };
+ 
+diff --git a/include/DataGenerator.h b/include/DataGenerator.h
+index 8766d62..fba9e1b 100644
+--- a/include/DataGenerator.h
++++ b/include/DataGenerator.h
+@@ -1,16 +1,6 @@
+ // DataGenerator.h
+-// Makes reproducible test data: a set of member strings and a set of
+-// non-member strings with zero overlap.
+-//
+-// Week 1: verified with small sizes only.
+-// Week 2: will be used for the 50,000 + 50,000 experiment.
+-//
+-// Practical limits (documented in docs/Week1_Review.md):
+-//  - word length 1..kMaxWordLength
+-//  - at most kMaxTotalWords words per call (memory)
+-//  - a request that needs more than half of all possible words uses full
+-//    enumeration, which is allowed only when there are at most
+-//    kMaxEnumeratedWords possible words
++// Reproducible lowercase word sets: distinct members and disjoint non-members.
++// Practical limits are documented in docs/Week1_Review.md.
+ 
+ #ifndef BLOOM_DATA_GENERATOR_H
+ #define BLOOM_DATA_GENERATOR_H
+@@ -30,26 +20,21 @@ struct Dataset {
+ class DataGenerator {
+ public:
+     static constexpr std::size_t kMaxWordLength = 64;
+-    static constexpr std::size_t kMaxTotalWords = 10000000;       // 10 million
+-    static constexpr std::size_t kMaxEnumeratedWords = 2000000;   // 2 million
++    static constexpr std::size_t kMaxTotalWords = 10000000;       // memory limit per call
++    static constexpr std::size_t kMaxEnumeratedWords = 2000000;   // limit for dense requests
+ 
+-    // Random lowercase words with length in [minLength, maxLength].
+     // Throws std::invalid_argument unless 1 <= minLength <= maxLength <= 64.
+     DataGenerator(std::uint64_t seed, std::size_t minLength = 5,
+                   std::size_t maxLength = 10);
+ 
+-    // memberCount distinct members and nonMemberCount distinct non-members.
+-    // No string appears in both lists. Same seed gives the same data.
+-    // Throws std::invalid_argument if the request is impossible (more words
+-    // than exist), overflows, or exceeds the practical limits above.
++    // Same seed gives the same data. Throws std::invalid_argument for impossible,
++    // overflowing or over-limit requests.
+     Dataset generate(std::size_t memberCount, std::size_t nonMemberCount) const;
+ 
+-    // Number of distinct lowercase words with length in [minLength, maxLength].
+-    // Saturates (stops growing) at a very large value instead of overflowing.
++    // Saturates instead of overflowing for long word lengths.
+     std::uint64_t possibleWordCount() const;
+ 
+-    // Returns true if all strings in each list are distinct and the two
+-    // lists share no string.
++    // True if both lists are duplicate-free and disjoint.
+     static bool isValidDataset(const Dataset& data);
+ 
+ private:
+diff --git a/include/HashFunctions.h b/include/HashFunctions.h
+index 13e70f9..60003d5 100644
+--- a/include/HashFunctions.h
++++ b/include/HashFunctions.h
+@@ -1,9 +1,5 @@
+ // HashFunctions.h
+-// Base hash functions used by the Bloom filter.
+-//
+-// The Bloom filter needs k hash positions per item. We do NOT write k
+-// different hash functions. We compute two base hashes (h1, h2) and derive
+-// k positions from them with double hashing (see BloomFilter.cpp).
++// Two base hashes (h1, h2) per item; BloomFilter derives k positions by double hashing.
+ 
+ #ifndef BLOOM_HASH_FUNCTIONS_H
+ #define BLOOM_HASH_FUNCTIONS_H
+@@ -13,49 +9,33 @@
+ 
+ namespace bloom {
+ 
+-// A pair of base hash values for one item.
+ struct BaseHashes {
+     std::uint64_t h1;
+     std::uint64_t h2;
+ };
+ 
+-// A function that turns a string into two base hashes.
+-// Using a plain function pointer keeps the design simple. It lets the
+-// hand-trace demo plug in a toy hash without changing the BloomFilter class.
++// Function pointer lets the filter switch hash strategy (baseline, mixed, toy).
+ using BaseHasher = BaseHashes (*)(const std::string&);
+ 
+-// FNV-1a, 64-bit version.
+-// Start with the offset basis. For each byte: XOR the byte, then multiply
+-// by the FNV prime. All arithmetic is unsigned 64-bit, so overflow wraps
+-// around modulo 2^64. This is well-defined behavior in C++.
++// FNV-1a 64-bit (Fowler-Noll-Vo): XOR each byte, then multiply by the FNV prime.
+ std::uint64_t fnv1a64(const std::string& text);
+ 
+-// DJB2 (Daniel J. Bernstein), stored in 64 bits.
+-// Start with 5381. For each byte: hash = hash * 33 + byte.
+-// Unsigned 64-bit wrap-around is used on overflow.
++// DJB2 (Daniel J. Bernstein) in 64 bits: hash = hash * 33 + byte, starting at 5381.
+ std::uint64_t djb2_64(const std::string& text);
+ 
+-// Production base hashes (Week 1 baseline): h1 = FNV-1a, h2 = DJB2.
+-// This is the default and is kept unchanged as a reproducible baseline.
+-// Known weakness: the lowest bit of h1 always equals the lowest bit of h2
+-// (see docs/Hash_Quality_Review.md). This matters when m is even.
++// Week 1 baseline and default: h1 = FNV-1a, h2 = DJB2.
++// Known correlation: the lowest bits of h1 and h2 are always equal,
++// which skews positions when m is even (see docs/Hash_Quality_Review.md).
+ BaseHashes productionBaseHashes(const std::string& text);
+ 
+-// 64-bit finalizer from MurmurHash3 (fmix64). Spreads every input bit over
+-// all output bits. It is a bijection, so different inputs stay different.
++// MurmurHash3 fmix64 finalizer (Austin Appleby, public domain); a bijection on 64-bit values.
+ std::uint64_t mix64(std::uint64_t value);
+ 
+-// Experimental alternative, NOT the default:
+-//   h1 = mix64(FNV-1a), h2 = mix64(DJB2)
+-// Mixing removes the parity link between h1 and h2. It is evaluated in the
+-// diagnostic tool only. Week 2 will decide whether to use it.
++// Experimental, not the default: mix64 applied to both baseline hashes.
+ BaseHashes mixedBaseHashes(const std::string& text);
+ 
+-// Toy base hashes. ONLY for the small hand-trace demonstration.
+-// They are easy to compute on paper but have very poor distribution.
+-//   h1 = sum of the byte values of all characters
+-//   h2 = 1 + (byte value of the first character mod 7)   (1 for empty text)
+-// Never use these for experiments.
++// Simple hashes for manual hand-trace verification only; poor distribution.
++// h1 = sum of byte values, h2 = 1 + (first byte mod 7), or 1 for an empty string.
+ BaseHashes toyBaseHashes(const std::string& text);
+ 
+ }  // namespace bloom
+diff --git a/src/BloomFilter.cpp b/src/BloomFilter.cpp
+index 43c7906..662e000 100644
+--- a/src/BloomFilter.cpp
++++ b/src/BloomFilter.cpp
+@@ -8,9 +8,7 @@
+ namespace bloom {
+ 
+ namespace {
+-// Index calculation keeps every value below m and adds two such values.
+-// To make sure (index + step) never overflows a size_t, m must be at most
+-// half of the largest size_t value.
++// index + step must not overflow size_t; both are below m.
+ constexpr std::size_t kMaxBitCount = std::numeric_limits<std::size_t>::max() / 2;
+ }  // namespace
+ 
+@@ -33,41 +31,28 @@ BloomFilter::BloomFilter(std::size_t m, std::size_t k, BaseHasher hasher)
+     if (hasher == nullptr) {
+         throw std::invalid_argument("Hash function must not be null.");
+     }
+-    bits_.assign(m, false);  // checked before allocating
++    bits_.assign(m, false);  // allocate only after validation
+ }
+ 
+ BaseHashes BloomFilter::getBaseHashes(const std::string& item) const {
+     return hasher_(item);
+ }
+ 
+-// Double hashing set-up (hashes the item exactly once):
+-//   start = h1 mod m
+-//   step  = h2 mod m, replaced by 1 if it is 0
+-// The indices are then start, start + step, start + 2*step, ... (mod m).
+-// Each next index is (index + step) mod m. Both values are below m and
+-// m <= SIZE_MAX / 2, so the addition never overflows. The large product
+-// i * h2 is never computed.
+-//
+-// Why step 0 is replaced: with step 0 all k indices would be the same bit.
+-// Note: after this replacement the indices are (start + i) mod m, which is
+-// not the same as (h1 + i * h2) mod m.
+-//
+-// Repeated indices: the sequence repeats after m / gcd(step, m) values.
+-// If k is larger than that period, one item uses fewer than k distinct bits.
+-// A prime m gives gcd = 1 for every step in 1..m-1, so the period is m and
+-// the k indices are distinct whenever k <= m. This does not make the
+-// indices independent random positions.
++// Double hashing: index(i) = (start + i * step) mod m, from one hash call.
++// Positions repeat after m / gcd(step, m) steps; a prime m gives period m (distinct while k <= m).
+ BloomFilter::ProbeSequence BloomFilter::makeProbeSequence(const std::string& item) const {
+     const BaseHashes base = hasher_(item);
+     ProbeSequence sequence;
+     sequence.start = static_cast<std::size_t>(base.h1 % bitCount_);
+     sequence.step = static_cast<std::size_t>(base.h2 % bitCount_);
++    // Prevent a zero step; then the result differs from (h1 + i * h2) mod m.
+     if (sequence.step == 0) {
+         sequence.step = 1;
+     }
+     return sequence;
+ }
+ 
++// Time: O(L + k), space: O(k).
+ std::vector<std::size_t> BloomFilter::getHashIndices(const std::string& item) const {
+     const ProbeSequence sequence = makeProbeSequence(item);
+     std::vector<std::size_t> indices;
+@@ -80,32 +65,32 @@ std::vector<std::size_t> BloomFilter::getHashIndices(const std::string& item) co
+     return indices;
+ }
+ 
+-// O(L + k) time, O(1) extra memory: no vector of indices is built.
++// Time: O(L + k), auxiliary space: O(1).
+ void BloomFilter::add(const std::string& item) {
+     const ProbeSequence sequence = makeProbeSequence(item);
+     std::size_t index = sequence.start;
+     for (std::size_t i = 0; i < hashCount_; ++i) {
+         if (!bits_[index]) {
+             bits_[index] = true;
+-            ++setBitCount_;  // count only bits that change from 0 to 1
++            ++setBitCount_;  // count newly set bits only; duplicates change nothing
+         }
++        // Next position: add step instead of i * step to avoid overflow.
+         index = (index + sequence.step) % bitCount_;
+     }
+-    ++insertCount_;
++    ++insertCount_;  // count insertion attempts, including duplicates
+ }
+ 
+-// Worst case O(L + k), best case O(L + 1): stops generating indices at the
+-// first 0 bit. Hashing the string (O(L)) is always paid. O(1) extra memory.
++// Best case: O(L + 1), worst case: O(L + k), auxiliary space: O(1).
+ bool BloomFilter::might_contain(const std::string& item) const {
+     const ProbeSequence sequence = makeProbeSequence(item);
+     std::size_t index = sequence.start;
+     for (std::size_t i = 0; i < hashCount_; ++i) {
+         if (!bits_[index]) {
+-            return false;  // one 0 bit is enough: definitely not present
++            return false;  // early exit: a zero bit means the item is absent
+         }
+         index = (index + sequence.step) % bitCount_;
+     }
+-    return true;  // all k bits are 1: possibly present
++    return true;  // possibly present: may be a false positive
+ }
+ 
+ void BloomFilter::clear() {
+diff --git a/src/DataGenerator.cpp b/src/DataGenerator.cpp
+index 39219fe..951e994 100644
+--- a/src/DataGenerator.cpp
++++ b/src/DataGenerator.cpp
+@@ -12,7 +12,7 @@ namespace bloom {
+ 
+ namespace {
+ 
+-// Ceiling for saturating arithmetic. Far above any real request.
++// Saturation ceiling for the capacity count; far above any real request.
+ constexpr std::uint64_t kSaturation = std::numeric_limits<std::uint64_t>::max() / 2;
+ 
+ std::uint64_t saturatingAdd(std::uint64_t a, std::uint64_t b) {
+@@ -39,6 +39,7 @@ DataGenerator::DataGenerator(std::uint64_t seed, std::size_t minLength,
+     }
+ }
+ 
++// Sum of 26^len over all allowed lengths, with saturating arithmetic.
+ std::uint64_t DataGenerator::possibleWordCount() const {
+     std::uint64_t total = 0;
+     for (std::size_t len = minLength_; len <= maxLength_; ++len) {
+@@ -53,7 +54,7 @@ std::uint64_t DataGenerator::possibleWordCount() const {
+ 
+ Dataset DataGenerator::generate(std::size_t memberCount,
+                                 std::size_t nonMemberCount) const {
+-    // 1. Overflow-safe total.
++    // Prevent overflow in memberCount + nonMemberCount.
+     if (memberCount > std::numeric_limits<std::size_t>::max() - nonMemberCount) {
+         throw std::invalid_argument("memberCount + nonMemberCount overflows.");
+     }
+@@ -61,27 +62,24 @@ Dataset DataGenerator::generate(std::size_t memberCount,
+     if (needed == 0) {
+         return Dataset{};
+     }
+-    // 2. Practical memory limit.
+     if (needed > kMaxTotalWords) {
+         throw std::invalid_argument("Request exceeds the practical limit of 10 million words.");
+     }
+-    // 3. Impossible request: more distinct words than exist.
++    // Capacity validation: reject only truly impossible requests.
+     const std::uint64_t capacity = possibleWordCount();
+     if (static_cast<std::uint64_t>(needed) > capacity) {
+         throw std::invalid_argument("Not enough distinct words exist for these lengths.");
+     }
+-    // 4. Sparse request (at most half of all words): random generation.
+-    //    This is the same algorithm and random sequence as Week 1, so the
+-    //    same seed still gives the same data.
++    // Sparse request: random generation, same sequence as Week 1 for the same seed.
+     if (static_cast<std::uint64_t>(needed) <= capacity / 2) {
+         bool succeeded = false;
+         Dataset data = generateRandom(memberCount, nonMemberCount, succeeded);
+         if (succeeded) {
+             return data;
+         }
+-        // Very unlikely. Fall through to enumeration if it is small enough.
++        // Retry limit reached (very unlikely): fall back to enumeration if small enough.
+     }
+-    // 5. Dense request: enumerate every word, shuffle, take the first ones.
++    // Dense request: enumerate all words, then shuffle.
+     if (capacity > kMaxEnumeratedWords) {
+         throw std::invalid_argument(
+             "Request is too dense for practical generation (more than 2 million possible words).");
+@@ -92,19 +90,13 @@ Dataset DataGenerator::generate(std::size_t memberCount,
+ Dataset DataGenerator::generateRandom(std::size_t memberCount,
+                                       std::size_t nonMemberCount,
+                                       bool& succeeded) const {
+-    // std::mt19937_64 gives the same sequence on every compiler.
+-    // We avoid std::uniform_int_distribution because its output can differ
+-    // between standard libraries (MSVC vs GCC). The small bias of `% n`
+-    // does not matter for test data.
++    // Fixed seed for reproducible experiments. mt19937_64 is identical on all compilers;
++    // uniform_int_distribution is not, so plain % is used (its small bias is acceptable).
+     std::mt19937_64 rng(seed_);
+     const std::size_t lengthRange = maxLength_ - minLength_ + 1;
+     const std::size_t needed = memberCount + nonMemberCount;
+ 
+-    // Retry bound. Each draw picks a length uniformly, so a draw lands in the
+-    // largest length group with probability at least 1/64, and that group is
+-    // at most half used. So each draw succeeds with probability at least
+-    // about 1/128. 256 * needed attempts is a generous bound; reaching it
+-    // means something is wrong, and we stop instead of looping forever.
++    // Bounded retries instead of an endless loop; generous for requests up to half the capacity.
+     const std::uint64_t maxAttempts = 256ULL * needed + 1024ULL;
+     std::uint64_t attempts = 0;
+ 
+@@ -124,9 +116,7 @@ Dataset DataGenerator::generateRandom(std::size_t memberCount,
+     data.members.reserve(memberCount);
+     data.nonMembers.reserve(nonMemberCount);
+ 
+-    // A word is accepted only if it was never produced before. Because
+-    // members and non-members share the `used` set, the two lists can never
+-    // overlap.
++    // One shared "used" set keeps words unique and prevents member/non-member overlap.
+     while (data.members.size() < memberCount) {
+         if (++attempts > maxAttempts) {
+             succeeded = false;
+@@ -151,9 +141,9 @@ Dataset DataGenerator::generateRandom(std::size_t memberCount,
+     return data;
+ }
+ 
++// Dense datasets: list every word, shuffle with the seed, split into two disjoint parts.
+ Dataset DataGenerator::generateByEnumeration(std::size_t memberCount,
+                                              std::size_t nonMemberCount) const {
+-    // List every word (lengths minLength..maxLength, alphabetical order).
+     std::vector<std::string> all;
+     all.reserve(static_cast<std::size_t>(possibleWordCount()));
+     for (std::size_t len = minLength_; len <= maxLength_; ++len) {
+@@ -167,20 +157,19 @@ Dataset DataGenerator::generateByEnumeration(std::size_t memberCount,
+                 --pos;
+             }
+             if (pos == 0) {
+-                break;  // wrapped around: all words of this length done
++                break;  // all words of this length listed
+             }
+             ++word[pos - 1];
+         }
+     }
+ 
+-    // Fisher-Yates shuffle with a fixed seed (portable: only rng() and %).
++    // Fisher-Yates shuffle; uses only rng() and % so it is portable.
+     std::mt19937_64 rng(seed_);
+     for (std::size_t i = all.size(); i > 1; --i) {
+         const std::size_t j = static_cast<std::size_t>(rng() % i);
+         std::swap(all[i - 1], all[j]);
+     }
+ 
+-    // Distinct by construction; first part = members, next part = non-members.
+     Dataset data;
+     data.members.assign(all.begin(), all.begin() + static_cast<std::ptrdiff_t>(memberCount));
+     data.nonMembers.assign(all.begin() + static_cast<std::ptrdiff_t>(memberCount),
+diff --git a/src/HashFunctions.cpp b/src/HashFunctions.cpp
+index 4b68d24..5ef690f 100644
+--- a/src/HashFunctions.cpp
++++ b/src/HashFunctions.cpp
+@@ -4,22 +4,24 @@
+ 
+ namespace bloom {
+ 
++// Time: O(L).
+ std::uint64_t fnv1a64(const std::string& text) {
+-    const std::uint64_t kOffsetBasis = 14695981039346656037ULL;
++    const std::uint64_t kOffsetBasis = 14695981039346656037ULL;  // FNV-1a 64-bit constants
+     const std::uint64_t kPrime = 1099511628211ULL;
+ 
+     std::uint64_t hash = kOffsetBasis;
+-    for (unsigned char byte : text) {  // unsigned char: no negative bytes
++    for (unsigned char byte : text) {  // unsigned char: bytes above 127 stay positive
+         hash ^= byte;
+-        hash *= kPrime;  // wraps modulo 2^64 (defined for unsigned types)
++        hash *= kPrime;  // intentional unsigned overflow (wraps modulo 2^64)
+     }
+     return hash;
+ }
+ 
++// Time: O(L).
+ std::uint64_t djb2_64(const std::string& text) {
+     std::uint64_t hash = 5381ULL;
+     for (unsigned char byte : text) {
+-        hash = hash * 33ULL + byte;  // wraps modulo 2^64
++        hash = hash * 33ULL + byte;  // intentional unsigned overflow
+     }
+     return hash;
+ }
+@@ -28,6 +30,7 @@ BaseHashes productionBaseHashes(const std::string& text) {
+     return BaseHashes{fnv1a64(text), djb2_64(text)};
+ }
+ 
++// Mix the hash bits to improve distribution (MurmurHash3 fmix64 constants).
+ std::uint64_t mix64(std::uint64_t value) {
+     value ^= value >> 33;
+     value *= 0xff51afd7ed558ccdULL;
+diff --git a/src/main.cpp b/src/main.cpp
+index fa87246..99430aa 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -19,12 +19,10 @@ namespace {
+ 
+ const std::size_t kDefaultBits = 10;
+ const std::size_t kDefaultHashes = 3;
+-const std::size_t kMaxBitsInDemo = 100000000;  // 100 million bits (about 12 MB)
++const std::size_t kMaxBitsInDemo = 100000000;  // about 12 MB of bits
+ const std::size_t kMaxHashesInDemo = 64;
+ 
+-// ---------- input helpers ----------
+-
+-// Reads one line. Returns false on end of input (for example Ctrl+Z / Ctrl+D).
++// Returns false on end of input (Ctrl+Z / Ctrl+D).
+ bool readLine(const std::string& prompt, std::string& line) {
+     std::cout << prompt;
+     if (!std::getline(std::cin, line)) {
+@@ -43,7 +41,7 @@ std::string trim(const std::string& text) {
+     return text.substr(first, last - first + 1);
+ }
+ 
+-// Parses a whole line as a number in [minValue, maxValue].
++// Accept a whole line of digits only, within [minValue, maxValue].
+ bool parseNumber(const std::string& text, std::size_t minValue,
+                  std::size_t maxValue, std::size_t& value) {
+     const std::string cleaned = trim(text);
+@@ -52,11 +50,11 @@ bool parseNumber(const std::string& text, std::size_t minValue,
+     }
+     for (char c : cleaned) {
+         if (c < '0' || c > '9') {
+-            return false;  // rejects signs, letters, spaces inside
++            return false;  // reject signs, letters and inner spaces
+         }
+     }
+     if (cleaned.size() > 18) {
+-        return false;  // too long, would overflow
++        return false;  // too long: parsing could overflow
+     }
+     std::size_t parsed = 0;
+     std::istringstream stream(cleaned);
+@@ -68,7 +66,7 @@ bool parseNumber(const std::string& text, std::size_t minValue,
+     return true;
+ }
+ 
+-// Asks until a valid number is entered. Returns false on end of input.
++// Ask again until the input is valid; false on end of input.
+ bool askNumber(const std::string& prompt, std::size_t minValue,
+                std::size_t maxValue, std::size_t& value) {
+     std::string line;
+@@ -82,8 +80,6 @@ bool askNumber(const std::string& prompt, std::size_t minValue,
+     return false;
+ }
+ 
+-// ---------- printing helpers ----------
+-
+ void printLine() { std::cout << "========================================\n"; }
+ 
+ std::string indicesToString(const std::vector<std::size_t>& indices) {
+@@ -120,12 +116,10 @@ void printStatistics(const BloomFilter& filter) {
+ }
+ 
+ std::string membershipText(bool result) {
+-    // A positive Bloom filter answer is never "definitely present".
++    // A positive result does not guarantee membership.
+     return result ? "POSSIBLY PRESENT" : "DEFINITELY NOT PRESENT";
+ }
+ 
+-// ---------- hand-trace demonstration ----------
+-
+ void traceInsert(BloomFilter& filter, const std::string& word) {
+     const BaseHashes base = filter.getBaseHashes(word);
+     std::cout << "  add(\"" << word << "\"): h1 = " << base.h1 << ", h2 = " << base.h2
+@@ -142,6 +136,7 @@ void traceQuery(const BloomFilter& filter, const std::string& word) {
+               << " -> " << membershipText(filter.might_contain(word)) << "\n";
+ }
+ 
++// Fixed hand-trace example; expected values are listed in docs/Hand_Trace.md.
+ void runHandTrace() {
+     printLine();
+     std::cout << "PART A: TOY HASH (for calculation by hand)\n";
+@@ -158,9 +153,9 @@ void runHandTrace() {
+     std::cout << "\n  Inserted: cat, dog\n";
+     traceQuery(toy, "cat");  // member
+     traceQuery(toy, "dog");  // member
+-    traceQuery(toy, "fox");  // not inserted: true negative
+-    traceQuery(toy, "pig");  // not inserted: true negative
+-    traceQuery(toy, "sun");  // not inserted: FALSE POSITIVE
++    traceQuery(toy, "fox");  // true negative
++    traceQuery(toy, "pig");  // true negative
++    traceQuery(toy, "sun");  // false positive (never inserted)
+     std::cout << "  Note: \"sun\" was never inserted, so POSSIBLY PRESENT is a false positive.\n";
+     std::cout << "  Note: \"fox\" has step 5 and m = 10, so its indices repeat (3, 8, 3).\n";
+ 
+@@ -178,14 +173,12 @@ void runHandTrace() {
+     traceQuery(real, "dog");
+     traceQuery(real, "fox");  // true negative
+     traceQuery(real, "sun");  // true negative
+-    traceQuery(real, "acb");  // not inserted: FALSE POSITIVE
++    traceQuery(real, "acb");  // false positive (never inserted)
+     std::cout << "  Note: \"acb\" was never inserted, so POSSIBLY PRESENT is a false positive.\n";
+     std::cout << "  Note: \"cat\" has step 5 and m = 10, so it uses only 2 distinct bits (1, 6).\n";
+     printLine();
+ }
+ 
+-// ---------- menu actions ----------
+-
+ void configureFilter(std::unique_ptr<BloomFilter>& filter) {
+     std::size_t m = 0;
+     std::size_t k = 0;
+diff --git a/tests/test_bloom.cpp b/tests/test_bloom.cpp
+index ce704b9..cb1a8a2 100644
+--- a/tests/test_bloom.cpp
++++ b/tests/test_bloom.cpp
+@@ -1,14 +1,8 @@
+ // test_bloom.cpp
+-// Automated Week 1 tests. No external test library is needed.
+-//
+-// Each test prints: ID, name, description, expected, actual, PASS/FAIL.
++// Automated tests, no external library. Exit code 1 if any test fails.
+ // T01-T30: original Week 1 tests (unchanged). T31-T41: Week 1.1 regressions.
+-// The program returns exit code 1 if any test fails, 0 otherwise.
+-//
+-// Expected hash values for the production hash (FNV-1a 64 and DJB2 64) were
+-// computed by an independent Python script (verify/independent_hashes.py),
+-// not by this C++ code. FNV-1a values for "", "a", "foobar" are also the
+-// published reference test vectors.
++// Expected hash values come from tools/independent_hashes.py and the published
++// FNV-1a test vectors, not from this C++ code.
+ 
+ #include <cstdint>
+ #include <functional>
+@@ -58,11 +52,9 @@ Outcome check(bool condition, const std::string& expected, const std::string& ac
+     return Outcome{condition, expected, actual};
+ }
+ 
+-// A custom hasher whose h2 is a multiple of 10. Used to test the zero-step rule.
++// h2 is a multiple of 10, so step = 0 for m = 10 (zero-step rule).
+ BaseHashes zeroStepHasher(const std::string&) { return BaseHashes{3, 20}; }
+ 
+-// ---------------- test definitions ----------------
+-
+ std::vector<TestCase> buildTests() {
+     std::vector<TestCase> tests;
+ 
+@@ -133,6 +125,7 @@ std::vector<TestCase> buildTests() {
+                          std::to_string(found) + " of 10 found");
+         }});
+ 
++    // Inserted items must never return false.
+     tests.push_back({"T07", "No false negatives (small dataset)",
+         "Insert 1000 generated words (m = 10000, k = 4); all 1000 return true.",
+         [] {
+@@ -146,6 +139,7 @@ std::vector<TestCase> buildTests() {
+                          std::to_string(missing) + " false negatives");
+         }});
+ 
++    // Duplicate insertion must not change the bit array.
+     tests.push_back({"T08", "Duplicate insertion keeps bit pattern",
+         "add(\"same\") once vs 1000 times gives identical bits and set count.",
+         [] {
+@@ -294,6 +288,7 @@ std::vector<TestCase> buildTests() {
+             return check(ok, "setCount = ones, fill = ones/50", actual.str());
+         }});
+ 
++    // Saturated filter: every non-member becomes a false positive.
+     tests.push_back({"T20", "Very small bit array (m = 1)",
+         "With m = 1, after one insert the only bit is 1, so any query returns true.",
+         [] {
+@@ -329,6 +324,7 @@ std::vector<TestCase> buildTests() {
+                              f.getBitArrayString());
+         }});
+ 
++    // A non-member may produce a false positive.
+     tests.push_back({"T23", "Hand trace (toy): false positive",
+         "\"sun\" (never inserted) -> [2,6,0], all bits 1, so might_contain is true.",
+         [] {
+@@ -438,14 +434,13 @@ std::vector<TestCase> buildTests() {
+             std::size_t missing = 0, falsePositives = 0;
+             for (const auto& w : d.members) missing += f.might_contain(w) ? 0 : 1;
+             for (const auto& w : d.nonMembers) falsePositives += f.might_contain(w) ? 1 : 0;
+-            // Only the "no false negative" part is a hard requirement.
+-            // The false-positive count is reported, not forced to be 0.
++            // Inserted items must never return false; non-members may be false positives.
+             return check(missing == 0, "0 false negatives (false positives allowed)",
+                          std::to_string(missing) + " false negatives, " +
+                              std::to_string(falsePositives) + " of 200 non-members positive");
+         }});
+ 
+-    // ---------------- Week 1.1 regression tests ----------------
++    // Week 1.1 regression tests.
+ 
+     tests.push_back({"T31", "Null hasher is rejected",
+         "BloomFilter(10, 3, nullptr) must throw std::invalid_argument.",
+@@ -505,7 +500,7 @@ std::vector<TestCase> buildTests() {
+                 for (const auto& w : d.nonMembers) oneLetter = oneLetter && w.size() == 1;
+                 bool ok = d.members.size() == 13 && d.nonMembers.size() == 1 && oneLetter &&
+                           DataGenerator::isValidDataset(d);
+-                // Also: all 26 words (exactly full) must work, and be reproducible.
++                // Full capacity (26 of 26) must also work and be reproducible.
+                 Dataset full1 = DataGenerator(7, 1, 1).generate(20, 6);
+                 Dataset full2 = DataGenerator(7, 1, 1).generate(20, 6);
+                 bool fullOk = DataGenerator::isValidDataset(full1) &&
+@@ -557,6 +552,7 @@ std::vector<TestCase> buildTests() {
+                              ", small " + (smallOk ? "ok" : "WRONG"));
+         }});
+ 
++    // Optimized loops must match the index-list reference exactly.
+     tests.push_back({"T38", "Optimized add/query equal the index-list reference",
+         "For m in {10, 64, 97, 100, 128} and k in {1, 3, 7}: bits from add() equal bits set via getHashIndices(), and might_contain() equals the reference on 500 non-members.",
+         [] {
+@@ -601,6 +597,7 @@ std::vector<TestCase> buildTests() {
+                              (found ? "found" : "NOT found") + ", " + (inRange ? "in range" : "OUT of range"));
+         }});
+ 
++    // Documents a known baseline defect, not a desired hash property.
+     tests.push_back({"T40", "Baseline parity correlation (documented weakness)",
+         "Baseline only: lowest bit of FNV-1a equals lowest bit of DJB2 for 2000 generated words + edge strings. This documents a known defect, not a goal.",
+         [] {
+diff --git a/tools/hash_diagnostic.cpp b/tools/hash_diagnostic.cpp
+index 27b3348..7de2ac8 100644
+--- a/tools/hash_diagnostic.cpp
++++ b/tools/hash_diagnostic.cpp
+@@ -1,12 +1,7 @@
+ // hash_diagnostic.cpp
+-// Week 1.1 DIAGNOSTIC tool. This is NOT the official Week 2 benchmark.
+-//
+-// Purpose: independently reproduce the finding that the baseline hashes
+-// (FNV-1a 64 and DJB2 64) always have the same lowest bit, and measure how
+-// this affects the false-positive rate (FPR) for even and prime m.
+-//
+-// Data: DataGenerator(seed 42, lengths 5..10), 50,000 members, 50,000
+-// non-members, zero overlap. No timing is measured here.
++// Week 1.1 diagnostic, NOT the official Week 2 benchmark.
++// Reproduces the FNV-1a/DJB2 lowest-bit correlation and its effect on FPR for even and prime m.
++// Data: DataGenerator(seed 42, lengths 5..10), 50,000 members, 50,000 non-members. No timing.
+ 
+ #include <cmath>
+ #include <cstdint>
+@@ -28,6 +23,7 @@ struct Config {
+     std::size_t k;
+ };
+ 
++// Theoretical FPR: (1 - 1/m) form and exp form; both are approximations.
+ double theoryExact(double m, double k, double n) {
+     return std::pow(1.0 - std::pow(1.0 - 1.0 / m, k * n), k);
+ }
+@@ -75,7 +71,7 @@ void parityReport(const std::string& name, BaseHasher hasher,
+               << " of " << words.size() << "\n";
+ }
+ 
+-// Among member words, with m even: how many items have all k indices even?
++// With even m, the correlation forces many items onto even positions only.
+ void evenIndexReport(const Dataset& data, std::size_t m, std::size_t k) {
+     BloomFilter filter(m, k);
+     std::size_t allEven = 0, allSameParityAsStart = 0;

@@ -1,0 +1,276 @@
+Week 1.1 test run
+Date: 2026-12-07
+Compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, C++17, CMake Release build, -Wall -Wextra -Wpedantic (0 warnings)
+OS: Linux 6.18.44-fc-v1252, Ubuntu 24.04.5 LTS (cloud workspace)
+Windows: NOT run. Students must rerun on Windows.
+
+BLOOM FILTER - WEEK 1 AUTOMATED TESTS
+=====================================
+
+[T01] Constructor stores m and k
+  Description : BloomFilter(100, 4) reports m = 100, k = 4, 0 set bits.
+  Expected    : m=100 k=4 set=0
+  Actual      : m=100 k=4 set=0
+  Status      : PASS
+
+[T02] Invalid m = 0
+  Description : Constructor must throw std::invalid_argument when m = 0.
+  Expected    : invalid_argument thrown
+  Actual      : invalid_argument thrown
+  Status      : PASS
+
+[T03] Invalid k = 0
+  Description : Constructor must throw std::invalid_argument when k = 0.
+  Expected    : invalid_argument thrown
+  Actual      : invalid_argument thrown
+  Status      : PASS
+
+[T04] Empty Bloom filter
+  Description : New filter: 0 set bits, fill ratio 0, every query is false.
+  Expected    : set=0 fill=0 anyQueryTrue=false
+  Actual      : set=0 fill=0 anyQueryTrue=false
+  Status      : PASS
+
+[T05] Single inserted element
+  Description : After add("hello"), might_contain("hello") is true.
+  Expected    : true
+  Actual      : true
+  Status      : PASS
+
+[T06] Multiple inserted elements
+  Description : Insert 10 fixed words; all 10 queries return true.
+  Expected    : 10 of 10 found
+  Actual      : 10 of 10 found
+  Status      : PASS
+
+[T07] No false negatives (small dataset)
+  Description : Insert 1000 generated words (m = 10000, k = 4); all 1000 return true.
+  Expected    : 0 false negatives
+  Actual      : 0 false negatives
+  Status      : PASS
+
+[T08] Duplicate insertion keeps bit pattern
+  Description : add("same") once vs 1000 times gives identical bits and set count.
+  Expected    : identical bits
+  Actual      : identical bits
+  Status      : PASS
+
+[T09] Queries do not modify the filter
+  Description : 1000 might_contain() calls leave bits and set count unchanged.
+  Expected    : unchanged
+  Actual      : unchanged
+  Status      : PASS
+
+[T10] Empty string as an item
+  Description : The empty string can be added and is then found.
+  Expected    : found, set bits > 0
+  Actual      : found, set bits = 3
+  Status      : PASS
+
+[T11] Case-sensitive strings
+  Description : "Apple" and "apple" have different base hashes and different indices (m = 1009).
+  Expected    : different hashes and indices
+  Actual      : hashesDiffer=true indicesDiffer=true
+  Status      : PASS
+
+[T12] Deterministic hashing
+  Description : Same item gives the same indices on repeated calls and in two separate filters.
+  Expected    : same indices
+  Actual      : same indices
+  Status      : PASS
+
+[T13] FNV-1a reference values
+  Description : fnv1a64 of "", "a", "foobar" equals the published test vectors.
+  Expected    : cbf29ce484222325 af63dc4c8601ec8c 85944171f73967e8
+  Actual      : cbf29ce484222325 af63dc4c8601ec8c 85944171f73967e8
+  Status      : PASS
+
+[T14] DJB2 values computed by hand
+  Description : djb2("") = 5381, djb2("a") = 5381*33+97 = 177670, djb2("ab") = 177670*33+98 = 5863208.
+  Expected    : 5381 177670 5863208
+  Actual      : 5381 177670 5863208
+  Status      : PASS
+
+[T15] All indices within bounds
+  Description : For m in {1, 2, 7, 10, 64, 1009} and 500 words, every index is in [0, m-1].
+  Expected    : 0 out-of-range indices
+  Actual      : 0 out-of-range indices
+  Status      : PASS
+
+[T16] Exactly k indices
+  Description : getHashIndices returns k values for k = 1, 3, 7, 20.
+  Expected    : 1 3 7 20 
+  Actual      : 1 3 7 20 
+  Status      : PASS
+
+[T17] Double hashing formula
+  Description : Indices equal (h1 + i*h2) mod m computed directly with exact values (m = 1009, k = 5).
+  Expected    : [527, 220, 922, 615, 308]
+  Actual      : [527, 220, 922, 615, 308]
+  Status      : PASS
+
+[T18] Zero step is replaced by 1
+  Description : Hasher gives h1 = 3, h2 = 20, m = 10: step 20 mod 10 = 0 becomes 1, indices [3, 4, 5].
+  Expected    : [3, 4, 5]
+  Actual      : [3, 4, 5]
+  Status      : PASS
+
+[T19] Set bit count and fill ratio
+  Description : Set bit count equals the number of '1' in the bit string; fill = set / m.
+  Expected    : setCount = ones, fill = ones/50
+  Actual      : ones=9 setCount=9 fill=0.18
+  Status      : PASS
+
+[T20] Very small bit array (m = 1)
+  Description : With m = 1, after one insert the only bit is 1, so any query returns true.
+  Expected    : fill=1, query true (false positive)
+  Actual      : fill=1.000000, query true
+  Status      : PASS
+
+[T21] Full hash collision (toy hash)
+  Description : Toy hash: "abc" and "acb" have equal h1 and h2, so equal indices; adding one makes the other positive.
+  Expected    : same indices, acb possibly present
+  Actual      : sameIdx=true acbPositive=true
+  Status      : PASS
+
+[T22] Hand trace (toy): bit array
+  Description : Toy hash, m = 10, k = 3. cat -> [2,4,6], dog -> [4,7,0]. Expected bits 1010101100.
+  Expected    : indices ok, bits 1010101100
+  Actual      : indices ok, bits 1010101100
+  Status      : PASS
+
+[T23] Hand trace (toy): false positive
+  Description : "sun" (never inserted) -> [2,6,0], all bits 1, so might_contain is true.
+  Expected    : indices [2, 6, 0], true
+  Actual      : indices [2, 6, 0], true
+  Status      : PASS
+
+[T24] Hand trace (toy): true negatives
+  Description : "fox" -> [3,8,3] and "pig" -> [0,1,2] hit a 0 bit, so both are false.
+  Expected    : indices ok, fox false, pig false
+  Actual      : indices ok, fox false, pig false
+  Status      : PASS
+
+[T25] Production hash vs independent values
+  Description : m = 10, k = 3. Python gave cat [1,6,1], dog [3,6,9], bits 0101001001; acb is a false positive, fox is a true negative.
+  Expected    : base ok, indices ok, bits 0101001001, acb true, fox false
+  Actual      : base ok, indices ok, bits 0101001001, acb true, fox false
+  Status      : PASS
+
+[T26] clear() resets the filter
+  Description : After clear(): 0 set bits, 0 inserts, previous item no longer found.
+  Expected    : set=0 inserts=0 found=false
+  Actual      : set=0 inserts=0 found=false
+  Status      : PASS
+
+[T27] Large bit array is not printed
+  Description : getBitArrayString() throws std::length_error when m > 128.
+  Expected    : length_error thrown
+  Actual      : length_error thrown
+  Status      : PASS
+
+[T28] DataGenerator: sizes, distinct, no overlap
+  Description : generate(200, 300): 200 distinct members, 300 distinct non-members, zero overlap.
+  Expected    : 200 members, 300 non-members, valid=true
+  Actual      : 200 members, 300 non-members, valid=true
+  Status      : PASS
+
+[T29] DataGenerator: reproducible with seed
+  Description : Same seed gives identical data; a different seed gives different data.
+  Expected    : same seed equal, other seed different
+  Actual      : sameSeedEqual=true otherSeedDifferent=true
+  Status      : PASS
+
+[T30] Non-members are not all assumed negative
+  Description : m = 64, k = 3, 40 members, 200 non-members. Counts positives honestly; members must all be found.
+  Expected    : 0 false negatives (false positives allowed)
+  Actual      : 0 false negatives, 109 of 200 non-members positive
+  Status      : PASS
+
+[T31] Null hasher is rejected
+  Description : BloomFilter(10, 3, nullptr) must throw std::invalid_argument.
+  Expected    : invalid_argument thrown
+  Actual      : invalid_argument thrown
+  Status      : PASS
+
+[T32] Excessively large m is rejected
+  Description : m = SIZE_MAX/2 + 1 must throw std::invalid_argument before any allocation.
+  Expected    : invalid_argument thrown
+  Actual      : invalid_argument thrown
+  Status      : PASS
+
+[T33] Empty generated dataset
+  Description : generate(0, 0) returns two empty lists and a valid dataset.
+  Expected    : empty, valid
+  Actual      : empty, valid
+  Status      : PASS
+
+[T34] Invalid generator lengths
+  Description : Lengths (0,5), (6,5) and (1,65) must each throw std::invalid_argument.
+  Expected    : 3 of 3 rejected
+  Actual      : 3 of 3 rejected
+  Status      : PASS
+
+[T35] Dense feasible dataset (14 of 26)
+  Description : DataGenerator(42,1,1).generate(13,1) succeeds: 13 + 1 distinct one-letter words, no overlap. (Failed in Week 1.)
+  Expected    : 14 of 26 ok; 26 of 26 ok and reproducible
+  Actual      : 14 of 26 ok; 26 of 26 ok and reproducible
+  Status      : PASS
+
+[T36] Impossible distinct dataset is rejected
+  Description : Lengths 1..1 have 26 words. generate(20, 7) asks for 27 and must throw std::invalid_argument.
+  Expected    : invalid_argument thrown
+  Actual      : invalid_argument thrown
+  Status      : PASS
+
+[T37] Overflow-related input validation
+  Description : generate(SIZE_MAX, 1) throws invalid_argument (no overflow, no hang); lengths 1..64 capacity saturates and a small request works.
+  Expected    : overflow rejected, limit rejected, saturated, small ok
+  Actual      : overflow rejected, limit rejected, saturated, small ok
+  Status      : PASS
+
+[T38] Optimized add/query equal the index-list reference
+  Description : For m in {10, 64, 97, 100, 128} and k in {1, 3, 7}: bits from add() equal bits set via getHashIndices(), and might_contain() equals the reference on 500 non-members.
+  Expected    : 0 mismatches
+  Actual      : 0 mismatches
+  Status      : PASS
+
+[T39] Strings with non-ASCII bytes
+  Description : Bytes C3 A9 and FF 80 61 62 63: hashes equal the independent Python values; items can be added and found.
+  Expected    : hashes ok, found, in range
+  Actual      : hashes ok, found, in range
+  Status      : PASS
+
+[T40] Baseline parity correlation (documented weakness)
+  Description : Baseline only: lowest bit of FNV-1a equals lowest bit of DJB2 for 2000 generated words + edge strings. This documents a known defect, not a goal.
+  Expected    : 2002 of 2002 equal
+  Actual      : 2002 of 2002 equal
+  Status      : PASS
+
+[T41] Experimental mixed hash breaks the parity link
+  Description : mixedBaseHashes: deterministic, indices in range, and lowest bits of h1/h2 differ for 30-70% of 2000 words.
+  Expected    : deterministic, in range, 600..1400 differ
+  Actual      : deterministic, in range, 971 differ
+  Status      : PASS
+
+=====================================
+SUMMARY
+  Total tests : 41
+  Passed      : 41
+  Failed      : 0
+  Pass rate   : 100.0%
+
+Exit code: 0
+
+--- CTest ---
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec
+
+--- AddressSanitizer + UndefinedBehaviorSanitizer (g++ -fsanitize=address,undefined) ---
+bloom_tests: exit 0, 41/41 PASS, no sanitizer reports
+bloom_diagnostic: exit 0, results identical to the Release run
+bloom_demo (scripted invalid input + hand trace): exit 0, no sanitizer reports
+
+--- clang++ ---
+Ubuntu clang version 18.1.3 (1ubuntu1): 0 warnings, 41/41 PASS
