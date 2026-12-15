@@ -1,0 +1,22 @@
+WEEK 2 INDEPENDENT CHECK (tools/week2_independent_check.py, Python 3.13.18, Linux cloud workspace, 2026-12-15)
+Python re-implements mt19937_64, the word generator, FNV-1a, DJB2, fmix64 and double hashing; no C++ code is used.
+
+Seed 42 dataset digest (Python): 0x51cca0553ff3b55e
+Matches the C++ validation file: yes
+E01 Mixed    m=250000  k=3  FP  4501 (C++  4501)  set bits 112889 (C++ 112889)  FN 0  theory 0.091849  OK
+E01 Standard m=250000  k=3  FP  5635 (C++  5635)  set bits 109854 (C++ 109854)  FN 0  theory 0.091849  OK
+E02 Mixed    m=500000  k=3  FP   875 (C++   875)  set bits 129683 (C++ 129683)  FN 0  theory 0.017411  OK
+E02 Standard m=500000  k=3  FP  1175 (C++  1175)  set bits 127829 (C++ 127829)  FN 0  theory 0.017411  OK
+E03 Mixed    m=750000  k=3  FP   296 (C++   296)  set bits 135942 (C++ 135942)  FN 0  theory 0.005956  OK
+E03 Standard m=750000  k=3  FP   446 (C++   446)  set bits 134370 (C++ 134370)  FN 0  theory 0.005956  OK
+E04 Mixed    m=1000000 k=3  FP   139 (C++   139)  set bits 139355 (C++ 139355)  FN 0  theory 0.002703  OK
+E04 Standard m=1000000 k=3  FP   191 (C++   191)  set bits 138266 (C++ 138266)  FN 0  theory 0.002703  OK
+E05 Mixed    m=500000  k=1  FP  4727 (C++  4727)  set bits  47618 (C++  47618)  FN 0  theory 0.095163  OK
+E05 Standard m=500000  k=1  FP  4819 (C++  4819)  set bits  47632 (C++  47632)  FN 0  theory 0.095163  OK
+E06 Mixed    m=500000  k=5  FP   495 (C++   495)  set bits 196754 (C++ 196754)  FN 0  theory 0.009431  OK
+E06 Standard m=500000  k=5  FP   927 (C++   927)  set bits 190577 (C++ 190577)  FN 0  theory 0.009431  OK
+E07 Mixed    m=500000  k=7  FP   399 (C++   399)  set bits 251735 (C++ 251735)  FN 0  theory 0.008194  OK
+E07 Standard m=500000  k=7  FP  1075 (C++  1075)  set bits 240359 (C++ 240359)  FN 0  theory 0.008194  OK
+E08 Mixed    m=500000  k=10 FP   511 (C++   511)  set bits 315933 (C++ 315933)  FN 0  theory 0.010186  OK
+E08 Standard m=500000  k=10 FP  2081 (C++  2081)  set bits 292458 (C++ 292458)  FN 0  theory 0.010186  OK
+Independent check: all match

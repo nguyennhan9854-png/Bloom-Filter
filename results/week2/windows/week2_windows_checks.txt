@@ -1,0 +1,6 @@
+﻿Experiment rows: 80 (expected 80)
+Hash comparison rows: 20 (expected 20)
+Benchmark rows: 16 (expected 16)
+Rows with FN > 0: 0 (expected 0)
+Rows with the same FP, TN and set bits as the Linux run: 80 of 80
+Dataset digests equal to the Linux run: True

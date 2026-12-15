@@ -1,12 +1,13 @@
 # Project Progress
 
-Last updated: 2026-12-07 (end of Week 1).
+Last updated: 2026-12-15 (Week 2 technical work done; Nhan's handwritten Part D, own test T-NHAN-01 and Windows run; Luan's own test T-LUAN-01 and handwritten Part E; 71 tests).
 Rules for working on this project: CLAUDE.md.
 
 ## Overall status
 
 - Week 1: complete and packaged for submission (Bloom-Filter-Week1-Ready-To-Submit.zip). Open student items are listed below.
-- Week 2: not started.
+- Week 1: approved by the lecturer after checking the repository (commits 0c09b7f, 0b61c49; tag week1).
+- Week 2: technical part done on 2026-12-15 (code, 69 tests, 50,000 + 50,000 experiments, charts, report), confirmed on Windows by Nhan. Nhan added T-NHAN-01 (70 tests), then Luan added T-LUAN-01 (71 tests, 71/71 PASS on Windows and Linux). Other student-owned Week 2 items are open (see below).
 - Week 3: not started.
 - Week 4: not started.
 
@@ -22,9 +23,15 @@ Rules for working on this project: CLAUDE.md.
 - Ready-to-submit package: Windows test log added; WEEK1_SUBMISSION_CONTENT.md, AI_DECLARATION_WEEK1.md and STUDENT_REMAINING_TASKS.md created; backup of the previous version saved as Downloads\Bloom-Filter-Week1-Submission-BACKUP-2026-12-07.zip; package Bloom-Filter-Week1-Ready-To-Submit.zip.
 - Final submission package (2026-12-07): handwritten Part C by Luan added (H01 to H03), Student IDs and AI models filled in, documents synchronized, final zip rebuilt.
 
+## Week 2 history
+
+- 2026-12-15: Experiment module and bloom_week2 runner; console menu 9 (Week 2 lab) and hand traces D and E; BloomFilter::Getstoragebytes(); tests T56-T69 (T01-T55 unchanged); 80 runs (E01-E08 x Standard/Mixed x 5 seeds), hash comparison (even 500,000 vs prime 500,009), benchmark; independent Python check; 8 charts; Week 2 report (MD, DOCX, PDF); hand-trace guides and answer key; study guides for the 69 Self-Explanation questions; oral-exam notes; Windows script; WEEK2_SUBMISSION_CONTENT.md and AI_DECLARATION_WEEK2.md. All by Claude (AI), entry 18 of the AI log.
+
 All code and documents were implemented or drafted by AI (Claude, with ChatGPT for specifications and reviews). See docs/AI_Usage_Log.md.
 
 ## Verified results so far
+
+- Week 2, Linux (Claude, 2026-12-15): 69/69 tests, 0 warnings, ASan/UBSan clean, all experiment checks passed, FN = 0 in 80 runs; Mixed hash matches the theory in 8/8 settings; Standard hash with even m is 1.2 to 4.1 times the theory (parity link), prime m removes it (results/week2/, docs/Week2_Report.md).
 
 - Linux (Claude): 55/55 tests, 0 warnings, ASan/UBSan clean (results/week1_final_test_results.txt).
 - Windows (Nhan): 55/55 tests, exit code 0, g++.exe (Rev7, Built by MSYS2 project) 16.2.0 (Figure 4 of docs/Week1_Report.md; results/ Windows files).
@@ -40,20 +47,34 @@ All code and documents were implemented or drafted by AI (Claude, with ChatGPT f
 - [x] AI models declared: Claude Opus 5.5, ChatGPT GPT-6.2 (AI_DECLARATION_WEEK1.md).
 - [x] Source check before submission: no TODO or unfinished Week 1 function; 0 warnings, 55/55 tests, ASan/UBSan clean; code unchanged.
 - Not required (team decision): handwritten Part A and the mod-10 check of Part B.
-- [ ] If required by the lecturer: Self-Explanation answers (Nhan 37 questions, Luan 32 questions).
+- [x] Self-Explanation answers (Nhan 37, Luan 32), added 2026-12-15 with declared AI help.
 - [ ] Optional: personal entries written by the students in docs/AI_Usage_Log.md.
 - [ ] Luan's own run and verification.
 - [ ] Lecturer's official README, rubric and submission instructions; adjust the report format and file names if needed.
 
-## Decisions pending for Week 2
+## Week 2 decisions (taken from the team's Week 2 prompt)
 
-- [ ] Official hash setup: Standard with prime m, Mixed, or both as a comparison (background: docs/Hash_Quality_Review.md).
-- [ ] Data source: DataGenerator with fixed seeds, or a real English word list.
-- [ ] (m, k) settings and number of seeds.
+- Both hashes compared in the main suite (Standard baseline and Mixed); a separate even vs prime m comparison (500,000 vs 500,009).
+- Data: DataGenerator, seeds 42, 1001, 2026, 31337, 777777.
+- Settings: E01-E08 (m = 250k to 1000k at k = 3; k = 1, 3, 5, 7, 10 at m = 500k).
 
-## Next steps (Week 2)
+## Open items for Week 2 (student-owned)
 
-See docs/Week2_Plan.md. Build a separate experiment program on top of BloomFilter, DataGenerator and ExperimentStats; no change to the core is expected.
+- [ ] Each student explains every hash function and early exit without notes (lecturer).
+- [x] Nhan: own test T-NHAN-01 "Query before and after insertion" in tests/test_bloom.cpp, written with help of ChatGPT; 70/70 PASS on Windows (results/week2/windows/Nhan_Personal_Test.txt) and on Linux (results/week2/week2_test_results_70_linux.txt).
+- [x] Luan: own test T-LUAN-01 "FPR after additional true negatives" in tests/test_bloom.cpp, written with help of ChatGPT GPT-6.2; 71/71 PASS on Windows (results/week2/windows/Luan_Personal_Test.txt, screenshots in docs/week2/evidence/) and on Linux (results/week2/week2_test_results_71_linux.txt).
+- [x] Self-Explanation answers in docs/Self_Explanation_Nhan.md (37/37) and docs/Self_Explanation_Luan.md (32/32): answered by the students on 2026-12-15 with AI help (each worksheet ends with the student's declaration that AI assistance was used to prepare and organize the explanations).
+- [x] Nhan: handwritten hand trace Part D with name, ID and date (docs/week2/evidence/, 5 pages): written by hand with help of AI reference material (layout follows an AI-made sheet), own corrections visible, all values match the program; full independence not verified.
+- [x] Luan: handwritten hand trace Part E with name, ID, date and signature (docs/week2/evidence/, 4 pages + 5 bloom_demo screenshots): written with help of reference material and a solution made with ChatGPT GPT-6.2, all values match the program; not claimed as fully independent.
+- [ ] Lecturer's requirement that tests and handwritten work are independent: all four student items were made with AI help; not marked as met (lecturer decides).
+- [x] Windows run by Nhan (tools/run_week2_windows.ps1, g++ 16.2.0 MSYS2, Windows 11): 0 warnings, 69/69 tests, 80/80 experiment rows equal to Linux in TP, TN, FP, FN, set bits, FPR and probes, digests equal, all checks passed (results/week2/windows/, comparison in results/week2/week2_windows_vs_linux_check.txt). Only timings and storage_bytes (vector<bool> word size) differ.
+- [ ] Review AI_DECLARATION_WEEK2.md (ChatGPT was used for T-NHAN-01; add the model name if the form asks for it).
+
+## Next steps (Week 3)
+
+- Decide the default hash setup (prime m, Mixed, or both) using the Week 2 data.
+- Realistic use case with a real word list (source and license recorded).
+- More seeds where the FPR is small.
 
 ## Known limitations carried forward
 

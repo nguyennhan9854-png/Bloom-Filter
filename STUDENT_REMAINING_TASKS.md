@@ -3,6 +3,8 @@
 Date: 2026-12-07 (status at submission).
 Only the students can do the open items below. AI must not fill them in.
 
+Week 2 student tasks (2026-12-15): see docs/week2/Task_Assignment_Week2.md, section 4.
+
 Meaning of the words used:
 
 - Assigned: the responsibility given in docs/Task_Assignment_Week1.md.

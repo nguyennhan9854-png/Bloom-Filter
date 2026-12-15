@@ -1,18 +1,60 @@
-// Builds the Week 1 report DOCX from docs/Week1_Report.md (same content, Word layout).
+// Builds a weekly report DOCX from its Markdown file (same content, Word layout).
+// Usage: node build_report.js <project root> <output.docx> [report.md, default docs/Week1_Report.md]
 const fs = require("fs");
 const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, ImageRun,
   TableOfContents, Footer, Header, PageNumber, PageBreak, LevelFormat, BorderStyle,
+  Table, TableRow, TableCell, WidthType, ShadingType,
 } = require("docx");
 
 const ROOT = process.argv[2];
 const OUT = process.argv[3];
-const md = fs.readFileSync(path.join(ROOT, "docs/Week1_Report.md"), "utf8").split("\n");
+const SOURCE = process.argv[4] || "docs/Week1_Report.md";
+const md = fs.readFileSync(path.join(ROOT, SOURCE), "utf8").split("\n");
+const WEEK2 = SOURCE.includes("Week2");
+const REPORT = WEEK2
+  ? { title: "Week 2 Report", date: "2026-12-15", note: "Generated from docs/Week2_Report.md. AI-assisted work; see Section 27." }
+  : { title: "Week 1 Report (Final)", date: "2026-12-07", note: "Generated from docs/Week1_Report.md. AI-assisted work; see Section 21." };
+const HEADER = WEEK2 ? "Bloom Filter - Week 2 Report" : "Bloom Filter - Week 1 Report";
 const sizeOf = (f) => JSON.parse(require("child_process").execSync(
   `python3 -c "from PIL import Image;import json,sys;print(json.dumps(Image.open(sys.argv[1]).size))" "${f}"`).toString());
 
 const FONT = "Arial";
+const TEXT_WIDTH = 9525; // A4 width minus margins, in DXA
+
+// Column widths follow the longest text in each column; widths sum to the text width.
+function buildTable(rows) {
+  const cols = rows[0].length;
+  // Data cells keep their numbers on one line; a header may wrap at spaces, so only its longest word counts.
+  const longest = rows[0].map((h) => Math.max(...h.split(" ").map((w) => w.length), 3) + 2);
+  for (const r of rows.slice(1)) r.forEach((c, j) => { longest[j] = Math.max(longest[j], Math.min(c.length, 34) + 2); });
+  const total = longest.reduce((a, b) => a + b, 0);
+  const widths = longest.map((l) => Math.floor(TEXT_WIDTH * l / total));
+  const size = cols > 7 ? 14 : cols > 4 ? 16 : 18;
+  // In narrow tables a column must fit its longest header word in bold (about 0.6 em per letter plus padding).
+  const minimum = rows[0].map((h) => Math.max(...h.split(" ").map((w) => w.length), 3) * size * 6 + 240);
+  for (let j = 0; cols <= 5 && j < cols; j++) {
+    const extra = minimum[j] - widths[j];
+    if (extra > 0) {
+      const widest = widths.indexOf(Math.max(...widths));
+      widths[j] += extra;
+      widths[widest] -= extra;
+    }
+  }
+  widths[cols - 1] += TEXT_WIDTH - widths.reduce((a, b) => a + b, 0);
+  const border = { style: BorderStyle.SINGLE, size: 4, color: "BFBFBF" };
+  const borders = { top: border, bottom: border, left: border, right: border };
+  return new Table({
+    width: { size: TEXT_WIDTH, type: WidthType.DXA },
+    columnWidths: widths,
+    rows: rows.map((r, ri) => new TableRow({ tableHeader: ri === 0, children: r.map((c, j) => new TableCell({
+      width: { size: widths[j], type: WidthType.DXA }, borders,
+      shading: ri === 0 ? { type: ShadingType.CLEAR, fill: "DCE3F0", color: "auto" } : undefined,
+      margins: { top: 40, bottom: 40, left: 70, right: 70 },
+      children: [new Paragraph({ children: runs(c, { size, bold: ri === 0 }) })] })) })),
+  });
+}
 const MONO = "Consolas";
 
 // Inline markdown: **bold**, *italic*, `code`, [text](url)
@@ -39,14 +81,14 @@ const cover = [
   ["Data Structures and Algorithms (DASA240179E_01FIE)", 22, false],
   ["", 22, false],
   ["Bloom Filter for Approximate Membership", 44, true],
-  ["Week 1 Report (Final)", 30, true],
+  [REPORT.title, 30, true],
   ["", 22, false],
   ["Lecturer: Huynh Xuan Phung", 24, false],
   ["Nguyen Trong Nhan - Student ID: 25110047", 24, false],
   ["Phan Van Hai Luan - Student ID: 25110040", 24, false],
   ["", 22, false],
-  ["Date: 2026-12-07", 22, false],
-  ["Generated from docs/Week1_Report.md. AI-assisted work; see Section 21.", 18, false],
+  ["Date: " + REPORT.date, 22, false],
+  [REPORT.note, 18, false],
 ];
 children.push(new Paragraph({ spacing: { before: 1800 } }));
 for (const [t, size, bold] of cover) {
@@ -78,6 +120,18 @@ for (; i < md.length; i++) {
     continue;
   }
   if (inCode) { code.push(line); continue; }
+  if (line.startsWith("|")) { // Markdown table: collect all rows, skip the |---| line
+    const rows = [];
+    while (i < md.length && md[i].startsWith("|")) {
+      const cells = md[i].trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+      if (!cells.every((c) => /^:?-+:?$/.test(c))) rows.push(cells);
+      i++;
+    }
+    i--;
+    children.push(buildTable(rows));
+    children.push(new Paragraph({ spacing: { after: 120 } }));
+    continue;
+  }
   if (line.trim() === "") continue;
   let m;
   if ((m = line.match(/^## (.*)/))) {
@@ -124,7 +178,7 @@ for (; i < md.length; i++) {
 const doc = new Document({
   creator: "Bloom Filter team (AI-assisted)",
   features: { updateFields: true },
-  title: "Week 1 Report - Bloom Filter for Approximate Membership",
+  title: HEADER.replace("Bloom Filter - ", "") + " - Bloom Filter for Approximate Membership",
   styles: {
     default: { document: { run: { font: FONT, size: 22 } } },
     paragraphStyles: [
@@ -147,7 +201,7 @@ const doc = new Document({
     properties: { page: { size: { width: 11906, height: 16838 },
       margin: { top: 1134, bottom: 1134, left: 1247, right: 1134 } }, titlePage: true },
     headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT,
-      children: [new TextRun({ text: "Bloom Filter - Week 1 Report", size: 18, color: "808080" })] })] }) },
+      children: [new TextRun({ text: HEADER, size: 18, color: "808080" })] })] }) },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER,
       children: [new TextRun({ children: ["Page ", PageNumber.CURRENT, " of ", PageNumber.TOTAL_PAGES], size: 18 })] })] }) },
     children,

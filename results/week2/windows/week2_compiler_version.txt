@@ -1,0 +1,7 @@
+﻿g++.exe (Rev7, Built by MSYS2 project) 16.2.0
+OS: 
+Microsoft Windows 11 Home
+ 
+10.0.26300
+Date: 
+2026-12-15 13:12

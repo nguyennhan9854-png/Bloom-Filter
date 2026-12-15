@@ -2,9 +2,11 @@
 // Automated tests, no external library. Exit code 1 if any test fails.
 // T01-T30: Week 1 tests (inputs and expected results unchanged). T31-T41: Week 1.1 regressions.
 // T42-T55: Week 1 Final (Query Trace, ExperimentStats, new hand trace, hash strategies).
+// T56-T69: Week 2 (large-scale experiment, new hand traces D and E, Wilson interval, CSV).
 // Expected hash values come from tools/independent_hashes.py and the published
 // FNV-1a test vectors, not from this C++ code.
 
+#include <cmath>
 #include <cstdint>
 #include <functional>
 #include <iomanip>
@@ -17,6 +19,7 @@
 #include <vector>
 #include "BloomFilter.h"
 #include "DataGenerator.h"
+#include "Experiment.h"
 #include "ExperimentStats.h"
 #include "HashFunctions.h"
 
@@ -899,6 +902,303 @@ std::vector<TestCase> Buildtests() {
             return Check(Ok, "configuration kept, bits cleared, rebuild identical",
                          Ok ? "configuration kept, bits cleared, rebuild identical" : "MISMATCH");
         }});
+    // Week 2 tests (AI-written). T56-T60: filter and hashing (Nhan's area).
+    // T61-T69: data, statistics and experiments (Luan's area).
+    // Expected values: tools/independent_hashes.py style checks done in Python (docs/week2/Hand_Trace_Answer_Key.md).
+    Tests.push_back({"T56", "Week 2 hand trace D: early exit at every probe position",
+        "Toy m=13 k=4, insert hat, ram. Queries hat, ink, jam, map, box, pen use 4,1,2,3,4,4 probes; pen is a FP.",
+        [] {
+            BloomFilter F(13, 4, HashStrategy::TOY);
+            F.Add("hat");
+            const std::string First = F.Getbitarraystring();
+            F.Add("ram");
+            const std::string Second = F.Getbitarraystring();
+            std::ostringstream Actual;
+            std::size_t Total = 0;
+            for (const std::string Word : {"hat", "ink", "jam", "map", "box", "pen"}) {
+                const QueryResult R = F.Inspectquery(Word);
+                Actual << R.Checkedbits << (R.Possiblypresent ? "+" : "-") << " ";
+                Total += R.Checkedbits;
+            }
+            Actual << "| " << First << " " << Second << " | total " << Total;
+            const std::string Expected = "4+ 1- 2- 3- 4- 4+ | 1000011000001 1100111010011 | total 18";
+            return Check(Actual.str() == Expected, Expected, Actual.str());
+        }});
+    Tests.push_back({"T57", "Double hashing step is constant and never 0",
+        "For 500 words, 3 strategies and m in {2, 3, 13, 64, 500000, 500009}: indices < m and every gap equals the same nonzero step mod m.",
+        [] {
+            const Dataset D = DataGenerator(5).Generate(500, 0);
+            std::size_t Bad = 0;
+            for (HashStrategy S : {HashStrategy::STANDARD, HashStrategy::MIXED, HashStrategy::TOY}) {
+                for (std::size_t m : {2, 3, 13, 64, 500000, 500009}) {
+                    BloomFilter F(m, 6, S);
+                    for (const std::string& W : D.Members) {
+                        const std::vector<std::size_t> I = F.Gethashindices(W);
+                        std::size_t Step = F.Getbasehashes(W).H2 % m;
+                        if (Step == 0) {
+                            Step = 1;
+                        }
+                        for (std::size_t i = 0; i < I.size(); ++i) {
+                            const bool Inrange = I[i] < m;
+                            const bool Gapok = i == 0 || (I[i - 1] + Step) % m == I[i];
+                            if (!Inrange || !Gapok) {
+                                ++Bad;
+                            }
+                        }
+                    }
+                }
+            }
+            return Check(Bad == 0, "0 bad indices", std::to_string(Bad) + " bad indices");
+        }});
+    Tests.push_back({"T58", "No early exit and no false negative for members at 50,000 items",
+        "Mixed m=500000 k=7, seed 42: every one of the 50,000 inserted members checks all 7 bits and is found.",
+        [] {
+            const Dataset D = DataGenerator(42).Generate(50000, 0);
+            BloomFilter F(500000, 7, HashStrategy::MIXED);
+            for (const std::string& W : D.Members) {
+                F.Add(W);
+            }
+            std::size_t Found = 0;
+            std::size_t Probes = 0;
+            for (const std::string& W : D.Members) {
+                const QueryResult R = F.Inspectquery(W);
+                Found += R.Possiblypresent ? 1 : 0;
+                Probes += R.Checkedbits;
+            }
+            const bool Ok = Found == 50000 && Probes == 350000;
+            return Check(Ok, "found 50000, probes 350000",
+                         "found " + std::to_string(Found) + ", probes " + std::to_string(Probes));
+        }});
+    Tests.push_back({"T59", "Storage of the bit array",
+        "Getstoragebytes() is at least ceil(m / 8) and at most one 64-bit word more, for 8 sizes of m.",
+        [] {
+            bool Ok = true;
+            std::ostringstream Actual;
+            for (std::size_t m : {1, 7, 8, 9, 64, 65, 500000, 500009}) {
+                const BloomFilter F(m, 1);
+                const std::size_t Need = (m + 7) / 8;
+                const std::size_t Have = F.Getstoragebytes();
+                Ok = Ok && Have >= Need && Have <= Need + 8;
+                Actual << m << ":" << Have << " ";
+            }
+            return Check(Ok, "ceil(m/8) <= bytes <= ceil(m/8) + 8", Actual.str());
+        }});
+    Tests.push_back({"T60", "Parity link: even-hit share for even and prime m",
+        "Standard k=7, 50,000 members: model share for even m = 0.5 + 0.5 * 3/7 = 0.7143; prime m about 0.5 (tolerance 0.01).",
+        [] {
+            const Dataset D = DataGenerator(42).Generate(50000, 0);
+            const PositionStats Even = Analyzepositions(BloomFilter(500000, 7), D.Members);
+            const PositionStats Prime = Analyzepositions(BloomFilter(500009, 7), D.Members);
+            const double Evenshare = static_cast<double>(Even.Evenhits) / static_cast<double>(Even.Totalhits);
+            const double Primeshare = static_cast<double>(Prime.Evenhits) / static_cast<double>(Prime.Totalhits);
+            const bool Ok = std::fabs(Evenshare - 0.7143) < 0.01 && std::fabs(Primeshare - 0.5) < 0.01;
+            std::ostringstream Actual;
+            Actual << std::fixed << std::setprecision(4) << "even m " << Evenshare << ", prime m " << Primeshare;
+            return Check(Ok, "even m ~0.7143, prime m ~0.5000", Actual.str());
+        }});
+    Tests.push_back({"T61", "Week 2 dataset: exactly 50,000 + 50,000, distinct, disjoint, reproducible",
+        "Seed 42: sizes, no duplicates and no overlap (checked with std::set), same digest twice, other seed differs.",
+        [] {
+            const Dataset D = DataGenerator(42).Generate(50000, 50000);
+            std::set<std::string> All(D.Members.begin(), D.Members.end());
+            const std::size_t Distinctmembers = All.size();
+            All.insert(D.Nonmembers.begin(), D.Nonmembers.end());
+            const bool Sizes = D.Members.size() == 50000 && D.Nonmembers.size() == 50000;
+            const bool Distinct = Distinctmembers == 50000 && All.size() == 100000;
+            const bool Same = Datasetdigest(D) == Datasetdigest(DataGenerator(42).Generate(50000, 50000));
+            const bool Different = Datasetdigest(D) != Datasetdigest(DataGenerator(43).Generate(50000, 50000));
+            const bool Ok = Sizes && Distinct && Same && Different && DataGenerator::Isvaliddataset(D);
+            return Check(Ok, "sizes ok, 100000 distinct, reproducible, seed-dependent",
+                         Ok ? "sizes ok, 100000 distinct, reproducible, seed-dependent" : "FAILED");
+        }});
+    Tests.push_back({"T62", "Week 2 hand trace E: TP, TN, FP, FN, FPR and theory",
+        "Toy m=17 k=3, insert cow, hen, owl, yak; query them and elk, emu, ape, ewe. Theory (1-e^(-12/17))^3 = 0.129806.",
+        [] {
+            BloomFilter F(17, 3, HashStrategy::TOY);
+            for (const std::string Word : {"cow", "hen", "owl", "yak"}) {
+                F.Add(Word);
+            }
+            ExperimentStats S;
+            for (const std::string Word : {"cow", "hen", "owl", "yak"}) {
+                S.Recordresult(true, F.Mightcontain(Word));
+            }
+            for (const std::string Word : {"elk", "emu", "ape", "ewe"}) {
+                S.Recordresult(false, F.Mightcontain(Word));
+            }
+            const double Theory = Theoreticalfalsepositiverate(17, 3, 4);
+            const bool Ok = F.Getbitarraystring() == "00100110111010011" && S.Gettruepositive() == 4 &&
+                            S.Gettruenegative() == 3 && S.Getfalsepositive() == 1 && S.Getfalsenegative() == 0 &&
+                            S.Getfalsepositiverate().value() == 0.25 && F.Getsetbitcount() == 9 &&
+                            std::fabs(Theory - 0.129806) < 1e-6;
+            std::ostringstream Actual;
+            Actual << F.Getbitarraystring() << " TP=" << S.Gettruepositive() << " TN=" << S.Gettruenegative()
+                   << " FP=" << S.Getfalsepositive() << " FN=" << S.Getfalsenegative() << " set=" << F.Getsetbitcount()
+                   << " theory=" << std::fixed << std::setprecision(6) << Theory;
+            return Check(Ok, "00100110111010011 TP=4 TN=3 FP=1 FN=0 set=9 theory=0.129806", Actual.str());
+        }});
+    Tests.push_back({"T63", "Experiment counters are consistent (E02, Mixed, seed 42)",
+        "TP+FN=50000, TN+FP=50000, total 100000, FN=0, set bits <= m, probes <= max, accuracy and FPR match the counts.",
+        [] {
+            const Dataset D = DataGenerator(42).Generate(50000, 50000);
+            const ExperimentResult R = Runexperiment({"E02", 500000, 3, HashStrategy::MIXED}, D, 42, 1);
+            const bool Ok = R.Truepositive + R.Falsenegative == 50000 && R.Truenegative + R.Falsepositive == 50000 &&
+                            R.Falsenegative == 0 && R.Setbits <= 500000 && R.Actualprobes <= R.Maxprobes &&
+                            R.Maxprobes == 300000 && R.Savedprobes == R.Maxprobes - R.Actualprobes &&
+                            R.Accuracy == static_cast<double>(R.Truepositive + R.Truenegative) / 100000.0 &&
+                            R.Fpr == static_cast<double>(R.Falsepositive) / 50000.0 &&
+                            R.Theoryfpr == Theoreticalfalsepositiverate(500000, 3, 50000);
+            return Check(Ok, "all relations hold", Ok ? "all relations hold" : "a relation failed, FP=" +
+                         std::to_string(R.Falsepositive));
+        }});
+    Tests.push_back({"T64", "Wilson 95% interval",
+        "Values from Python: 399/50000 -> [0.007237, 0.008799]; 0/10 -> [0, 0.277540]; 5/20 -> [0.111860, 0.468705].",
+        [] {
+            const Interval A = Wilsoninterval(399, 50000);
+            const Interval B = Wilsoninterval(0, 10);
+            const Interval C = Wilsoninterval(5, 20);
+            auto Near = [](double x, double y) {
+                return std::fabs(x - y) < 1e-6;
+            };
+            const bool Ok = Near(A.Low, 0.007237) && Near(A.High, 0.008799) && Near(B.Low, 0.0) &&
+                            Near(B.High, 0.277540) && Near(C.Low, 0.111860) && Near(C.High, 0.468705);
+            std::ostringstream Actual;
+            Actual << std::fixed << std::setprecision(6) << "[" << A.Low << ", " << A.High << "] [" << B.Low << ", "
+                   << B.High << "] [" << C.Low << ", " << C.High << "]";
+            return Check(Ok, "[0.007237, 0.008799] [0.000000, 0.277540] [0.111860, 0.468705]", Actual.str());
+        }});
+    Tests.push_back({"T65", "Theory formula and optimal k",
+        "m=500000 k=7 n=50000 and m=1000 k=7 n=100 both give 0.008194 (same m/n); k_opt for m/n=10 is 6.9315.",
+        [] {
+            const double Big = Theoreticalfalsepositiverate(500000, 7, 50000);
+            const double Small = Theoreticalfalsepositiverate(1000, 7, 100);
+            const double Best = Optimalhashcount(500000, 50000);
+            const bool Ok = std::fabs(Big - 0.008194) < 1e-6 && std::fabs(Small - 0.008194) < 1e-6 &&
+                            std::fabs(Best - 6.931472) < 1e-6;
+            std::ostringstream Actual;
+            Actual << std::fixed << std::setprecision(6) << Big << ", " << Small << ", k_opt " << Best;
+            return Check(Ok, "0.008194, 0.008194, k_opt 6.931472", Actual.str());
+        }});
+    Tests.push_back({"T66", "Prime check used for the prime m",
+        "Isprime: 0, 1, 500000, 1000000 are not prime; 2, 13, 17, 500009, 999983 are prime.",
+        [] {
+            std::ostringstream Actual;
+            for (std::size_t Value : {0, 1, 2, 13, 17, 500000, 500009, 999983, 1000000}) {
+                Actual << (Isprime(Value) ? "P" : "-");
+            }
+            return Check(Actual.str() == "--PPP-PP-", "--PPP-PP-", Actual.str());
+        }});
+    Tests.push_back({"T67", "CSV row matches the result",
+        "Header and row both have 35 columns; the FP and FN columns of the row equal the result counts.",
+        [] {
+            const Dataset D = DataGenerator(7).Generate(2000, 2000);
+            const ExperimentResult R = Runexperiment({"T", 20000, 4, HashStrategy::STANDARD}, D, 7, 1);
+            auto Split = [](const std::string& Line) {
+                std::vector<std::string> Fields;
+                std::stringstream In(Line);
+                std::string Field;
+                while (std::getline(In, Field, ',')) {
+                    Fields.push_back(Field);
+                }
+                return Fields;
+            };
+            const std::vector<std::string> Head = Split(Resultcsvheader());
+            const std::vector<std::string> Row = Split(Resultcsvrow(R));
+            const bool Ok = Head.size() == 35 && Row.size() == 35 && Head[11] == "fp" && Head[12] == "fn" &&
+                            Row[11] == std::to_string(R.Falsepositive) && Row[12] == "0";
+            return Check(Ok, "35 / 35 columns, fp and fn match",
+                         std::to_string(Head.size()) + " / " + std::to_string(Row.size()) + " columns, fp " +
+                         (Row.size() > 11 ? Row[11] : "?"));
+        }});
+    Tests.push_back({"T68", "Experiment input validation",
+        "Empty member list, empty non-member list, 0 timing repeats and m = 0 all throw std::invalid_argument.",
+        [] {
+            const Dataset D = DataGenerator(1).Generate(10, 10);
+            Dataset Nomembers = D;
+            Nomembers.Members.clear();
+            Dataset Nononmembers = D;
+            Nononmembers.Nonmembers.clear();
+            std::size_t Thrown = 0;
+            auto Expectthrow = [&Thrown](const std::function<void()>& Action) {
+                try {
+                    Action();
+                } catch (const std::invalid_argument&) {
+                    ++Thrown;
+                }
+            };
+            Expectthrow([&] {
+                Runexperiment({"X", 100, 2, HashStrategy::STANDARD}, Nomembers, 1);
+            });
+            Expectthrow([&] {
+                Runexperiment({"X", 100, 2, HashStrategy::STANDARD}, Nononmembers, 1);
+            });
+            Expectthrow([&] {
+                Runexperiment({"X", 100, 2, HashStrategy::STANDARD}, D, 1, 0);
+            });
+            Expectthrow([&] {
+                Runexperiment({"X", 0, 2, HashStrategy::STANDARD}, D, 1);
+            });
+            return Check(Thrown == 4, "4 of 4 rejected", std::to_string(Thrown) + " of 4 rejected");
+        }});
+    Tests.push_back({"T69", "Mixed hash agrees with theory, Standard with even m does not (seed 42)",
+        "E01-E08, 50,000 + 50,000: for Mixed the theory is inside the 99.9% Wilson interval in all 8 runs; for Standard E07 it is not.",
+        [] {
+            const Dataset D = DataGenerator(42).Generate(50000, 50000);
+            std::size_t Inside = 0;
+            for (const ExperimentConfig& C : Week2suite(HashStrategy::MIXED)) {
+                const ExperimentResult R = Runexperiment(C, D, 42, 1);
+                const Interval Wide = Wilsoninterval(R.Falsepositive, R.Nonmembercount, 3.2905);
+                Inside += (R.Theoryfpr >= Wide.Low && R.Theoryfpr <= Wide.High) ? 1 : 0;
+            }
+            const ExperimentResult Standard = Runexperiment({"E07", 500000, 7, HashStrategy::STANDARD}, D, 42, 1);
+            const Interval Wide = Wilsoninterval(Standard.Falsepositive, Standard.Nonmembercount, 3.2905);
+            const bool Outside = Standard.Theoryfpr < Wide.Low;
+            const bool Ok = Inside == 8 && Outside;
+            return Check(Ok, "Mixed 8 of 8 inside, Standard E07 above theory",
+                         "Mixed " + std::to_string(Inside) + " of 8 inside, Standard E07 " +
+                             (Outside ? "above theory" : "not above"));
+        }});
+    // Own test written by Nguyen Trong Nhan (Week 2, with help from ChatGPT).
+    Tests.push_back({"T-NHAN-01", "Query before and after insertion",
+        "Check membership and probes before and after Add.",
+        [] {
+            BloomFilter F(17, 4, HashStrategy::TOY);
+            QueryResult Before = F.Inspectquery("nhan");
+            F.Add("nhan");
+            QueryResult After = F.Inspectquery("nhan");
+            bool Passed = !Before.Possiblypresent && Before.Checkedbits == 1 && After.Possiblypresent && After.Checkedbits == 4;
+            std::ostringstream Actual;
+            Actual << Booltext(Before.Possiblypresent) << ", "
+                   << Before.Checkedbits << ", "
+                   << Booltext(After.Possiblypresent) << ", "
+                   << After.Checkedbits;
+            return Check(Passed, "false, 1, true, 4", Actual.str());
+        }});
+    // Own test written by Phan Van Hai Luan (Week 2, with help from ChatGPT GPT-6.2).
+    Tests.push_back({"T-LUAN-01", "FPR after additional true negatives",
+        "Check FPR before and after recording more true negatives.",
+        [] {
+            ExperimentStats S;
+            for (int i = 0; i < 3; ++i) {
+                S.Recordresult(false, true);
+            }
+            S.Recordresult(false, false);
+            const double Before = S.Getfalsepositiverate().value();
+            for (int i = 0; i < 8; ++i) {
+                S.Recordresult(false, false);
+            }
+            const double After = S.Getfalsepositiverate().value();
+            const bool Passed = std::abs(Before - 0.75) < 1e-9
+                && std::abs(After - 0.25) < 1e-9
+                && After < Before
+                && S.Getfalsepositive() == 3
+                && S.Gettruenegative() == 9
+                && S.Gettotalqueries() == 12;
+            std::ostringstream Actual;
+            Actual << Before << ", " << After << ", "
+                   << S.Getfalsepositive() << ", " << S.Gettruenegative()
+                   << ", " << S.Gettotalqueries();
+            return Check(Passed, "0.75, 0.25, 3, 9, 12", Actual.str());
+        }});
     return Tests;
 }
 
@@ -907,7 +1207,7 @@ std::vector<TestCase> Buildtests() {
 int main() {
     const std::vector<TestCase> Tests = Buildtests();
     std::size_t Passed = 0;
-    std::cout << "BLOOM FILTER - WEEK 1 AUTOMATED TESTS\n";
+    std::cout << "BLOOM FILTER - AUTOMATED TESTS (WEEK 1 AND WEEK 2)\n";
     std::cout << "=====================================\n\n";
     for (const TestCase& Test : Tests) {
         Outcome Testoutcome{false, "", ""};

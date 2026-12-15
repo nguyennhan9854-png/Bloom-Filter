@@ -1,0 +1,384 @@
+WEEK 2 CONSOLE SESSION (bloom_demo, CMake Release build, Linux cloud workspace, 2026-12-15)
+Input sent (one per line, empty = Enter): 6\n9\n1\n7\n2\n\n\n\n2\n1\n\n\n\n3\n\n\n\n1\n9\n0\n-5\nabc\n1000000\n0\n7\n1\n\n\n\n4\nweek2_console_results.csv\n0\n0\n
+
+
+============================================
+                 BLOOM LAB
+      Probabilistic Data Structure
+============================================
+Bit array size : 10
+Hash count     : 3
+Hash strategy  : Standard (FNV-1a + DJB2)
+Set bits       : 0 / 10
+Fill ratio     : 0.00% [------------------------------]
+Insert calls   : 0
+============================================
+[1] Configure Bloom Filter
+[2] Insert Item
+[3] Check Membership
+[4] Visualize Bit Array
+[5] Filter Statistics
+[6] Hand-Trace Demonstration
+[7] Reset Filter
+[8] Membership Evaluation
+[9] Week 2 Experiment Lab
+[0] Exit
+============================================
+Select an option: ========================================
+PART A: TOY HASH (for calculation by hand)
+  m = 10, k = 3
+  h1 = sum of ASCII codes
+  h2 = 1 + (ASCII code of first character mod 7)
+  index(i) = (h1 mod m + i * step) mod m, step = h2 mod m (0 -> 1)
+========================================
+  Initial bits     : 0000000000
+  add("cat"): h1 = 312, h2 = 2, indices = [2, 4, 6]
+    bits after insert: 0010101000
+  add("dog"): h1 = 314, h2 = 3, indices = [4, 7, 0]
+    bits after insert: 1010101100
+
+  Inserted: cat, dog
+  might_contain("cat"): h1 = 312, h2 = 2, indices = [2, 4, 6] -> POSSIBLY PRESENT
+  might_contain("dog"): h1 = 314, h2 = 3, indices = [4, 7, 0] -> POSSIBLY PRESENT
+  might_contain("fox"): h1 = 333, h2 = 5, indices = [3, 8, 3] -> DEFINITELY NOT PRESENT
+  might_contain("pig"): h1 = 320, h2 = 1, indices = [0, 1, 2] -> DEFINITELY NOT PRESENT
+  might_contain("sun"): h1 = 342, h2 = 4, indices = [2, 6, 0] -> POSSIBLY PRESENT
+  Note: "sun" was never inserted, so POSSIBLY PRESENT is a false positive.
+  Note: "fox" has step 5 and m = 10, so its indices repeat (3, 8, 3).
+
+========================================
+PART B: PRODUCTION HASH (FNV-1a 64 + DJB2 64)
+  m = 10, k = 3. Values checked with an independent script.
+========================================
+  Initial bits     : 0000000000
+  add("cat"): h1 = 17718013163177550631, h2 = 193488125, indices = [1, 6, 1]
+    bits after insert: 0100001000
+  add("dog"): h1 = 14604957094952335593, h2 = 193489663, indices = [3, 6, 9]
+    bits after insert: 0101001001
+
+  Inserted: cat, dog
+  might_contain("cat"): h1 = 17718013163177550631, h2 = 193488125, indices = [1, 6, 1] -> POSSIBLY PRESENT
+  might_contain("dog"): h1 = 14604957094952335593, h2 = 193489663, indices = [3, 6, 9] -> POSSIBLY PRESENT
+  might_contain("fox"): h1 = 15902916278065163150, h2 = 193491858, indices = [0, 8, 6] -> DEFINITELY NOT PRESENT
+  might_contain("sun"): h1 = 9399471027606505921, h2 = 193506203, indices = [1, 4, 7] -> DEFINITELY NOT PRESENT
+  might_contain("acb"): h1 = 16655379155269289421, h2 = 193485995, indices = [1, 6, 1] -> POSSIBLY PRESENT
+  Note: "acb" was never inserted, so POSSIBLY PRESENT is a false positive.
+  Note: "cat" has step 5 and m = 10, so it uses only 2 distinct bits (1, 6).
+========================================
+
+========================================
+PART C: TOY HASH, m = 11, k = 3 (student verification)
+  Insert: ant, bee. Query: ant, bee, atn, fox.
+========================================
+  Initial bits     : 00000000000
+  add("ant")
+    ASCII          : a=97 n=110 t=116
+    h1, h2         : 323, 7
+    start, step    : 4, 7
+    indices        : [4, 0, 7]
+    bits after     : 10001001000
+  add("bee")
+    ASCII          : b=98 e=101 e=101
+    h1, h2         : 300, 1
+    start, step    : 3, 1
+    indices        : [3, 4, 5]
+    bits after     : 10011101000
+
+  query("ant"): indices [4, 0, 7], checked 3/3 -> POSSIBLY PRESENT | inserted: yes -> TRUE POSITIVE
+  query("bee"): indices [3, 4, 5], checked 3/3 -> POSSIBLY PRESENT | inserted: yes -> TRUE POSITIVE
+  query("atn"): indices [4, 0, 7], checked 3/3 -> POSSIBLY PRESENT | inserted: no -> FALSE POSITIVE
+  query("fox"): indices [3, 8, 2], checked 2/3 -> DEFINITELY NOT PRESENT | inserted: no -> TRUE NEGATIVE
+
+  TP = 2, TN = 1, FP = 1, FN = 0
+  FPR = FP / (FP + TN) = 1 / 2 = 50.00%
+  Note: "atn" has the same letters and first letter as "ant", so the toy hash gives
+        identical h1 and h2. This is a hash collision, not a filter error.
+========================================
+
+========================================
+PART D (WEEK 2, NHAN): TOY HASH, m = 13, k = 4, EARLY EXIT
+  Insert: hat, ram. Query: hat, ink, jam, map, box, pen.
+========================================
+  Initial bits     : 0000000000000
+  add("hat")
+    ASCII          : h=104 a=97 t=116
+    h1, h2         : 317, 7
+    start, step    : 5, 7
+    indices        : [5, 12, 6, 0]
+    bits after     : 1000011000001
+  add("ram")
+    ASCII          : r=114 a=97 m=109
+    h1, h2         : 320, 3
+    start, step    : 8, 3
+    indices        : [8, 11, 1, 4]
+    bits after     : 1100111010011
+
+  query("hat"): indices [5, 12, 6, 0], checked 4/4 -> POSSIBLY PRESENT | inserted: yes -> TRUE POSITIVE
+  query("ink"): indices [10, 11, 12, 0], checked 1/4 -> DEFINITELY NOT PRESENT | inserted: no -> TRUE NEGATIVE
+  query("jam"): indices [0, 2, 4, 6], checked 2/4 -> DEFINITELY NOT PRESENT | inserted: no -> TRUE NEGATIVE
+  query("map"): indices [6, 11, 3, 8], checked 3/4 -> DEFINITELY NOT PRESENT | inserted: no -> TRUE NEGATIVE
+  query("box"): indices [4, 5, 6, 7], checked 4/4 -> DEFINITELY NOT PRESENT | inserted: no -> TRUE NEGATIVE
+  query("pen"): indices [11, 12, 0, 1], checked 4/4 -> POSSIBLY PRESENT | inserted: no -> FALSE POSITIVE
+
+  Probes used = 18, without early exit = 6 x 4 = 24, saved = 6 (25.0%)
+  Note: "pen" was never inserted but all 4 bits are 1: a false positive.
+========================================
+
+========================================
+PART E (WEEK 2, LUAN): TOY HASH, m = 17, k = 3, MEASURED VS THEORY
+  Insert: cow, hen, owl, yak. Query them and elk, emu, ape, ewe.
+========================================
+  Initial bits     : 00000000000000000
+  add("cow")
+    ASCII          : c=99 o=111 w=119
+    h1, h2         : 329, 2
+    start, step    : 6, 2
+    indices        : [6, 8, 10]
+    bits after     : 00000010101000000
+  add("hen")
+    ASCII          : h=104 e=101 n=110
+    h1, h2         : 315, 7
+    start, step    : 9, 7
+    indices        : [9, 16, 6]
+    bits after     : 00000010111000001
+  add("owl")
+    ASCII          : o=111 w=119 l=108
+    h1, h2         : 338, 7
+    start, step    : 15, 7
+    indices        : [15, 5, 12]
+    bits after     : 00000110111010011
+  add("yak")
+    ASCII          : y=121 a=97 k=107
+    h1, h2         : 325, 3
+    start, step    : 2, 3
+    indices        : [2, 5, 8]
+    bits after     : 00100110111010011
+
+  query("cow"): indices [6, 8, 10], checked 3/3 -> POSSIBLY PRESENT | inserted: yes -> TRUE POSITIVE
+  query("hen"): indices [9, 16, 6], checked 3/3 -> POSSIBLY PRESENT | inserted: yes -> TRUE POSITIVE
+  query("owl"): indices [15, 5, 12], checked 3/3 -> POSSIBLY PRESENT | inserted: yes -> TRUE POSITIVE
+  query("yak"): indices [2, 5, 8], checked 3/3 -> POSSIBLY PRESENT | inserted: yes -> TRUE POSITIVE
+  query("elk"): indices [10, 14, 1], checked 2/3 -> DEFINITELY NOT PRESENT | inserted: no -> TRUE NEGATIVE
+  query("emu"): indices [4, 8, 12], checked 1/3 -> DEFINITELY NOT PRESENT | inserted: no -> TRUE NEGATIVE
+  query("ape"): indices [4, 11, 1], checked 1/3 -> DEFINITELY NOT PRESENT | inserted: no -> TRUE NEGATIVE
+  query("ewe"): indices [15, 2, 6], checked 3/3 -> POSSIBLY PRESENT | inserted: no -> FALSE POSITIVE
+
+  TP = 4, TN = 3, FP = 1, FN = 0
+  FPR = 1 / 4 = 25.00%, FNR = 0.00%
+  Fill ratio = 9 / 17 = 52.94%
+  Theory FPR ~= (1 - e^(-3 * 4 / 17))^3 = 12.98%
+  Note: 1 false positive in only 4 non-members gives 25%; one query more or less
+        changes the rate by 25 points, so a tiny sample cannot match the theory.
+========================================
+
+============================================
+                 BLOOM LAB
+      Probabilistic Data Structure
+============================================
+Bit array size : 10
+Hash count     : 3
+Hash strategy  : Standard (FNV-1a + DJB2)
+Set bits       : 0 / 10
+Fill ratio     : 0.00% [------------------------------]
+Insert calls   : 0
+============================================
+[1] Configure Bloom Filter
+[2] Insert Item
+[3] Check Membership
+[4] Visualize Bit Array
+[5] Filter Statistics
+[6] Hand-Trace Demonstration
+[7] Reset Filter
+[8] Membership Evaluation
+[9] Week 2 Experiment Lab
+[0] Exit
+============================================
+Select an option: 
+============================================
+           WEEK 2 EXPERIMENT LAB
+============================================
+[1] Run one experiment (preset or custom m, k)
+[2] Run suite E01-E08 (theory vs measured)
+[3] Hash strategy comparison (even vs prime m)
+[4] Export results of this session to CSV
+[0] Back to the main menu
+============================================
+Select an option:   Settings:
+    [1] E01  m = 250000, k = 3
+    [2] E02  m = 500000, k = 3
+    [3] E03  m = 750000, k = 3
+    [4] E04  m = 1000000, k = 3
+    [5] E05  m = 500000, k = 1
+    [6] E06  m = 500000, k = 5
+    [7] E07  m = 500000, k = 7
+    [8] E08  m = 500000, k = 10
+    [9] Custom m and k
+  Select (1-9):   Hash strategy (Toy is for hand traces only):
+    [1] Standard - FNV-1a + DJB2 (baseline)
+    [2] Mixed    - fmix64 of both hashes
+  Select strategy (1-2):   Members n (1-200000, Enter = 50000):   Non-members (1-200000, Enter = 50000):   Seed (0-999999999, Enter = 42):   Generating and checking the dataset...
+  Dataset ok: 50000 distinct members, 50000 distinct non-members, no overlap.
+============================================
+  EXPERIMENT E07 - Mixed (fmix64 of FNV-1a and DJB2)
+============================================
+m, k, n          : 500000, 7, 50000
+Seed             : 42
+Queries          : 100000 (50000 members, 50000 non-members)
+TP / TN / FP / FN: 50000 / 49601 / 399 / 0
+Accuracy         : 99.601%
+Measured FPR     : 0.798%  95% CI [0.724%, 0.880%]
+Theoretical FPR  : ~0.819%  (1 - e^(-kn/m))^k
+Gap              : -0.021 percentage points
+FNR              : 0.000%
+Optimal k        : 6.93  (m / n) ln 2
+Set bits         : 251735 / 500000
+Fill ratio       : 50.35% (expected 50.34%)
+Early exit       : 449719 of 700000 probes, saved 35.8%
+Time (median)    : insert 3.542 ms, query 3.672 ms, total 7.218 ms
+Memory           : 62500 bytes for m bits, 62504 bytes reserved
+============================================
+
+============================================
+           WEEK 2 EXPERIMENT LAB
+============================================
+[1] Run one experiment (preset or custom m, k)
+[2] Run suite E01-E08 (theory vs measured)
+[3] Hash strategy comparison (even vs prime m)
+[4] Export results of this session to CSV
+[0] Back to the main menu
+============================================
+Select an option:   Hash strategy (Toy is for hand traces only):
+    [1] Standard - FNV-1a + DJB2 (baseline)
+    [2] Mixed    - fmix64 of both hashes
+  Select strategy (1-2):   Members n (1-200000, Enter = 50000):   Non-members (1-200000, Enter = 50000):   Seed (0-999999999, Enter = 42):   Generating and checking the dataset...
+  Dataset ok: 50000 distinct members, 50000 distinct non-members, no overlap.
+============================================
+  SUITE E01-E08 - Standard (FNV-1a + DJB2), seed 42
+============================================
+  ID   m        k   FP      measured  theory    fill     saved   time ms
+  E01  250000   3   5635    11.270%   9.185%    43.9%    22.0%   4.07
+  E02  500000   3   1175    2.350%    1.741%    25.6%    27.7%   3.54
+  E03  750000   3   446     0.892%    0.596%    17.9%    29.7%   3.33
+  E04  1000000  3   191     0.382%    0.270%    13.8%    30.6%   3.26
+  E05  500000   1   4819    9.638%    9.516%    9.5%     0.0%    2.67
+  E06  500000   5   927     1.854%    0.943%    38.1%    33.1%   5.05
+  E07  500000   7   1075    2.150%    0.819%    48.1%    34.8%   6.88
+  E08  500000   10  2081    4.162%    1.019%    58.5%    34.7%   9.52
+============================================
+  Results kept for export (option 4). FN must be 0 in every row.
+
+============================================
+           WEEK 2 EXPERIMENT LAB
+============================================
+[1] Run one experiment (preset or custom m, k)
+[2] Run suite E01-E08 (theory vs measured)
+[3] Hash strategy comparison (even vs prime m)
+[4] Export results of this session to CSV
+[0] Back to the main menu
+============================================
+Select an option:   Members n (1-200000, Enter = 50000):   Non-members (1-200000, Enter = 50000):   Seed (0-999999999, Enter = 42):   Generating and checking the dataset...
+  Dataset ok: 50000 distinct members, 50000 distinct non-members, no overlap.
+============================================
+  HASH COMPARISON, k = 7, seed 42 (prime m = 500009)
+============================================
+  hash      m        measured  theory    even hits  all-even items
+  Standard  500000   2.150%    0.819%    71.5%      25045
+  Mixed     500000   0.798%    0.819%    49.8%      12430
+  Standard  500009   0.876%    0.819%    50.1%      2126
+  Mixed     500009   0.856%    0.819%    50.0%      2035
+============================================
+  Even hits near 50% means the positions are spread over odd and even bits.
+  Standard with even m puts about 71% of the hits on even bits (parity link).
+
+============================================
+           WEEK 2 EXPERIMENT LAB
+============================================
+[1] Run one experiment (preset or custom m, k)
+[2] Run suite E01-E08 (theory vs measured)
+[3] Hash strategy comparison (even vs prime m)
+[4] Export results of this session to CSV
+[0] Back to the main menu
+============================================
+Select an option:   Settings:
+    [1] E01  m = 250000, k = 3
+    [2] E02  m = 500000, k = 3
+    [3] E03  m = 750000, k = 3
+    [4] E04  m = 1000000, k = 3
+    [5] E05  m = 500000, k = 1
+    [6] E06  m = 500000, k = 5
+    [7] E07  m = 500000, k = 7
+    [8] E08  m = 500000, k = 10
+    [9] Custom m and k
+  Select (1-9):   m (1-100000000):   Invalid input. Enter a whole number from 1 to 100000000.
+  m (1-100000000):   Invalid input. Enter a whole number from 1 to 100000000.
+  m (1-100000000):   Invalid input. Enter a whole number from 1 to 100000000.
+  m (1-100000000):   k (1-64):   Invalid input. Enter a whole number from 1 to 64.
+  k (1-64):   Hash strategy (Toy is for hand traces only):
+    [1] Standard - FNV-1a + DJB2 (baseline)
+    [2] Mixed    - fmix64 of both hashes
+  Select strategy (1-2):   Members n (1-200000, Enter = 50000):   Non-members (1-200000, Enter = 50000):   Seed (0-999999999, Enter = 42):   Generating and checking the dataset...
+  Dataset ok: 50000 distinct members, 50000 distinct non-members, no overlap.
+============================================
+  EXPERIMENT CUSTOM - Standard (FNV-1a + DJB2)
+============================================
+m, k, n          : 1000000, 7, 50000
+Seed             : 42
+Queries          : 100000 (50000 members, 50000 non-members)
+TP / TN / FP / FN: 50000 / 49961 / 39 / 0
+Accuracy         : 99.961%
+Measured FPR     : 0.078%  95% CI [0.057%, 0.107%]
+Theoretical FPR  : ~0.020%  (1 - e^(-kn/m))^k
+Gap              : 0.058 percentage points
+FNR              : 0.000%
+Optimal k        : 13.86  (m / n) ln 2
+Set bits         : 287053 / 1000000
+Fill ratio       : 28.71% (expected 29.53%)
+Early exit       : 422741 of 700000 probes, saved 39.6%
+Time (median)    : insert 2.924 ms, query 2.981 ms, total 5.914 ms
+Memory           : 125000 bytes for m bits, 125000 bytes reserved
+============================================
+
+============================================
+           WEEK 2 EXPERIMENT LAB
+============================================
+[1] Run one experiment (preset or custom m, k)
+[2] Run suite E01-E08 (theory vs measured)
+[3] Hash strategy comparison (even vs prime m)
+[4] Export results of this session to CSV
+[0] Back to the main menu
+============================================
+Select an option:   File name (Enter = week2_console_results.csv):   Saved 14 rows to week2_console_results.csv.
+
+============================================
+           WEEK 2 EXPERIMENT LAB
+============================================
+[1] Run one experiment (preset or custom m, k)
+[2] Run suite E01-E08 (theory vs measured)
+[3] Hash strategy comparison (even vs prime m)
+[4] Export results of this session to CSV
+[0] Back to the main menu
+============================================
+Select an option: 
+============================================
+                 BLOOM LAB
+      Probabilistic Data Structure
+============================================
+Bit array size : 10
+Hash count     : 3
+Hash strategy  : Standard (FNV-1a + DJB2)
+Set bits       : 0 / 10
+Fill ratio     : 0.00% [------------------------------]
+Insert calls   : 0
+============================================
+[1] Configure Bloom Filter
+[2] Insert Item
+[3] Check Membership
+[4] Visualize Bit Array
+[5] Filter Statistics
+[6] Hand-Trace Demonstration
+[7] Reset Filter
+[8] Membership Evaluation
+[9] Week 2 Experiment Lab
+[0] Exit
+============================================
+Select an option: Goodbye.

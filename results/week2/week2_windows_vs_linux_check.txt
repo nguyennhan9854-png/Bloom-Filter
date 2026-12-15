@@ -1,0 +1,20 @@
+WEEK 2 - WINDOWS RUN VS LINUX RUN (comparison made by Claude, 2026-12-15)
+Windows files: results/week2/windows/ (run by Nguyen Trong Nhan with tools/run_week2_windows.ps1, kept unchanged).
+Linux files: results/week2/ (cloud workspace, g++ 13.3.0).
+
+week2_experiment_results.csv: Windows 80 rows, Linux 80 rows, columns 35.
+  Columns equal in every row: 31 of 35.
+  Columns that differ (rows): storage_bytes (60), insert_ms (80), query_ms (80), total_ms (80)
+week2_hash_comparison.csv: Windows 20 rows, Linux 20 rows, columns 22.
+  Columns equal in every row: 22 of 22.
+  Columns that differ (rows): none
+
+Windows: total FN over 80 runs = 0.
+Dataset digests (5 seeds) equal: True.
+
+Why some columns differ:
+- insert_ms, query_ms, total_ms: timings depend on the computer and its load. Not comparable between machines.
+- storage_bytes: Bits.capacity() of std::vector<bool>. MinGW (g++ 16.2.0, Windows) stores bits in 32-bit words, Linux libstdc++ (g++ 13.3.0) in 64-bit words, so the rounding differs by up to 4 bytes (example E01: 31,252 vs 31,256 bytes). The theory size m/8 and all counts are the same.
+- The same storage rounding changes the Actual line of test T59 (Getstoragebytes); T59 checks a range, so it passes on both.
+
+Conclusion: TP, TN, FP, FN, set bits, FPR, probes and digests are identical on Windows and Linux for this run. This is agreement for these two compilers only.

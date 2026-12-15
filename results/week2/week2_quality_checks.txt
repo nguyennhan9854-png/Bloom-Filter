@@ -1,0 +1,15 @@
+WEEK 2 QUALITY CHECKS (Linux cloud workspace, run by Claude, 2026-12-15)
+
+1. Warnings: CMake Release with -Wall -Wextra -Wpedantic -Wshadow: 0 warnings (bloom_core, bloom_demo, bloom_tests, bloom_diagnostic, bloom_week2).
+
+2. AddressSanitizer + UndefinedBehaviorSanitizer (Debug build):
+   bloom_tests: 69/69 PASS, no sanitizer report.
+   bloom_week2 (full suite): exit 0, no sanitizer report.
+   bloom_demo (hand traces + Week 2 lab options 2, 3, 4): no sanitizer report.
+
+3. Mutation check: early exit removed in BloomFilter::Inspectquery (return replaced by continue).
+   Result:  Passed : 57,  Failed : 12, exit code 1.
+   Failed tests: T04 T24 T25 T26 T38 T42 T43 T47 T54 T56 T62 T69 
+   The change was made in a temporary copy only; the project code is unchanged.
+
+4. CTest: 100% tests passed (1 test target).

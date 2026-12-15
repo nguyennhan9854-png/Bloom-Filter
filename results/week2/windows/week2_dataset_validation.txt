@@ -1,0 +1,51 @@
+WEEK 2 DATASET VALIDATION
+Compiler: g++ 16.2.0, OS: Windows, build: release (NDEBUG)
+Generator: DataGenerator(seed), lowercase words, length 5 to 10, mt19937_64.
+Requested: 50000 members and 50000 non-members per seed.
+
+Seed 42
+  Members        : 50000
+  Non-members    : 50000
+  Distinct and disjoint : yes
+  Same data when generated again : yes
+  Digest (FNV-1a of all words) : 0x51cca0553ff3b55e
+  First members  : imgte, kilpemujm, wznlw
+  First non-members : cbnzbnvoo, wiyxey, okawswigux
+
+Seed 1001
+  Members        : 50000
+  Non-members    : 50000
+  Distinct and disjoint : yes
+  Same data when generated again : yes
+  Digest (FNV-1a of all words) : 0x3db732d6339aa886
+  First members  : qxjcm, yrwjsebr, vdzph
+  First non-members : ophhwtfstj, qxwch, gwxdetdd
+
+Seed 2026
+  Members        : 50000
+  Non-members    : 50000
+  Distinct and disjoint : yes
+  Same data when generated again : yes
+  Digest (FNV-1a of all words) : 0x466d80e366340e43
+  First members  : onyuxmtqof, fzilhc, wdqrxbco
+  First non-members : nzjgyx, jkpeqph, vcvdgxc
+
+Seed 31337
+  Members        : 50000
+  Non-members    : 50000
+  Distinct and disjoint : yes
+  Same data when generated again : yes
+  Digest (FNV-1a of all words) : 0xa2be3bf748f38b62
+  First members  : juwap, agnenntb, lsafwsgwj
+  First non-members : tqtlsypc, sxfrdstjwc, aykrykmcq
+
+Seed 777777
+  Members        : 50000
+  Non-members    : 50000
+  Distinct and disjoint : yes
+  Same data when generated again : yes
+  Digest (FNV-1a of all words) : 0xcc3df892adae2c1e
+  First members  : jrxlyop, dwcyh, jqjtrrwyb
+  First non-members : mweqifnbp, pvnnzsrcs, kdgcgou
+
+The digest lets another computer check that it generated the same words.

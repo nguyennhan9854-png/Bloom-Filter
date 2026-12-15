@@ -148,6 +148,11 @@ double BloomFilter::Getfillratio() const {
     return static_cast<double>(Setbitcount) / static_cast<double>(Bitcount);
 }
 
+// std::vector<bool> packs bits into machine words, so this is ceil(m / word bits) words.
+std::size_t BloomFilter::Getstoragebytes() const {
+    return (Bits.capacity() + 7) / 8;
+}
+
 std::size_t BloomFilter::Getinsertcount() const {
     return Insertcount;
 }

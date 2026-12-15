@@ -38,6 +38,7 @@ public:
     std::size_t Gethashcount() const;
     std::size_t Getsetbitcount() const;
     double Getfillratio() const;
+    std::size_t Getstoragebytes() const; // Bytes reserved by the packed bit array
     std::size_t Getinsertcount() const; // Number of Add() calls, not distinct items
     HashStrategy Gethashstrategy() const;
     bool Getbit(std::size_t Index) const; // Throws std::out_of_range

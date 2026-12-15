@@ -17,6 +17,7 @@ add_library(bloom_core
     src/HashFunctions.cpp
     src/DataGenerator.cpp
     src/ExperimentStats.cpp
+    src/Experiment.cpp
 )
 target_include_directories(bloom_core PUBLIC include)
 
@@ -29,6 +30,10 @@ target_link_libraries(bloom_tests PRIVATE bloom_core)
 # Week 1.1 diagnostic tool (hash quality). Not the Week 2 benchmark.
 add_executable(bloom_diagnostic tools/hash_diagnostic.cpp)
 target_link_libraries(bloom_diagnostic PRIVATE bloom_core)
+
+# Week 2 experiment runner: 50,000 + 50,000 suite, hash comparison and timing.
+add_executable(bloom_week2 tools/week2_experiments.cpp)
+target_link_libraries(bloom_week2 PRIVATE bloom_core)
 
 enable_testing()
 add_test(NAME bloom_tests COMMAND bloom_tests)

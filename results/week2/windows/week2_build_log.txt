@@ -1,0 +1,4 @@
+﻿
+### bloom_tests (exit 0)
+### bloom_week2 (exit 0)
+### bloom_demo (exit 0)

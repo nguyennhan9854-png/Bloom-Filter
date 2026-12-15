@@ -1,6 +1,6 @@
 # Week 2 Plan
 
-Status: plan only. Nothing in this file has been implemented.
+Status (2026-12-15): implemented by Claude (AI). See docs/Week2_Report.md and docs/week2/Experiment_Design.md. The decisions below were taken from the team's Week 2 prompt: both Standard and Mixed hash, even m in the main suite plus a prime-m comparison (500,009), DataGenerator with seeds 42, 1001, 2026, 31337, 777777, eight settings E01-E08. Differences from this plan: the runner is tools/week2_experiments.cpp (bloom_week2); results are CSV plus TXT in results/week2/; confidence intervals and charts were done in Week 2 because the lecturer asked to compare theory and experiment now.
 
 ## Goal
 

@@ -6,3 +6,4 @@ out/
 *.obj
 *.pdb
 *.ilk
+build-week2-windows/

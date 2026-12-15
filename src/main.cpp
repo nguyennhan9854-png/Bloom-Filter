@@ -1,7 +1,8 @@
 // main.cpp
-// BLOOM LAB: Week 1 console application for the Bloom filter.
+// BLOOM LAB: console application for the Bloom filter (Week 1 features and the Week 2 lab).
 
 #include <cstdint>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <memory>
@@ -12,6 +13,7 @@
 #include <vector>
 #include "BloomFilter.h"
 #include "DataGenerator.h"
+#include "Experiment.h"
 #include "ExperimentStats.h"
 #include "HashFunctions.h"
 
@@ -28,6 +30,8 @@ const std::size_t DEFAULT_HASHES = 3;
 const std::size_t MAX_BITS_IN_DEMO = 100000000; // About 12 MB of bits
 const std::size_t MAX_HASHES_IN_DEMO = 64;
 const std::size_t MAX_EVALUATION_WORDS = 20000; // Small Week 1 experiment only
+const std::size_t MAX_EXPERIMENT_WORDS = 200000; // Week 2 lab limit per list
+const std::size_t CONSOLE_REPEATS = 3; // Timing repeats in the Week 2 lab (median)
 const std::size_t MAX_SEED = 999999999;
 const std::size_t BAR_WIDTH = 30;
 const std::size_t DENSITY_CELLS = 64;
@@ -199,6 +203,7 @@ void Printdashboard(const BloomFilter& Filter) {
               << "[6] Hand-Trace Demonstration\n"
               << "[7] Reset Filter\n"
               << "[8] Membership Evaluation\n"
+              << "[9] Week 2 Experiment Lab\n"
               << "[0] Exit\n";
     Printwideline();
 }
@@ -305,6 +310,63 @@ void Tracehandquery(const BloomFilter& Filter, const std::string& Word, bool Act
               << Outcomelabel(Actualmembership, Result.Possiblypresent) << "\n";
 }
 
+// Week 2 hand traces. Expected values: docs/week2/Hand_Trace_Answer_Key.md.
+void Runweek2traces() {
+    Printline();
+    std::cout << "PART D (WEEK 2, NHAN): TOY HASH, m = 13, k = 4, EARLY EXIT\n"
+              << "  Insert: hat, ram. Query: hat, ink, jam, map, box, pen.\n";
+    Printline();
+    BloomFilter Earlyexit(13, 4, HashStrategy::TOY);
+    ExperimentStats Earlystats;
+    std::cout << "  Initial bits     : " << Earlyexit.Getbitarraystring() << "\n";
+    Tracehandinsert(Earlyexit, "hat");
+    Tracehandinsert(Earlyexit, "ram");
+    std::cout << "\n";
+    std::size_t Probes = 0;
+    std::size_t Queries = 0;
+    for (const std::string Word : {"hat", "ink", "jam", "map", "box", "pen"}) {
+        Tracehandquery(Earlyexit, Word, Word == "hat", Earlystats);
+        Probes += Earlyexit.Inspectquery(Word).Checkedbits;
+        ++Queries;
+    }
+    const std::size_t Maxprobes = Queries * Earlyexit.Gethashcount();
+    std::cout << "\n  Probes used = " << Probes << ", without early exit = " << Queries << " x "
+              << Earlyexit.Gethashcount() << " = " << Maxprobes << ", saved = " << Maxprobes - Probes << " ("
+              << Percent(static_cast<double>(Maxprobes - Probes) / static_cast<double>(Maxprobes), 1) << ")\n"
+              << "  Note: \"pen\" was never inserted but all 4 bits are 1: a false positive.\n";
+    Printline();
+    std::cout << "\n";
+    Printline();
+    std::cout << "PART E (WEEK 2, LUAN): TOY HASH, m = 17, k = 3, MEASURED VS THEORY\n"
+              << "  Insert: cow, hen, owl, yak. Query them and elk, emu, ape, ewe.\n";
+    Printline();
+    BloomFilter Animals(17, 3, HashStrategy::TOY);
+    ExperimentStats Stats;
+    std::cout << "  Initial bits     : " << Animals.Getbitarraystring() << "\n";
+    for (const std::string Word : {"cow", "hen", "owl", "yak"}) {
+        Tracehandinsert(Animals, Word);
+    }
+    std::cout << "\n";
+    for (const std::string Word : {"cow", "hen", "owl", "yak"}) {
+        Tracehandquery(Animals, Word, true, Stats);
+    }
+    for (const std::string Word : {"elk", "emu", "ape", "ewe"}) {
+        Tracehandquery(Animals, Word, false, Stats);
+    }
+    const double Theory = bloom::Theoreticalfalsepositiverate(17, 3, 4);
+    std::cout << "\n  TP = " << Stats.Gettruepositive() << ", TN = " << Stats.Gettruenegative()
+              << ", FP = " << Stats.Getfalsepositive() << ", FN = " << Stats.Getfalsenegative() << "\n"
+              << "  FPR = " << Stats.Getfalsepositive() << " / " << Stats.Getnonmemberqueries() << " = "
+              << Ratetext(Stats.Getfalsepositiverate(), "no non-members") << ", FNR = "
+              << Ratetext(Stats.Getfalsenegativerate(), "no members") << "\n"
+              << "  Fill ratio = " << Animals.Getsetbitcount() << " / 17 = " << Percent(Animals.Getfillratio()) << "\n"
+              << "  Theory FPR ~= (1 - e^(-3 * 4 / 17))^3 = " << Percent(Theory) << "\n"
+              << "  Note: 1 false positive in only 4 non-members gives 25%; one query more or less\n"
+              << "        changes the rate by 25 points, so a tiny sample cannot match the theory.\n";
+    Printline();
+}
+
+
 // Fixed hand-trace examples; expected values are listed in docs/Hand_Trace.md.
 void Runhandtrace() {
     Printline();
@@ -367,6 +429,8 @@ void Runhandtrace() {
               << "  Note: \"atn\" has the same letters and first letter as \"ant\", so the toy hash gives\n"
               << "        identical h1 and h2. This is a hash collision, not a filter error.\n";
     Printline();
+    std::cout << "\n";
+    Runweek2traces();
 }
 
 // A new size or hash strategy needs a new bit array: old bits were placed by the old hash,
@@ -518,9 +582,236 @@ void Membershipevaluation(const BloomFilter& Current) {
     Printfield("Fill ratio", Percent(Testfilter.Getfillratio()) + " " + Fillbar(Testfilter.Getfillratio()),
                WIDE_LABEL_WIDTH);
     Printwideline();
-    std::cout << "  Small single-seed run to check the module; not the Week 2 benchmark.\n";
+    std::cout << "  Small single-seed run to check the module; the Week 2 experiments are in option 9.\n";
     if (Current.Gethashstrategy() == HashStrategy::TOY) {
         std::cout << "  Toy hashing has poor distribution; expect an FPR far above theory.\n";
+    }
+}
+
+
+std::string Strategymenutext() {
+    return "    [1] Standard - FNV-1a + DJB2 (baseline)\n"
+           "    [2] Mixed    - fmix64 of both hashes\n";
+}
+
+bool Askstrategy(HashStrategy& Strategy) {
+    std::size_t Choice = 0;
+    std::cout << "  Hash strategy (Toy is for hand traces only):\n" << Strategymenutext();
+    if (!Asknumber("  Select strategy (1-2): ", 1, 2, Choice)) {
+        return false;
+    }
+    Strategy = Choice == 1 ? HashStrategy::STANDARD : HashStrategy::MIXED;
+    return true;
+}
+
+void Printexperiment(const bloom::ExperimentResult& Result) {
+    Printwideline();
+    std::cout << "  EXPERIMENT " << Result.Config.Id << " - " << bloom::Getstrategyname(Result.Config.Strategy) << "\n";
+    Printwideline();
+    Printfield("m, k, n", std::to_string(Result.Config.m) + ", " + std::to_string(Result.Config.k) + ", " +
+                              std::to_string(Result.Membercount), WIDE_LABEL_WIDTH);
+    Printfield("Seed", std::to_string(Result.Seed), WIDE_LABEL_WIDTH);
+    Printfield("Queries", std::to_string(Result.Membercount + Result.Nonmembercount) + " (" +
+                              std::to_string(Result.Membercount) + " members, " +
+                              std::to_string(Result.Nonmembercount) + " non-members)", WIDE_LABEL_WIDTH);
+    Printfield("TP / TN / FP / FN", std::to_string(Result.Truepositive) + " / " + std::to_string(Result.Truenegative) +
+                                        " / " + std::to_string(Result.Falsepositive) + " / " +
+                                        std::to_string(Result.Falsenegative), WIDE_LABEL_WIDTH);
+    Printfield("Accuracy", Percent(Result.Accuracy, 3), WIDE_LABEL_WIDTH);
+    Printfield("Measured FPR", Percent(Result.Fpr, 3) + "  95% CI [" + Percent(Result.Fprci.Low, 3) + ", " +
+                                   Percent(Result.Fprci.High, 3) + "]", WIDE_LABEL_WIDTH);
+    Printfield("Theoretical FPR", "~" + Percent(Result.Theoryfpr, 3) + "  (1 - e^(-kn/m))^k", WIDE_LABEL_WIDTH);
+    std::ostringstream Gap;
+    Gap << std::fixed << std::setprecision(3) << Result.Fprgap * 100.0 << " percentage points";
+    Printfield("Gap", Gap.str(), WIDE_LABEL_WIDTH);
+    Printfield("FNR", Percent(Result.Fnr, 3), WIDE_LABEL_WIDTH);
+    std::ostringstream Optimal;
+    Optimal << std::fixed << std::setprecision(2) << Result.Optimalk << "  (m / n) ln 2";
+    Printfield("Optimal k", Optimal.str(), WIDE_LABEL_WIDTH);
+    Printfield("Set bits", std::to_string(Result.Setbits) + " / " + std::to_string(Result.Config.m), WIDE_LABEL_WIDTH);
+    Printfield("Fill ratio", Percent(Result.Fillratio) + " (expected " + Percent(Result.Expectedfill) + ")",
+               WIDE_LABEL_WIDTH);
+    Printfield("Early exit", std::to_string(Result.Actualprobes) + " of " + std::to_string(Result.Maxprobes) +
+                                 " probes, saved " + Percent(Result.Savedratio, 1), WIDE_LABEL_WIDTH);
+    std::ostringstream Time;
+    Time << std::fixed << std::setprecision(3) << "insert " << Result.Insertms << " ms, query "
+         << Result.Queryms << " ms, total " << Result.Totalms << " ms";
+    Printfield("Time (median)", Time.str(), WIDE_LABEL_WIDTH);
+    Printfield("Memory", std::to_string(Result.Theorybytes) + " bytes for m bits, " +
+                             std::to_string(Result.Storagebytes) + " bytes reserved", WIDE_LABEL_WIDTH);
+    Printwideline();
+}
+
+bloom::Dataset Askdataset(std::size_t& Seed) {
+    std::size_t Members = 0;
+    std::size_t Nonmembers = 0;
+    const std::string Limit = std::to_string(MAX_EXPERIMENT_WORDS);
+    if (!Asknumberdefault("  Members n (1-" + Limit + ", Enter = 50000): ", 1, MAX_EXPERIMENT_WORDS, 50000,
+                          Members) ||
+        !Asknumberdefault("  Non-members (1-" + Limit + ", Enter = 50000): ", 1, MAX_EXPERIMENT_WORDS, 50000,
+                          Nonmembers) ||
+        !Asknumberdefault("  Seed (0-" + std::to_string(MAX_SEED) + ", Enter = 42): ", 0, MAX_SEED, 42, Seed)) {
+        return bloom::Dataset{};
+    }
+    std::cout << "  Generating and checking the dataset...\n";
+    bloom::Dataset Data = bloom::DataGenerator(Seed).Generate(Members, Nonmembers);
+    if (!bloom::DataGenerator::Isvaliddataset(Data)) {
+        throw std::runtime_error("Generated dataset is not distinct and disjoint.");
+    }
+    std::cout << "  Dataset ok: " << Data.Members.size() << " distinct members, " << Data.Nonmembers.size()
+              << " distinct non-members, no overlap.\n";
+    return Data;
+}
+
+void Runoneexperiment(std::vector<bloom::ExperimentResult>& Results) {
+    std::size_t Choice = 0;
+    std::cout << "  Settings:\n";
+    const std::vector<bloom::ExperimentConfig> Suite = bloom::Week2suite(HashStrategy::STANDARD);
+    for (std::size_t i = 0; i < Suite.size(); ++i) {
+        std::cout << "    [" << i + 1 << "] " << Suite[i].Id << "  m = " << Suite[i].m << ", k = " << Suite[i].k << "\n";
+    }
+    std::cout << "    [9] Custom m and k\n";
+    if (!Asknumber("  Select (1-9): ", 1, 9, Choice)) {
+        return;
+    }
+    bloom::ExperimentConfig Config;
+    if (Choice == 9) {
+        Config.Id = "CUSTOM";
+        if (!Asknumber("  m (1-" + std::to_string(MAX_BITS_IN_DEMO) + "): ", 1, MAX_BITS_IN_DEMO, Config.m) ||
+            !Asknumber("  k (1-" + std::to_string(MAX_HASHES_IN_DEMO) + "): ", 1, MAX_HASHES_IN_DEMO, Config.k)) {
+            return;
+        }
+    } else {
+        Config = Suite[Choice - 1];
+    }
+    if (!Askstrategy(Config.Strategy)) {
+        return;
+    }
+    std::size_t Seed = 0;
+    const bloom::Dataset Data = Askdataset(Seed);
+    if (Data.Members.empty()) {
+        return;
+    }
+    Results.push_back(bloom::Runexperiment(Config, Data, Seed, CONSOLE_REPEATS));
+    Printexperiment(Results.back());
+}
+
+void Runsuite(std::vector<bloom::ExperimentResult>& Results) {
+    HashStrategy Strategy = HashStrategy::STANDARD;
+    if (!Askstrategy(Strategy)) {
+        return;
+    }
+    std::size_t Seed = 0;
+    const bloom::Dataset Data = Askdataset(Seed);
+    if (Data.Members.empty()) {
+        return;
+    }
+    Printwideline();
+    std::cout << "  SUITE E01-E08 - " << bloom::Getstrategyname(Strategy) << ", seed " << Seed << "\n";
+    Printwideline();
+    std::cout << "  ID   m        k   FP      measured  theory    fill     saved   time ms\n";
+    for (const bloom::ExperimentConfig& Config : bloom::Week2suite(Strategy)) {
+        Results.push_back(bloom::Runexperiment(Config, Data, Seed, CONSOLE_REPEATS));
+        const bloom::ExperimentResult& R = Results.back();
+        std::cout << "  " << std::left << std::setw(5) << R.Config.Id << std::setw(9) << R.Config.m << std::setw(4)
+                  << R.Config.k << std::setw(8) << R.Falsepositive << std::setw(10) << Percent(R.Fpr, 3)
+                  << std::setw(10) << Percent(R.Theoryfpr, 3) << std::setw(9) << Percent(R.Fillratio, 1)
+                  << std::setw(8) << Percent(R.Savedratio, 1) << std::fixed << std::setprecision(2)
+                  << R.Totalms << std::right << "\n";
+    }
+    Printwideline();
+    std::cout << "  Results kept for export (option 4). FN must be 0 in every row.\n";
+}
+
+void Runhashcomparison(std::vector<bloom::ExperimentResult>& Results) {
+    std::size_t Seed = 0;
+    const bloom::Dataset Data = Askdataset(Seed);
+    if (Data.Members.empty()) {
+        return;
+    }
+    std::size_t Primem = 500000;
+    while (!bloom::Isprime(Primem)) {
+        ++Primem;
+    }
+    Printwideline();
+    std::cout << "  HASH COMPARISON, k = 7, seed " << Seed << " (prime m = " << Primem << ")\n";
+    Printwideline();
+    std::cout << "  hash      m        measured  theory    even hits  all-even items\n";
+    for (std::size_t m : {static_cast<std::size_t>(500000), Primem}) {
+        for (HashStrategy Strategy : {HashStrategy::STANDARD, HashStrategy::MIXED}) {
+            const bloom::ExperimentConfig Config{m % 2 == 0 ? "H-EVEN" : "H-PRIME", m, 7, Strategy};
+            Results.push_back(bloom::Runexperiment(Config, Data, Seed, 1));
+            const bloom::ExperimentResult& R = Results.back();
+            const BloomFilter Filter(m, 7, Strategy);
+            const bloom::PositionStats P = bloom::Analyzepositions(Filter, Data.Members);
+            std::cout << "  " << std::left << std::setw(10) << (Strategy == HashStrategy::STANDARD ? "Standard" : "Mixed")
+                      << std::setw(9) << m << std::setw(10) << Percent(R.Fpr, 3) << std::setw(10)
+                      << Percent(R.Theoryfpr, 3) << std::setw(11)
+                      << Percent(static_cast<double>(P.Evenhits) / static_cast<double>(P.Totalhits), 1)
+                      << P.Allevenitems << std::right << "\n";
+        }
+    }
+    Printwideline();
+    std::cout << "  Even hits near 50% means the positions are spread over odd and even bits.\n"
+              << "  Standard with even m puts about 71% of the hits on even bits (parity link).\n";
+}
+
+void Exportresults(const std::vector<bloom::ExperimentResult>& Results) {
+    if (Results.empty()) {
+        std::cout << "  No results yet. Run an experiment first.\n";
+        return;
+    }
+    std::string Path;
+    if (!Readline("  File name (Enter = week2_console_results.csv): ", Path)) {
+        return;
+    }
+    Path = Trim(Path);
+    if (Path.empty()) {
+        Path = "week2_console_results.csv";
+    }
+    std::ofstream Out(Path, std::ios::binary);
+    Out << bloom::Resultcsvheader() << "\n";
+    for (const bloom::ExperimentResult& Result : Results) {
+        Out << bloom::Resultcsvrow(Result) << "\n";
+    }
+    if (!Out) {
+        std::cout << "  Could not write " << Path << ".\n";
+        return;
+    }
+    std::cout << "  Saved " << Results.size() << " rows to " << Path << ".\n";
+}
+
+// Week 2 menu. Uses separate filters; the main filter of the dashboard is not changed.
+void Week2lab() {
+    std::vector<bloom::ExperimentResult> Results;
+    while (true) {
+        std::cout << "\n";
+        Printwideline();
+        std::cout << "           WEEK 2 EXPERIMENT LAB\n";
+        Printwideline();
+        std::cout << "[1] Run one experiment (preset or custom m, k)\n"
+                  << "[2] Run suite E01-E08 (theory vs measured)\n"
+                  << "[3] Hash strategy comparison (even vs prime m)\n"
+                  << "[4] Export results of this session to CSV\n"
+                  << "[0] Back to the main menu\n";
+        Printwideline();
+        std::size_t Choice = 0;
+        if (!Asknumber("Select an option: ", 0, 4, Choice) || Choice == 0) {
+            return;
+        }
+        try {
+            if (Choice == 1) {
+                Runoneexperiment(Results);
+            } else if (Choice == 2) {
+                Runsuite(Results);
+            } else if (Choice == 3) {
+                Runhashcomparison(Results);
+            } else {
+                Exportresults(Results);
+            }
+        } catch (const std::exception& Error) {
+            std::cout << "  Error: " << Error.what() << "\n";
+        }
     }
 }
 
@@ -532,7 +823,7 @@ int main() {
     while (true) {
         Printdashboard(*Filter);
         std::size_t Choice = 0;
-        if (!Asknumber("Select an option: ", 0, 8, Choice)) {
+        if (!Asknumber("Select an option: ", 0, 9, Choice)) {
             std::cout << "\nEnd of input. Goodbye.\n";
             return 0;
         }
@@ -561,6 +852,9 @@ int main() {
                     break;
                 case 8:
                     Membershipevaluation(*Filter);
+                    break;
+                case 9:
+                    Week2lab();
                     break;
                 case 0:
                     std::cout << "Goodbye.\n";
