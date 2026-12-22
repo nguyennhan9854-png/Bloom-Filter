@@ -3,7 +3,8 @@
 DSA final project. Class DASA240179E_01FIE. Instructor: Huynh Xuan Phung.
 Team: Nguyen Trong Nhan, Phan Van Hai Luan.
 
-Status: Week 2 technical work done (2026-12-15); Week 1 approved by the lecturer (tag week1). Weeks 3 and 4 not started.
+Status: Week 3 technical work done (2026-12-22, branch week3, not pushed yet); Weeks 1 and 2 approved by the lecturer (tags week1, week2). Week 4 not started.
+Week 3 report: docs/Week3_Report.md (also .docx and .pdf). Week 3 results: results/week3/. Week 3 documents: docs/week3/. Real data: data/real/ (see data/README.md).
 Week 2 report: docs/Week2_Report.md (also .docx and .pdf). Week 2 results: results/week2/. Week 2 documents: docs/week2/.
 Week 1 report: docs/Week1_Report.md (also as docs/Week1_Report.docx and docs/Week1_Report.pdf, same content). Week 1.1 review fixes: docs/Week1_Review.md.
 Project status: docs/PROJECT_PROGRESS.md. Rules for AI assistants: CLAUDE.md. Hash quality finding: docs/Hash_Quality_Review.md.
@@ -13,14 +14,17 @@ Coding style and the full old-to-new name list: docs/Coding_Style.md. The requir
 
 - include/ and src/ hold the library code.
 - BloomFilter: the filter (m bits, k hash positions). Add(), Mightcontain(), Inspectquery() with QueryResult (probe counting, early exit), and the required wrappers add() and might_contain().
-- HashFunctions: three hash strategies: Standard (FNV-1a + DJB2, default), Mixed (fmix64 of both) and Toy (hand tracing only).
+- HashFunctions: three hash strategies: Mixed (fmix64 of both, the default since Week 3, DEFAULT_HASH_STRATEGY), Standard (FNV-1a + DJB2, the baseline, kept for comparison) and Toy (hand tracing only).
 - DataGenerator: member and non-member word lists with zero overlap; the same seed gives the same data in our tested builds.
 - ExperimentStats: TP, TN, FP, FN, FPR = FP / (FP + TN), FNR, Membership Evaluation, theoretical FPR.
 - Experiment (Week 2): one (m, k, hash) run on a fixed dataset with timing, probe counts, memory, Wilson 95% interval, CSV output; the E01-E08 settings.
-- src/main.cpp: BLOOM LAB console (bloom_demo): dashboard, strategy selection, Query Trace, bit-array view, statistics, hand traces (Parts A to E), reset, Membership Evaluation, Week 2 Experiment Lab (menu 9).
-- tests/test_bloom.cpp: 71 automated tests (bloom_tests). T01-T30 Week 1, T31-T41 Week 1.1, T42-T55 Week 1 Final, T56-T69 Week 2, T-NHAN-01 and T-LUAN-01 (the students' own Week 2 tests).
+- RealDataset (Week 3): reads a word list file (file errors, empty file, blank lines, duplicates, CR line ends, upper case) and splits it into members and non-members with a seed. The result is a normal Dataset for Runexperiment().
+- src/main.cpp: BLOOM LAB console (bloom_demo): dashboard, strategy selection, Query Trace, bit-array view, statistics, hand traces (Parts A to E), reset, Membership Evaluation, Experiment Lab with random or real data (menu 9).
+- tests/test_bloom.cpp: 81 automated tests (bloom_tests). T01-T30 Week 1, T31-T41 Week 1.1, T42-T55 Week 1 Final, T56-T69 Week 2, T-NHAN-01 and T-LUAN-01 (the students' own Week 2 tests), T70-T79 Week 3.
 - tools/week2_experiments.cpp: Week 2 experiment runner (bloom_week2): 50,000 + 50,000 words, E01-E08, two hashes, five seeds, hash comparison, timing. Writes results/week2/.
 - tools/week2_independent_check.py, tools/make_week2_charts.py, tools/run_week2_windows.ps1: independent Python check, charts, Windows one-step run.
+- tools/week3_experiments.cpp: Week 3 runner (bloom_week3): the same suite on the real word list. Writes results/week3/.
+- tools/week3_independent_check.py, tools/make_week3_charts.py, tools/get_real_dataset.py, tools/run_week3_windows.ps1: independent Python check of the real-data results, Week 3 analysis and charts, download check of the word list, Windows one-step run.
 - tools/hash_diagnostic.cpp: hash-quality diagnostic (bloom_diagnostic). Not the Week 2 benchmark.
 - tools/independent_hashes.py: a separate Python script that recomputes and asserts the hash values. The tests compare against its output.
 - results/: saved real outputs (tests, console session, EOF checks, hand traces, diagnostic). Files named week1_final_* are the current evidence; older files are kept as history.
@@ -65,9 +69,10 @@ build\Release\bloom_diagnostic.exe
 ## Build directly with g++ (no CMake)
 
 ```
-g++ -std=c++17 -Wall -Wextra -Iinclude src/BloomFilter.cpp src/HashFunctions.cpp src/DataGenerator.cpp src/ExperimentStats.cpp src/Experiment.cpp src/main.cpp -o bloom_demo.exe
-g++ -std=c++17 -Wall -Wextra -Iinclude src/BloomFilter.cpp src/HashFunctions.cpp src/DataGenerator.cpp src/ExperimentStats.cpp src/Experiment.cpp tests/test_bloom.cpp -o bloom_tests.exe
-g++ -std=c++17 -O2 -DNDEBUG -Iinclude src/BloomFilter.cpp src/HashFunctions.cpp src/DataGenerator.cpp src/ExperimentStats.cpp src/Experiment.cpp tools/week2_experiments.cpp -o bloom_week2.exe
+g++ -std=c++17 -Wall -Wextra -Iinclude src/BloomFilter.cpp src/HashFunctions.cpp src/DataGenerator.cpp src/ExperimentStats.cpp src/Experiment.cpp src/RealDataset.cpp src/main.cpp -o bloom_demo.exe
+g++ -std=c++17 -Wall -Wextra -Iinclude src/BloomFilter.cpp src/HashFunctions.cpp src/DataGenerator.cpp src/ExperimentStats.cpp src/Experiment.cpp src/RealDataset.cpp tests/test_bloom.cpp -o bloom_tests.exe
+g++ -std=c++17 -O2 -DNDEBUG -Iinclude src/BloomFilter.cpp src/HashFunctions.cpp src/DataGenerator.cpp src/ExperimentStats.cpp src/Experiment.cpp src/RealDataset.cpp tools/week2_experiments.cpp -o bloom_week2.exe
+g++ -std=c++17 -O2 -DNDEBUG -Iinclude src/BloomFilter.cpp src/HashFunctions.cpp src/DataGenerator.cpp src/ExperimentStats.cpp src/Experiment.cpp src/RealDataset.cpp tools/week3_experiments.cpp -o bloom_week3.exe
 g++ -std=c++17 -O2 -Iinclude src/BloomFilter.cpp src/HashFunctions.cpp src/DataGenerator.cpp src/ExperimentStats.cpp tools/hash_diagnostic.cpp -o bloom_diagnostic.exe
 bloom_tests.exe
 bloom_demo.exe
@@ -76,27 +81,49 @@ bloom_demo.exe
 ## Build directly with MSVC (Developer Command Prompt)
 
 ```
-cl /std:c++17 /EHsc /W4 /Iinclude src\BloomFilter.cpp src\HashFunctions.cpp src\DataGenerator.cpp src\ExperimentStats.cpp src\Experiment.cpp src\main.cpp /Fe:bloom_demo.exe
-cl /std:c++17 /EHsc /W4 /Iinclude src\BloomFilter.cpp src\HashFunctions.cpp src\DataGenerator.cpp src\ExperimentStats.cpp src\Experiment.cpp tests\test_bloom.cpp /Fe:bloom_tests.exe
+cl /std:c++17 /EHsc /W4 /Iinclude src\BloomFilter.cpp src\HashFunctions.cpp src\DataGenerator.cpp src\ExperimentStats.cpp src\Experiment.cpp src\RealDataset.cpp src\main.cpp /Fe:bloom_demo.exe
+cl /std:c++17 /EHsc /W4 /Iinclude src\BloomFilter.cpp src\HashFunctions.cpp src\DataGenerator.cpp src\ExperimentStats.cpp src\Experiment.cpp src\RealDataset.cpp tests\test_bloom.cpp /Fe:bloom_tests.exe
 ```
 
 ## Running
 
 - bloom_tests prints every test with ID, description, expected, actual and PASS or FAIL.
 - It ends with a summary. The exit code is 0 if all tests pass, 1 otherwise.
-- bloom_demo opens BLOOM LAB. Option 3 shows the Query Trace, option 6 the hand traces (Parts A to E), option 8 the Membership Evaluation, option 9 the Week 2 Experiment Lab. Press Enter at an evaluation prompt for the default value. Ctrl+Z then Enter (Windows) or Ctrl+D (Linux) exits at any prompt.
+- bloom_demo opens BLOOM LAB. Option 3 shows the Query Trace, option 6 the hand traces (Parts A to E), option 8 the Membership Evaluation, option 9 the Experiment Lab (random strings or the real word list). Press Enter at an evaluation prompt for the default value. Ctrl+Z then Enter (Windows) or Ctrl+D (Linux) exits at any prompt.
 - bloom_diagnostic runs the hash-quality diagnostic (seed 42, 50,000 + 50,000 words, about 0.2 s).
 - ctest (in the build folder) runs bloom_tests.
 - python tools/independent_hashes.py checks the hash values independently (exit code 0 = ok).
 - bloom_week2 [folder] runs the Week 2 experiments (about 3 s on Linux) and writes the CSV and TXT files; exit code 0 only if every consistency check passes.
 - python tools/week2_independent_check.py recomputes the seed-42 dataset and false positives in pure Python and compares them with the C++ results.
 - python tools/make_week2_charts.py redraws docs/week2/charts/ from the CSV files (needs matplotlib).
+- bloom_week3 [word list] [folder] runs the Week 3 experiments on the real word list (defaults data/real/words_alpha.txt and results/week3, about 5 s on Linux); exit code 0 only if every check passes.
+- python tools/week3_independent_check.py re-cleans and re-splits the word list in pure Python and compares digests and false positives with the C++ results.
+- python tools/make_week3_charts.py writes results/week3/week3_analysis.txt, week3_vs_week2_comparison.csv and docs/week3/charts/.
+- The word list is not stored in the repository. Download it first: python tools/get_real_dataset.py (pinned version, SHA-256 checked, written to data/real/words_alpha.txt). The tests T77-T79 read that file; without it they fail and bloom_tests prints a note. CMake gives the project folder to bloom_tests; without CMake, run bloom_tests from the project folder.
 
 To save the test output on Windows:
 
 ```
 build\bloom_tests.exe > results\week1_final_test_results_windows.txt
 ```
+
+## Week 3 (2026-12-22)
+
+Lecturer's requests for Week 3: (1) hours per member in the report, (2) choose the default hash strategy from the results and run real data with a clear source instead of random strings, (3) both members practise explaining the algorithm, code and results without notes.
+
+What was added: a real English word list (data/real/words_alpha.txt from github.com/dwyl/english-words, repository under the Unlicense, word list originally from Infochimps, pinned commit, SHA-256 checked; downloaded by tools/get_real_dataset.py, not redistributed; see data/README.md for the license status), the RealDataset loader and split, bloom_week3, a real-data option in console menu 9, tests T70-T79, Mixed as the default hash strategy (DEFAULT_HASH_STRATEGY). Hand traces keep the strategy named in their task (Toy; Part B stays Standard).
+
+Results on real words (50,000 + 50,000 per seed, 5 seeds, same settings as Week 2; details in docs/Week3_Report.md):
+
+- Mixed: theory inside the 95% interval in 8 of 8 settings (measured/theory 0.964 to 1.016). E07 (m = 500,000, k = 7): 0.790%, theory 0.819%.
+- Standard with even m: theory inside the interval in 1 of 8 settings, 1.2 to 4.0 times the theory for k > 1 (E07: 2.164%), the same parity effect as on random strings. With the prime m = 500,009: 0.818%.
+- FN = 0 in all 80 runs. A pure Python re-implementation gives the same split digests and false positives.
+- Time per item is about the same for both hashes (Mixed/Standard 0.96 for inserts, 1.03 for queries, one run on one machine).
+- Decision: Mixed is the default; Standard and Toy stay available. m and k defaults are not changed (docs/week3/Hash_Strategy_Decision.md).
+- Tests: 81/81 PASS on Linux, 0 warnings, ASan/UBSan clean. T17, T25, T45 and T60 now name the Standard hash explicitly (their expected values are unchanged). Windows run of tools/run_week3_windows.ps1: not done yet.
+- Hours per member (confirmed by the team, estimated actual hours): Nhan about 15 h, Luan about 16 h; details in docs/week3/Hours_Log.md and the report.
+- Oral practice: Nhan and Luan confirmed that they practised the explanation together without notes (no official oral result yet).
+- bloom_week3 exit codes: 0 all checks passed, 1 a check failed, 2 bad input (file, folder, too few words), 3 other error.
 
 ## Week 2 (2026-12-15)
 

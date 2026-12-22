@@ -1,0 +1,21 @@
+WEEK 3 INPUT ERROR CHECKS (bloom_week3 and console menu 9, Linux build, 2026-12-22 UTC)
+Each case was run after the fix in tools/week3_experiments.cpp. Exit code 2 = bad input, handled with a message.
+
+Case: a file with 2 valid words
+  ERROR: the word list has 2 distinct valid words, but 50000 members + 50000 non-members need 100000.
+  Exit code: 2
+Case: a missing file
+  ERROR: cannot open word list: missing.txt
+  (the word list is not stored in the repository; download it with python tools/get_real_dataset.py)
+  Exit code: 2
+Case: an empty file
+  ERROR: word list has no valid word: empty.txt
+  (the word list is not stored in the repository; download it with python tools/get_real_dataset.py)
+  Exit code: 2
+Case: real word list, output path is a file
+  ERROR: cannot use output folder output_is_a_file
+  Exit code: 2
+
+Console menu 9, real data, file with 2 words, 50,000 + 50,000 requested:
+  Error: the file has 2 distinct words, but 50000 + 50000 are needed
+  Console exit code after menu 0: 0 (the program continues to the menu after the error)

@@ -1,0 +1,24 @@
+SHA-256 of the word list: 3ed0c94610d8bcf7c11bbb49c56aa49c7234d32b66824df91f554169e572da48 matches data/real/SHA256SUMS.txt: yes
+Distinct words (Python): 370105  digest 0xf5ecdb358601833b  matches C++: yes
+Seed 42     split digest 0x21898f4caecaf87f  distinct and disjoint yes  matches C++: yes
+Seed 1001   split digest 0x8295f1e04a3f611e  distinct and disjoint yes  matches C++: yes
+Seed 2026   split digest 0x717035a229c461d5  distinct and disjoint yes  matches C++: yes
+Seed 31337  split digest 0x7e10c8a8f628e7fe  distinct and disjoint yes  matches C++: yes
+Seed 777777 split digest 0x300929fc27dafc8b  distinct and disjoint yes  matches C++: yes
+E01 Mixed    m=250000  k=3  FP  4578 (C++  4578)  set bits 112872 (C++ 112872)  FN 0  theory 0.091849  OK
+E01 Standard m=250000  k=3  FP  5727 (C++  5727)  set bits 109891 (C++ 109891)  FN 0  theory 0.091849  OK
+E02 Mixed    m=500000  k=3  FP   874 (C++   874)  set bits 129675 (C++ 129675)  FN 0  theory 0.017411  OK
+E02 Standard m=500000  k=3  FP  1230 (C++  1230)  set bits 127449 (C++ 127449)  FN 0  theory 0.017411  OK
+E03 Mixed    m=750000  k=3  FP   263 (C++   263)  set bits 135883 (C++ 135883)  FN 0  theory 0.005956  OK
+E03 Standard m=750000  k=3  FP   425 (C++   425)  set bits 134570 (C++ 134570)  FN 0  theory 0.005956  OK
+E04 Mixed    m=1000000 k=3  FP   137 (C++   137)  set bits 139324 (C++ 139324)  FN 0  theory 0.002703  OK
+E04 Standard m=1000000 k=3  FP   193 (C++   193)  set bits 138040 (C++ 138040)  FN 0  theory 0.002703  OK
+E05 Mixed    m=500000  k=1  FP  4701 (C++  4701)  set bits  47553 (C++  47553)  FN 0  theory 0.095163  OK
+E05 Standard m=500000  k=1  FP  4769 (C++  4769)  set bits  47600 (C++  47600)  FN 0  theory 0.095163  OK
+E06 Mixed    m=500000  k=5  FP   480 (C++   480)  set bits 196832 (C++ 196832)  FN 0  theory 0.009431  OK
+E06 Standard m=500000  k=5  FP   971 (C++   971)  set bits 190459 (C++ 190459)  FN 0  theory 0.009431  OK
+E07 Mixed    m=500000  k=7  FP   360 (C++   360)  set bits 251843 (C++ 251843)  FN 0  theory 0.008194  OK
+E07 Standard m=500000  k=7  FP  1117 (C++  1117)  set bits 240136 (C++ 240136)  FN 0  theory 0.008194  OK
+E08 Mixed    m=500000  k=10 FP   472 (C++   472)  set bits 315898 (C++ 315898)  FN 0  theory 0.010186  OK
+E08 Standard m=500000  k=10 FP  2045 (C++  2045)  set bits 292499 (C++ 292499)  FN 0  theory 0.010186  OK
+Independent check: all match

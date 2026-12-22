@@ -1,0 +1,93 @@
+BLOOM FILTER - WEEK 3 EXPERIMENTS (REAL DATA)
+Compiler: g++ 13.3.0, OS: Linux, build: release (NDEBUG)
+Word list: data/real/words_alpha.txt
+Output folder: results/week3
+
+WEEK 3 EXPERIMENT RESULTS (REAL DATA: data/real/words_alpha.txt)
+Compiler: g++ 13.3.0, OS: Linux, build: release (NDEBUG)
+Each run: insert 50000 members, query all 50000 members and 50000 non-members (100000 queries).
+Seeds: 42, 1001, 2026, 31337, 777777. Raw rows: week3_experiment_results.csv (80 runs).
+Theory: FPR ~= (1 - e^(-kn/m))^k. Gap = measured - theory in percentage points.
+Pooled: FP and TN added over the five seeds (250,000 non-member queries).
+
+Hash strategy: Standard (FNV-1a + DJB2)
+  E01  m=250000 k=3 (k_opt=3.47)
+      FPR pooled 11.396%  95% CI [11.272%, 11.521%]  per-seed range 11.074% to 11.588%
+      Theory 9.185%  gap 2.211 points  ratio 1.241
+      Parity model (Standard, even m) 11.342%
+      Fill 44.02% (expected 45.12%)  FN total 0  probes saved by early exit 21.95%
+  E02  m=500000 k=3 (k_opt=6.93)
+      FPR pooled 2.363%  95% CI [2.304%, 2.423%]  per-seed range 2.166% to 2.460%
+      Theory 1.741%  gap 0.622 points  ratio 1.357
+      Parity model (Standard, even m) 2.333%
+      Fill 25.54% (expected 25.92%)  FN total 0  probes saved by early exit 27.67%
+  E03  m=750000 k=3 (k_opt=10.40)
+      FPR pooled 0.841%  95% CI [0.806%, 0.878%]  per-seed range 0.812% to 0.894%
+      Theory 0.596%  gap 0.246 points  ratio 1.412
+      Parity model (Standard, even m) 0.824%
+      Fill 17.94% (expected 18.13%)  FN total 0  probes saved by early exit 29.65%
+  E04  m=1000000 k=3 (k_opt=13.86)
+      FPR pooled 0.386%  95% CI [0.362%, 0.411%]  per-seed range 0.362% to 0.402%
+      Theory 0.270%  gap 0.116 points  ratio 1.428
+      Parity model (Standard, even m) 0.380%
+      Fill 13.82% (expected 13.93%)  FN total 0  probes saved by early exit 30.62%
+  E05  m=500000 k=1 (k_opt=6.93)
+      FPR pooled 9.541%  95% CI [9.426%, 9.657%]  per-seed range 9.474% to 9.628%
+      Theory 9.516%  gap 0.025 points  ratio 1.003
+      Parity model (Standard, even m) 9.516%
+      Fill 9.51% (expected 9.52%)  FN total 0  probes saved by early exit 0.00%
+  E06  m=500000 k=5 (k_opt=6.93)
+      FPR pooled 1.854%  95% CI [1.802%, 1.908%]  per-seed range 1.720% to 1.942%
+      Theory 0.943%  gap 0.911 points  ratio 1.966
+      Parity model (Standard, even m) 1.837%
+      Fill 38.11% (expected 39.35%)  FN total 0  probes saved by early exit 33.06%
+  E07  m=500000 k=7 (k_opt=6.93)
+      FPR pooled 2.164%  95% CI [2.107%, 2.221%]  per-seed range 2.134% to 2.234%
+      Theory 0.819%  gap 1.344 points  ratio 2.641
+      Parity model (Standard, even m) 2.166%
+      Fill 48.05% (expected 50.34%)  FN total 0  probes saved by early exit 34.74%
+  E08  m=500000 k=10 (k_opt=6.93)
+      FPR pooled 4.076%  95% CI [3.999%, 4.154%]  per-seed range 3.972% to 4.180%
+      Theory 1.019%  gap 3.057 points  ratio 4.001
+      Parity model (Standard, even m) 4.137%
+      Fill 58.49% (expected 63.21%)  FN total 0  probes saved by early exit 34.72%
+
+Hash strategy: Mixed (fmix64 of FNV-1a and DJB2)
+  E01  m=250000 k=3 (k_opt=3.47)
+      FPR pooled 9.250%  95% CI [9.137%, 9.364%]  per-seed range 8.964% to 9.492%
+      Theory 9.185%  gap 0.065 points  ratio 1.007
+      Fill 45.14% (expected 45.12%)  FN total 0  probes saved by early exit 22.41%
+  E02  m=500000 k=3 (k_opt=6.93)
+      FPR pooled 1.725%  95% CI [1.675%, 1.777%]  per-seed range 1.646% to 1.778%
+      Theory 1.741%  gap -0.016 points  ratio 0.991
+      Fill 25.93% (expected 25.92%)  FN total 0  probes saved by early exit 27.89%
+  E03  m=750000 k=3 (k_opt=10.40)
+      FPR pooled 0.599%  95% CI [0.570%, 0.630%]  per-seed range 0.526% to 0.664%
+      Theory 0.596%  gap 0.004 points  ratio 1.006
+      Fill 18.13% (expected 18.13%)  FN total 0  probes saved by early exit 29.77%
+  E04  m=1000000 k=3 (k_opt=13.86)
+      FPR pooled 0.273%  95% CI [0.253%, 0.294%]  per-seed range 0.240% to 0.290%
+      Theory 0.270%  gap 0.003 points  ratio 1.009
+      Fill 13.93% (expected 13.93%)  FN total 0  probes saved by early exit 30.69%
+  E05  m=500000 k=1 (k_opt=6.93)
+      FPR pooled 9.511%  95% CI [9.397%, 9.627%]  per-seed range 9.260% to 9.668%
+      Theory 9.516%  gap -0.005 points  ratio 0.999
+      Fill 9.51% (expected 9.52%)  FN total 0  probes saved by early exit 0.00%
+  E06  m=500000 k=5 (k_opt=6.93)
+      FPR pooled 0.953%  95% CI [0.915%, 0.992%]  per-seed range 0.912% to 0.984%
+      Theory 0.943%  gap 0.010 points  ratio 1.010
+      Fill 39.35% (expected 39.35%)  FN total 0  probes saved by early exit 33.68%
+  E07  m=500000 k=7 (k_opt=6.93)
+      FPR pooled 0.790%  95% CI [0.756%, 0.825%]  per-seed range 0.720% to 0.868%
+      Theory 0.819%  gap -0.029 points  ratio 0.964
+      Fill 50.35% (expected 50.34%)  FN total 0  probes saved by early exit 35.77%
+  E08  m=500000 k=10 (k_opt=6.93)
+      FPR pooled 1.034%  95% CI [0.995%, 1.075%]  per-seed range 0.944% to 1.090%
+      Theory 1.019%  gap 0.016 points  ratio 1.016
+      Fill 63.22% (expected 63.21%)  FN total 0  probes saved by early exit 36.57%
+
+Hash comparison (k = 7, n = 50,000): week3_hash_comparison.csv. Prime m used: 500009.
+Timing (seed 42, median of 9 runs): week3_benchmark_results.csv.
+Timings depend on the computer and its load; compare them only within one run.
+
+Consistency checks: all passed

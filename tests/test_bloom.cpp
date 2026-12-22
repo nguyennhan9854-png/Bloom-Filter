@@ -3,11 +3,15 @@
 // T01-T30: Week 1 tests (inputs and expected results unchanged). T31-T41: Week 1.1 regressions.
 // T42-T55: Week 1 Final (Query Trace, ExperimentStats, new hand trace, hash strategies).
 // T56-T69: Week 2 (large-scale experiment, new hand traces D and E, Wilson interval, CSV).
+// T-NHAN-01, T-LUAN-01: the students' own Week 2 tests.
+// T70-T79: Week 3 (real word list loader, split, default hash strategy, real-data run).
 // Expected hash values come from tools/independent_hashes.py and the published
 // FNV-1a test vectors, not from this C++ code.
 
 #include <cmath>
 #include <cstdint>
+#include <filesystem>
+#include <fstream>
 #include <functional>
 #include <iomanip>
 #include <iostream>
@@ -22,6 +26,7 @@
 #include "Experiment.h"
 #include "ExperimentStats.h"
 #include "HashFunctions.h"
+#include "RealDataset.h"
 
 using namespace bloom;
 
@@ -56,6 +61,36 @@ std::string Booltext(bool Value) {
 
 Outcome Check(bool Condition, const std::string& Expected, const std::string& Actual) {
     return Outcome{Condition, Expected, Actual};
+}
+
+#ifndef BLOOM_SOURCE_DIR
+#define BLOOM_SOURCE_DIR "." // CMake sets the project folder; otherwise run from the project root
+#endif
+
+std::string Realwordfile() {
+    return std::string(BLOOM_SOURCE_DIR) + "/data/real/words_alpha.txt";
+}
+
+// Writes Text byte for byte to a file in the temp folder and returns its path.
+std::string Writetempfile(const std::string& Name, const std::string& Text) {
+    const std::filesystem::path Path = std::filesystem::temp_directory_path() / Name;
+    std::ofstream Out(Path, std::ios::binary);
+    Out << Text;
+    return Path.string();
+}
+
+std::string Joinwords(const std::vector<std::string>& Words) {
+    std::string Text;
+    for (std::size_t i = 0; i < Words.size(); ++i) {
+        Text += (i > 0 ? "," : "") + Words[i];
+    }
+    return Text;
+}
+
+std::string Hextext(std::uint64_t Value) {
+    std::ostringstream Out;
+    Out << "0x" << std::hex << std::setw(16) << std::setfill('0') << Value;
+    return Out.str();
 }
 
 // H2 is a multiple of 10, so Step = 0 for m = 10 (zero-step rule).
@@ -265,7 +300,7 @@ std::vector<TestCase> Buildtests() {
             std::vector<std::size_t> Expected;
             for (std::uint64_t i = 0; i < 5; ++i)
                 Expected.push_back(static_cast<std::size_t>((H1 + i * H2) % m)); // Small values, no overflow
-            BloomFilter f(1009, 5);
+            BloomFilter f(1009, 5, HashStrategy::STANDARD); // Expected values use the Standard hashes
             std::vector<std::size_t> Actual = f.Gethashindices(Word);
             return Check(Actual == Expected, Tostring(Expected), Tostring(Actual));
         }});
@@ -356,7 +391,7 @@ std::vector<TestCase> Buildtests() {
     Tests.push_back({"T25", "Production hash vs independent values",
         "m = 10, k = 3. Python gave cat [1,6,1], dog [3,6,9], bits 0101001001; acb is a false positive, fox is a true negative.",
         [] {
-            BloomFilter f(10, 3);
+            BloomFilter f(10, 3, HashStrategy::STANDARD); // Python values are for the Standard hashes
             bool Baseok = Fnv1a64("cat") == 17718013163177550631ULL &&
                           Djb2_64("cat") == 193488125ULL &&
                           Fnv1a64("dog") == 14604957094952335593ULL &&
@@ -686,7 +721,7 @@ std::vector<TestCase> Buildtests() {
         "Standard m = 2003, k = 4, 200 members, 300 non-members (seed 9). TP = 200, FN = 0, TN + FP = 300, totals consistent, FPR = FP / 300.",
         [] {
             const Dataset D = DataGenerator(9).Generate(200, 300);
-            BloomFilter F(2003, 4);
+            BloomFilter F(2003, 4, HashStrategy::STANDARD); // The recorded FP = 4 is for Standard
             for (const auto& W : D.Members) {
                 F.Add(W);
             }
@@ -987,8 +1022,8 @@ std::vector<TestCase> Buildtests() {
         "Standard k=7, 50,000 members: model share for even m = 0.5 + 0.5 * 3/7 = 0.7143; prime m about 0.5 (tolerance 0.01).",
         [] {
             const Dataset D = DataGenerator(42).Generate(50000, 0);
-            const PositionStats Even = Analyzepositions(BloomFilter(500000, 7), D.Members);
-            const PositionStats Prime = Analyzepositions(BloomFilter(500009, 7), D.Members);
+            const PositionStats Even = Analyzepositions(BloomFilter(500000, 7, HashStrategy::STANDARD), D.Members);
+            const PositionStats Prime = Analyzepositions(BloomFilter(500009, 7, HashStrategy::STANDARD), D.Members);
             const double Evenshare = static_cast<double>(Even.Evenhits) / static_cast<double>(Even.Totalhits);
             const double Primeshare = static_cast<double>(Prime.Evenhits) / static_cast<double>(Prime.Totalhits);
             const bool Ok = std::fabs(Evenshare - 0.7143) < 0.01 && std::fabs(Primeshare - 0.5) < 0.01;
@@ -1199,6 +1234,176 @@ std::vector<TestCase> Buildtests() {
                    << ", " << S.Gettotalqueries();
             return Check(Passed, "0.75, 0.25, 3, 9, 12", Actual.str());
         }});
+    Tests.push_back({"T70", "Week 3: word cleaning",
+        "Normalizeword removes CR, trims spaces and tabs and lower-cases A-Z only: \"  Apple\\r\" -> \"apple\", \"\\tWORD \\r\" -> \"word\", \"\\r\" -> \"\", \"Don't\" -> \"don't\".",
+        [] {
+            const std::string Actual = Normalizeword("  Apple\r") + "|" + Normalizeword("\tWORD \r") + "|" +
+                                       Normalizeword("\r") + "|" + Normalizeword("Don't");
+            return Check(Actual == "apple|word||don't", "apple|word||don't", Actual);
+        }});
+    Tests.push_back({"T71", "Week 3: valid word rule",
+        "Isvalidword accepts 1..64 letters a-z only: a, word, 64 letters are valid; empty, abc1, don't, naive with a non-ASCII byte, upper case, 65 letters are not.",
+        [] {
+            const bool Good = Isvalidword("a") && Isvalidword("word") && Isvalidword(std::string(64, 'z'));
+            const bool Bad = !Isvalidword("") && !Isvalidword("abc1") && !Isvalidword("don't") &&
+                             !Isvalidword("na\xc3\xafve") && !Isvalidword("Word") && !Isvalidword(std::string(65, 'z'));
+            return Check(Good && Bad, "valid 3 of 3, rejected 6 of 6", std::string(Good ? "valid 3 of 3" : "valid FAILED") +
+                         ", " + (Bad ? "rejected 6 of 6" : "rejection FAILED"));
+        }});
+    Tests.push_back({"T72", "Week 3: parsing blank lines, duplicates and bad lines",
+        "Lines \"Cat\\r\", \"\", \"  dog \", \" cat\", \"DOG\", \"123\", \"bird\", \"\\r\" (hand count): 8 lines, 2 empty, 1 invalid, 2 duplicates, 1 CR, 2 normalized, kept cat,dog,bird.",
+        [] {
+            std::istringstream In("Cat\r\n\n  dog \n cat\nDOG\n123\nbird\n\r\n");
+            WordlistStats S;
+            const std::vector<std::string> Words = Parsewordlist(In, S);
+            std::ostringstream Actual;
+            Actual << S.Linesread << " " << S.Emptylines << " " << S.Invalidlines << " " << S.Duplicatelines << " "
+                   << S.Crlines << " " << S.Normalizedlines << " " << S.Keptwords << " " << Joinwords(Words);
+            return Check(Actual.str() == "8 2 1 2 1 2 3 cat,dog,bird", "8 2 1 2 1 2 3 cat,dog,bird", Actual.str());
+        }});
+    Tests.push_back({"T73", "Week 3: file errors",
+        "Missing file -> std::runtime_error; empty file -> std::invalid_argument; file with only blank lines -> std::invalid_argument.",
+        [] {
+            WordlistStats S;
+            std::string Actual;
+            const std::string Missing = (std::filesystem::temp_directory_path() / "bloom_t73_missing.txt").string();
+            std::filesystem::remove(Missing);
+            try {
+                Loadwordlist(Missing, S);
+                Actual += "no error";
+            } catch (const std::runtime_error&) {
+                Actual += "missing: runtime_error";
+            }
+            try {
+                Loadwordlist(Writetempfile("bloom_t73_empty.txt", ""), S);
+                Actual += ", empty: no error";
+            } catch (const std::invalid_argument&) {
+                Actual += ", empty: invalid_argument";
+            }
+            try {
+                Loadwordlist(Writetempfile("bloom_t73_blank.txt", "\r\n   \n\t\n"), S);
+                Actual += ", blank: no error";
+            } catch (const std::invalid_argument&) {
+                Actual += ", blank: invalid_argument";
+            }
+            std::filesystem::remove(std::filesystem::temp_directory_path() / "bloom_t73_empty.txt");
+            std::filesystem::remove(std::filesystem::temp_directory_path() / "bloom_t73_blank.txt");
+            const std::string Expected = "missing: runtime_error, empty: invalid_argument, blank: invalid_argument";
+            return Check(Actual == Expected, Expected, Actual);
+        }});
+    Tests.push_back({"T74", "Week 3: reading a valid file with Windows line ends",
+        "File \"alpha\\r\\nBeta\\r\\nalpha\\r\\n\\r\\ngamma\\r\\n\" (hand count): 5 lines, 1 empty, 0 invalid, 1 duplicate, 3 CR, 1 normalized, kept alpha,beta,gamma.",
+        [] {
+            WordlistStats S;
+            const std::string Path = Writetempfile("bloom_t74.txt", "alpha\r\nBeta\r\nalpha\r\n\r\ngamma\r\n");
+            const std::vector<std::string> Words = Loadwordlist(Path, S);
+            std::filesystem::remove(Path);
+            std::ostringstream Actual;
+            Actual << S.Linesread << " " << S.Emptylines << " " << S.Invalidlines << " " << S.Duplicatelines << " "
+                   << S.Crlines << " " << S.Normalizedlines << " " << Joinwords(Words);
+            return Check(Actual.str() == "5 1 0 1 3 1 alpha,beta,gamma", "5 1 0 1 3 1 alpha,beta,gamma", Actual.str());
+        }});
+    Tests.push_back({"T75", "Week 3: split sizes, disjoint, reproducible, errors",
+        "Words a..t (20), Splitwords(5, 5, seed 42): first members h,b,l,n,c and non-members t,q,o,a,p (Python mt19937_64); disjoint; same again; seed 43 differs; 0 or too many words rejected.",
+        [] {
+            std::vector<std::string> Words;
+            for (char Letter = 'a'; Letter <= 't'; ++Letter) {
+                Words.push_back(std::string(1, Letter));
+            }
+            const Dataset D = Splitwords(Words, 5, 5, 42);
+            const bool Valid = DataGenerator::Isvaliddataset(D) && D.Members.size() == 5 && D.Nonmembers.size() == 5;
+            const bool Same = Joinwords(Splitwords(Words, 5, 5, 42).Members) == Joinwords(D.Members);
+            const bool Other = Joinwords(Splitwords(Words, 5, 5, 43).Members) != Joinwords(D.Members);
+            std::size_t Rejected = 0;
+            for (const auto& Counts : std::vector<std::pair<std::size_t, std::size_t>>{{0, 5}, {5, 0}, {15, 6}}) {
+                try {
+                    Splitwords(Words, Counts.first, Counts.second, 42);
+                } catch (const std::invalid_argument&) {
+                    ++Rejected;
+                }
+            }
+            std::ostringstream Actual;
+            Actual << Joinwords(D.Members) << " | " << Joinwords(D.Nonmembers) << " | valid " << Booltext(Valid)
+                   << ", same " << Booltext(Same) << ", other seed differs " << Booltext(Other) << ", rejected "
+                   << Rejected << " of 3";
+            const std::string Expected = "h,b,l,n,c | t,q,o,a,p | valid true, same true, other seed differs true, rejected 3 of 3";
+            return Check(Actual.str() == Expected, Expected, Actual.str());
+        }});
+    Tests.push_back({"T76", "Week 3: default hash strategy is Mixed",
+        "DEFAULT_HASH_STRATEGY is MIXED; BloomFilter(m, k) and ExperimentConfig use it; it gives the same positions as an explicit Mixed filter; Clear() keeps it; Standard and Toy stay available.",
+        [] {
+            BloomFilter Plain(1009, 7);
+            const BloomFilter Mixed(1009, 7, HashStrategy::MIXED);
+            const ExperimentConfig Config;
+            bool Samepositions = true;
+            for (const std::string Word : {"apple", "zebra", "bloom", ""}) {
+                Samepositions = Samepositions && Plain.Gethashindices(Word) == Mixed.Gethashindices(Word);
+            }
+            Plain.Add("apple");
+            Plain.Clear();
+            const bool Ok = DEFAULT_HASH_STRATEGY == HashStrategy::MIXED && Plain.Gethashstrategy() == HashStrategy::MIXED &&
+                            Config.Strategy == HashStrategy::MIXED && Samepositions &&
+                            BloomFilter(10, 3, HashStrategy::STANDARD).Gethashstrategy() == HashStrategy::STANDARD &&
+                            BloomFilter(10, 3, HashStrategy::TOY).Gethashstrategy() == HashStrategy::TOY;
+            return Check(Ok, "default Mixed everywhere, Standard and Toy available",
+                         Ok ? "default Mixed everywhere, Standard and Toy available" : "default strategy check failed, filter says " +
+                         Getstrategyname(Plain.Gethashstrategy()));
+        }});
+    Tests.push_back({"T77", "Week 3: the real word list loads as documented",
+        "data/real/words_alpha.txt: 370105 lines, 0 empty, 0 invalid, 0 duplicates, 370105 CR, 370105 kept; digest 0xf5ecdb358601833b (Python, tools/week3_independent_check.py).",
+        [] {
+            WordlistStats S;
+            Dataset All;
+            All.Members = Loadwordlist(Realwordfile(), S);
+            std::ostringstream Actual;
+            Actual << S.Linesread << " " << S.Emptylines << " " << S.Invalidlines << " " << S.Duplicatelines << " "
+                   << S.Crlines << " " << S.Keptwords << " " << Hextext(Datasetdigest(All));
+            const std::string Expected = "370105 0 0 0 370105 370105 0xf5ecdb358601833b";
+            return Check(Actual.str() == Expected, Expected, Actual.str());
+        }});
+    Tests.push_back({"T78", "Week 3: real 50,000 + 50,000 split is disjoint and portable",
+        "Seed 42: 50000 members, 50000 non-members, no duplicate, no overlap (checked with std::set), split digest 0x21898f4caecaf87f (Python mt19937_64 split).",
+        [] {
+            WordlistStats S;
+            const Dataset D = Splitwords(Loadwordlist(Realwordfile(), S), 50000, 50000, 42);
+            std::set<std::string> Seen(D.Members.begin(), D.Members.end());
+            const std::size_t Memberdistinct = Seen.size();
+            Seen.insert(D.Nonmembers.begin(), D.Nonmembers.end());
+            std::ostringstream Actual;
+            Actual << D.Members.size() << " " << D.Nonmembers.size() << " " << Memberdistinct << " " << Seen.size() << " "
+                   << Hextext(Datasetdigest(D));
+            const std::string Expected = "50000 50000 50000 100000 0x21898f4caecaf87f";
+            return Check(Actual.str() == Expected, Expected, Actual.str());
+        }});
+    Tests.push_back({"T79", "Week 3: Standard vs Mixed on the same real data (E07, seed 42)",
+        "Same members and non-members for both: FN = 0, counts add up, FP Standard 1117 and Mixed 360 (Python), Mixed below Standard, CSV row FP column equals the result.",
+        [] {
+            WordlistStats S;
+            const Dataset D = Splitwords(Loadwordlist(Realwordfile(), S), 50000, 50000, 42);
+            const ExperimentResult A = Runexperiment({"E07", 500000, 7, HashStrategy::STANDARD}, D, 42, 1);
+            const ExperimentResult B = Runexperiment({"E07", 500000, 7, HashStrategy::MIXED}, D, 42, 1);
+            auto Consistent = [](const ExperimentResult& R) {
+                return R.Falsenegative == 0 && R.Truepositive == 50000 && R.Truenegative + R.Falsepositive == 50000 &&
+                       R.Membercount == 50000 && R.Nonmembercount == 50000 && R.Setbits <= 500000;
+            };
+            std::string Csvfp;
+            std::istringstream Row(Resultcsvrow(B));
+            const std::string Header = Resultcsvheader();
+            std::istringstream Names(Header);
+            std::string Name;
+            std::string Cell;
+            while (std::getline(Names, Name, ',') && std::getline(Row, Cell, ',')) {
+                if (Name == "fp") {
+                    Csvfp = Cell;
+                }
+            }
+            std::ostringstream Actual;
+            Actual << "consistent " << Booltext(Consistent(A) && Consistent(B)) << ", FP Standard " << A.Falsepositive
+                   << ", FP Mixed " << B.Falsepositive << ", Mixed lower " << Booltext(B.Falsepositive < A.Falsepositive)
+                   << ", CSV fp " << Csvfp;
+            const std::string Expected = "consistent true, FP Standard 1117, FP Mixed 360, Mixed lower true, CSV fp 360";
+            return Check(Actual.str() == Expected, Expected, Actual.str());
+        }});
     return Tests;
 }
 
@@ -1207,8 +1412,12 @@ std::vector<TestCase> Buildtests() {
 int main() {
     const std::vector<TestCase> Tests = Buildtests();
     std::size_t Passed = 0;
-    std::cout << "BLOOM FILTER - AUTOMATED TESTS (WEEK 1 AND WEEK 2)\n";
+    std::cout << "BLOOM FILTER - AUTOMATED TESTS (WEEK 1 TO WEEK 3)\n";
     std::cout << "=====================================\n\n";
+    if (!std::filesystem::exists(Realwordfile())) { // the word list is downloaded, not stored in the repository
+        std::cout << "NOTE: " << Realwordfile() << " not found; T77-T79 need it.\n"
+                  << "      Download it first: python tools/get_real_dataset.py\n\n";
+    }
     for (const TestCase& Test : Tests) {
         Outcome Testoutcome{false, "", ""};
         try {

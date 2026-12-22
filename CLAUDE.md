@@ -21,6 +21,10 @@ build/bloom_demo           (BLOOM LAB console)
 build/bloom_diagnostic     (hash-quality diagnostic, not a benchmark)
 build/bloom_week2 results/week2   (Week 2 experiments; exit code 0 = all checks pass)
 python tools/week2_independent_check.py
+python tools/get_real_dataset.py   (downloads the Week 3 word list, SHA-256 checked; needed by T77-T79)
+build/bloom_week3 data/real/words_alpha.txt results/week3   (Week 3 real-data experiments)
+python tools/week3_independent_check.py
+python tools/make_week3_charts.py
 python tools/make_week2_charts.py
 python tools/independent_hashes.py
 ```
@@ -43,6 +47,8 @@ Before claiming any result: clean build with warnings on (-Wall -Wextra -Wpedant
 ## Algorithm rules
 
 - Never change the baseline hash (FNV-1a + DJB2) or its constants silently; it is the documented baseline.
+- Since Week 3 the default strategy is Mixed (DEFAULT_HASH_STRATEGY in HashFunctions.h). A test or hand trace that is about the Standard hash must name HashStrategy::STANDARD explicitly.
+- Real data is used byte-for-byte unchanged; cleaning happens only in Loadwordlist(). The word list is downloaded by tools/get_real_dataset.py (SHA-256 checked) and is not committed, because its redistribution rights are unclear. Never describe generated strings as real data.
 - Never change the hash function of an existing bit array; rebuild the filter instead (otherwise false negatives).
 - Queries must not modify the filter. No false negatives are allowed in any test.
 - Ground truth for TP, TN, FP, FN comes from the known dataset, never from the filter.
@@ -52,7 +58,7 @@ Before claiming any result: clean build with warnings on (-Wall -Wextra -Wpedant
 
 ## Tests
 
-- Keep all existing tests (T01 to T69, T-NHAN-01 and T-LUAN-01) and their expected results. Never change an expected value only to make a test pass.
+- Keep all existing tests (T01 to T69, T-NHAN-01, T-LUAN-01, T70 to T79) and their expected results. Never change an expected value only to make a test pass.
 - New tests need ID, name, description, expected, actual, PASS/FAIL, and must be meaningful (no padding).
 - Expected values should come from independent calculation (hand calculation or tools/independent_hashes.py), not from the program's own output.
 - The test program must return a nonzero exit code if any test fails.
@@ -71,7 +77,7 @@ Before claiming any result: clean build with warnings on (-Wall -Wextra -Wpedant
 
 - Do only the current week's scope. Do not implement later weeks early.
 - Week 2 (done 2026-12-15, technical part): official 50,000 + 50,000 experiment, 8 settings, 2 hashes, 5 seeds, timing and memory, theory vs measured with Wilson intervals (the lecturer asked for the comparison in Week 2). Results: results/week2/; report: docs/Week2_Report.md.
-- Week 3: measured vs theoretical FPR analysis, confidence intervals, charts, realistic use case.
+- Week 3 (done 2026-12-22, technical part, branch week3): lecturer's requests: hours per member, default hash chosen from results (Mixed), real data with a clear source (data/real/words_alpha.txt), oral practice. Results: results/week3/; report: docs/Week3_Report.md. Hours confirmed by the team on 2026-12-22 (estimated actual: Nhan about 15 h, Luan about 16 h); oral practice confirmed. No verified Windows run for Week 3.
 - Week 4: final report, integration, defense preparation.
 
 ## Documentation

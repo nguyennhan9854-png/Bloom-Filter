@@ -45,7 +45,7 @@ Write-Host $Version
 # 2. Build (stops at the first failure)
 Write-Step "Building (C++17, -O2, warnings on)"
 $Flags = @("-std=c++17", "-O2", "-DNDEBUG", "-Wall", "-Wextra", "-Wpedantic", "-Wshadow", "-Iinclude")
-$Core = @("src\BloomFilter.cpp", "src\HashFunctions.cpp", "src\DataGenerator.cpp", "src\ExperimentStats.cpp", "src\Experiment.cpp")
+$Core = @("src\BloomFilter.cpp", "src\HashFunctions.cpp", "src\DataGenerator.cpp", "src\ExperimentStats.cpp", "src\Experiment.cpp", "src\RealDataset.cpp")
 $Targets = @(
     @{ Name = "bloom_tests"; Main = "tests\test_bloom.cpp" },
     @{ Name = "bloom_week2"; Main = "tools\week2_experiments.cpp" },

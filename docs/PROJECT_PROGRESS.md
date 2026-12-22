@@ -1,6 +1,6 @@
 # Project Progress
 
-Last updated: 2026-12-15 (Week 2 technical work done; Nhan's handwritten Part D, own test T-NHAN-01 and Windows run; Luan's own test T-LUAN-01 and handwritten Part E; 71 tests).
+Last updated: 2026-12-22 (Week 3 done on branch week3, not pushed: real dataset, default hash Mixed, 81 tests; fixes after the ChatGPT review; hours and oral practice confirmed by the team; Windows run not verified by Claude).
 Rules for working on this project: CLAUDE.md.
 
 ## Overall status
@@ -8,7 +8,8 @@ Rules for working on this project: CLAUDE.md.
 - Week 1: complete and packaged for submission (Bloom-Filter-Week1-Ready-To-Submit.zip). Open student items are listed below.
 - Week 1: approved by the lecturer after checking the repository (commits 0c09b7f, 0b61c49; tag week1).
 - Week 2: technical part done on 2026-12-15 (code, 69 tests, 50,000 + 50,000 experiments, charts, report), confirmed on Windows by Nhan. Nhan added T-NHAN-01 (70 tests), then Luan added T-LUAN-01 (71 tests, 71/71 PASS on Windows and Linux). Other student-owned Week 2 items are open (see below).
-- Week 3: not started.
+- Week 2: approved by the lecturer (tag week2, commit 5075d5d on GitHub main).
+- Week 3: technical part done on 2026-12-22 on the local branch week3 (not pushed): real dataset with a clear source, default hash strategy Mixed, real-data experiments, 81 tests (81/81 PASS on Linux), report. Hours (Nhan about 15 h, Luan about 16 h) and oral practice without notes confirmed by the team; fixes after ChatGPT GPT-6.2's independent review applied and rechecked.
 - Week 4: not started.
 
 ## Week 1 history
@@ -31,6 +32,8 @@ All code and documents were implemented or drafted by AI (Claude, with ChatGPT f
 
 ## Verified results so far
 
+- Week 3, Linux (Claude, 2026-12-22): 81/81 tests, 0 warnings, ASan/UBSan clean, all experiment checks passed, FN = 0 in 80 runs on real words; Mixed matches the theory in 8/8 settings, Standard 1/8 (results/week3/, docs/Week3_Report.md). Rechecked after the review fixes (results/week3/week3_quality_checks.txt). No verified Windows log.
+- Week 3, Linux (ChatGPT GPT-6.2, independent review of the first Week 3 package, reported by the team): g++ 14.2.0, 0 warnings, 81/81, bloom_week3 and bloom_week2 exit 0, deterministic CSV fields equal, dataset source and blob SHAs confirmed.
 - Week 2, Linux (Claude, 2026-12-15): 69/69 tests, 0 warnings, ASan/UBSan clean, all experiment checks passed, FN = 0 in 80 runs; Mixed hash matches the theory in 8/8 settings; Standard hash with even m is 1.2 to 4.1 times the theory (parity link), prime m removes it (results/week2/, docs/Week2_Report.md).
 
 - Linux (Claude): 55/55 tests, 0 warnings, ASan/UBSan clean (results/week1_final_test_results.txt).
@@ -70,11 +73,43 @@ All code and documents were implemented or drafted by AI (Claude, with ChatGPT f
 - [x] Windows run by Nhan (tools/run_week2_windows.ps1, g++ 16.2.0 MSYS2, Windows 11): 0 warnings, 69/69 tests, 80/80 experiment rows equal to Linux in TP, TN, FP, FN, set bits, FPR and probes, digests equal, all checks passed (results/week2/windows/, comparison in results/week2/week2_windows_vs_linux_check.txt). Only timings and storage_bytes (vector<bool> word size) differ.
 - [ ] Review AI_DECLARATION_WEEK2.md (ChatGPT was used for T-NHAN-01; add the model name if the form asks for it).
 
-## Next steps (Week 3)
+## Week 3 history
 
-- Decide the default hash setup (prime m, Mixed, or both) using the Week 2 data.
-- Realistic use case with a real word list (source and license recorded).
-- More seeds where the FPR is small.
+- 2026-12-22 (Claude, entry 25 of the AI log), following the lecturer's Week 2 comment:
+  - Real dataset: data/real/words_alpha.txt from dwyl/english-words, commit 20f5cc9b, Unlicense, SHA-256 3ed0c946...; source notes in data/README.md and docs/week3/Real_Dataset.md; tools/get_real_dataset.py re-downloads and compares.
+  - RealDataset module (Normalizeword, Isvalidword, Parsewordlist, Loadwordlist, Splitwords); bloom_week3 runner (E01-E08 x Standard/Mixed x 5 seeds, hash comparison, timing); independent Python check; 4 charts; week 2 vs week 3 comparison.
+  - Default hash strategy changed to Mixed (DEFAULT_HASH_STRATEGY); Standard kept as baseline; console menu 9 offers real data.
+  - Tests T70-T79 (81 total); T17, T25, T45, T60 name Standard explicitly, expected values unchanged.
+  - Documents: docs/Week3_Report.md (.docx, .pdf), docs/week3/ (decision, dataset, hours, tests guide, two oral guides, evidence index), WEEK3_SUBMISSION_CONTENT.md, AI_DECLARATION_WEEK3.md, tools/run_week3_windows.ps1.
+
+## Week 3 decisions
+
+- Default hash strategy: Mixed (8/8 settings match the theory on random and real data; Standard 1/8). Default m and k unchanged.
+- Data: words_alpha.txt, cleaned in the program, 50,000 + 50,000 per seed, seeds as in Week 2.
+
+## Week 3 review fixes (2026-12-22, Claude, entry 26 of the AI log)
+
+- Early exit: the report called saved_ratio (share of all probes, members included) a non-member saving; now both are given (E07 Mixed: 35.77% of all probes, 71.54% of non-member probes).
+- tools/run_week3_windows.ps1: every required check now counts (test count, exit codes, row counts, keys and deterministic columns vs Linux, digests).
+- bloom_week3: a too small or missing word list, an empty file or a bad output folder now end with a message and exit code 2 (was an uncaught exception, exit 134).
+- HashFunctions.h comments, license status of the word list, statistical assumptions, .gitignore (build-week3-windows/).
+
+- Second review (ChatGPT GPT-6.2 on the Ready-To-Submit package): Windows script digest pattern (6 values, not 7), "Mixed works for every m" wording, k = 1 exception for early exit in the form, and the word list is no longer redistributed (downloaded by tools/get_real_dataset.py with a SHA-256 check; removed from the unpushed week3 history).
+
+## Week 3 student items (confirmed by the team on 2026-12-22)
+
+- [x] Hours: Nhan about 15 h, Luan about 16 h (estimated actual hours; split per task close to reality; no dates recorded). docs/week3/Hours_Log.md.
+- [x] Nhan: studied the algorithm with Luan, read and checked the code, checked the functions and ran the tests, compared program output with the Week 3 results (consistent).
+- [x] Luan (through Nhan): studied the algorithm, reviewed the code, ran tests with Nhan, checked results against the experiments, studied the data and analysis.
+- [x] Oral practice: both practised explaining the algorithm, code and results together, without notes. No official oral result yet.
+- [ ] Optional: a Windows log of tools/run_week3_windows.ps1 (the team said it was run; the log was not available to Claude).
+- [ ] Decide when to push the week3 branch (not pushed).
+- Note for Luan: T30 now prints 132 of 200 (Mixed default) instead of 109 of 200; his Week 2 Self-Explanation answer 11 quotes 109 from the Week 1 record.
+
+## Next steps (Week 4)
+
+- Final report integrating Weeks 1 to 3.
+- Defense preparation.
 
 ## Known limitations carried forward
 

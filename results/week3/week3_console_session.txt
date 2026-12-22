@@ -1,0 +1,253 @@
+WEEK 3 CONSOLE SESSION (bloom_demo, Linux build, 2026-12-22 UTC)
+Input typed by a script, one value per line (empty = Enter):
+9 1 7 2 2 (Enter) (Enter) (Enter) (Enter) 1 7 1 2 (Enter) (Enter) (Enter) (Enter) 1 7 2 2 (Enter) (Enter) (Enter) no_such_file.txt 0 1 500 4 1 2 apple 7 y 0 
+Covers: default strategy on start, menu 9 with real data (Mixed and Standard, E07, seed 42), a missing file, Configure (Standard), Insert, Reset keeps m, k and strategy.
+================================================================
+
+============================================
+                 BLOOM LAB
+      Probabilistic Data Structure
+============================================
+Bit array size : 10
+Hash count     : 3
+Hash strategy  : Mixed (fmix64 of FNV-1a and DJB2)
+Set bits       : 0 / 10
+Fill ratio     : 0.00% [------------------------------]
+Insert calls   : 0
+============================================
+[1] Configure Bloom Filter
+[2] Insert Item
+[3] Check Membership
+[4] Visualize Bit Array
+[5] Filter Statistics
+[6] Hand-Trace Demonstration
+[7] Reset Filter
+[8] Membership Evaluation
+[9] Experiment Lab (random or real data)
+[0] Exit
+============================================
+Select an option: 
+============================================
+     EXPERIMENT LAB (WEEK 2 RANDOM, WEEK 3 REAL DATA)
+============================================
+[1] Run one experiment (preset or custom m, k)
+[2] Run suite E01-E08 (theory vs measured)
+[3] Hash strategy comparison (even vs prime m)
+[4] Export results of this session to CSV
+[0] Back to the main menu
+============================================
+Select an option:   Settings:
+    [1] E01  m = 250000, k = 3
+    [2] E02  m = 500000, k = 3
+    [3] E03  m = 750000, k = 3
+    [4] E04  m = 1000000, k = 3
+    [5] E05  m = 500000, k = 1
+    [6] E06  m = 500000, k = 5
+    [7] E07  m = 500000, k = 7
+    [8] E08  m = 500000, k = 10
+    [9] Custom m and k
+  Select (1-9):   Hash strategy (Toy is for hand traces only):
+    [1] Standard - FNV-1a + DJB2 (baseline, kept for comparison)
+    [2] Mixed    - fmix64 of both hashes (default since Week 3)
+  Select strategy (1-2):   Data: [1] random strings (Week 2)  [2] real word list file (Week 3)  (Enter = 1):   Members n (1-200000, Enter = 50000):   Non-members (1-200000, Enter = 50000):   Seed (0-999999999, Enter = 42):   Word list file (Enter = data/real/words_alpha.txt):   Read 370105 lines: 370105 distinct words kept, 0 empty, 0 invalid, 0 duplicates.
+  Dataset ok: 50000 real members, 50000 real non-members, no overlap.
+============================================
+  EXPERIMENT E07 - Mixed (fmix64 of FNV-1a and DJB2)
+============================================
+m, k, n          : 500000, 7, 50000
+Seed             : 42
+Queries          : 100000 (50000 members, 50000 non-members)
+TP / TN / FP / FN: 50000 / 49640 / 360 / 0
+Accuracy         : 99.640%
+Measured FPR     : 0.720%  95% CI [0.650%, 0.798%]
+Theoretical FPR  : ~0.819%  (1 - e^(-kn/m))^k
+Gap              : -0.099 percentage points
+FNR              : 0.000%
+Optimal k        : 6.93  (m / n) ln 2
+Set bits         : 251843 / 500000
+Fill ratio       : 50.37% (expected 50.34%)
+Early exit       : 449446 of 700000 probes, saved 35.8%
+Time (median)    : insert 6.182 ms, query 7.256 ms, total 13.490 ms
+Memory           : 62500 bytes for m bits, 62504 bytes reserved
+============================================
+
+============================================
+     EXPERIMENT LAB (WEEK 2 RANDOM, WEEK 3 REAL DATA)
+============================================
+[1] Run one experiment (preset or custom m, k)
+[2] Run suite E01-E08 (theory vs measured)
+[3] Hash strategy comparison (even vs prime m)
+[4] Export results of this session to CSV
+[0] Back to the main menu
+============================================
+Select an option:   Settings:
+    [1] E01  m = 250000, k = 3
+    [2] E02  m = 500000, k = 3
+    [3] E03  m = 750000, k = 3
+    [4] E04  m = 1000000, k = 3
+    [5] E05  m = 500000, k = 1
+    [6] E06  m = 500000, k = 5
+    [7] E07  m = 500000, k = 7
+    [8] E08  m = 500000, k = 10
+    [9] Custom m and k
+  Select (1-9):   Hash strategy (Toy is for hand traces only):
+    [1] Standard - FNV-1a + DJB2 (baseline, kept for comparison)
+    [2] Mixed    - fmix64 of both hashes (default since Week 3)
+  Select strategy (1-2):   Data: [1] random strings (Week 2)  [2] real word list file (Week 3)  (Enter = 1):   Members n (1-200000, Enter = 50000):   Non-members (1-200000, Enter = 50000):   Seed (0-999999999, Enter = 42):   Word list file (Enter = data/real/words_alpha.txt):   Read 370105 lines: 370105 distinct words kept, 0 empty, 0 invalid, 0 duplicates.
+  Dataset ok: 50000 real members, 50000 real non-members, no overlap.
+============================================
+  EXPERIMENT E07 - Standard (FNV-1a + DJB2)
+============================================
+m, k, n          : 500000, 7, 50000
+Seed             : 42
+Queries          : 100000 (50000 members, 50000 non-members)
+TP / TN / FP / FN: 50000 / 48883 / 1117 / 0
+Accuracy         : 98.883%
+Measured FPR     : 2.234%  95% CI [2.108%, 2.367%]
+Theoretical FPR  : ~0.819%  (1 - e^(-kn/m))^k
+Gap              : 1.415 percentage points
+FNR              : 0.000%
+Optimal k        : 6.93  (m / n) ln 2
+Set bits         : 240136 / 500000
+Fill ratio       : 48.03% (expected 50.34%)
+Early exit       : 456948 of 700000 probes, saved 34.7%
+Time (median)    : insert 5.907 ms, query 6.903 ms, total 13.102 ms
+Memory           : 62500 bytes for m bits, 62504 bytes reserved
+============================================
+
+============================================
+     EXPERIMENT LAB (WEEK 2 RANDOM, WEEK 3 REAL DATA)
+============================================
+[1] Run one experiment (preset or custom m, k)
+[2] Run suite E01-E08 (theory vs measured)
+[3] Hash strategy comparison (even vs prime m)
+[4] Export results of this session to CSV
+[0] Back to the main menu
+============================================
+Select an option:   Settings:
+    [1] E01  m = 250000, k = 3
+    [2] E02  m = 500000, k = 3
+    [3] E03  m = 750000, k = 3
+    [4] E04  m = 1000000, k = 3
+    [5] E05  m = 500000, k = 1
+    [6] E06  m = 500000, k = 5
+    [7] E07  m = 500000, k = 7
+    [8] E08  m = 500000, k = 10
+    [9] Custom m and k
+  Select (1-9):   Hash strategy (Toy is for hand traces only):
+    [1] Standard - FNV-1a + DJB2 (baseline, kept for comparison)
+    [2] Mixed    - fmix64 of both hashes (default since Week 3)
+  Select strategy (1-2):   Data: [1] random strings (Week 2)  [2] real word list file (Week 3)  (Enter = 1):   Members n (1-200000, Enter = 50000):   Non-members (1-200000, Enter = 50000):   Seed (0-999999999, Enter = 42):   Word list file (Enter = data/real/words_alpha.txt):   Error: cannot open word list: no_such_file.txt (run from the project folder or type the full path)
+
+============================================
+     EXPERIMENT LAB (WEEK 2 RANDOM, WEEK 3 REAL DATA)
+============================================
+[1] Run one experiment (preset or custom m, k)
+[2] Run suite E01-E08 (theory vs measured)
+[3] Hash strategy comparison (even vs prime m)
+[4] Export results of this session to CSV
+[0] Back to the main menu
+============================================
+Select an option: 
+============================================
+                 BLOOM LAB
+      Probabilistic Data Structure
+============================================
+Bit array size : 10
+Hash count     : 3
+Hash strategy  : Mixed (fmix64 of FNV-1a and DJB2)
+Set bits       : 0 / 10
+Fill ratio     : 0.00% [------------------------------]
+Insert calls   : 0
+============================================
+[1] Configure Bloom Filter
+[2] Insert Item
+[3] Check Membership
+[4] Visualize Bit Array
+[5] Filter Statistics
+[6] Hand-Trace Demonstration
+[7] Reset Filter
+[8] Membership Evaluation
+[9] Experiment Lab (random or real data)
+[0] Exit
+============================================
+Select an option:   Bit array size m (1-100000000):   Hash count k (1-64):   Hash strategy:
+    [1] Standard - FNV-1a + DJB2 (baseline)
+    [2] Mixed    - improved hash distribution (default since Week 3)
+    [3] Toy      - educational hand-trace demonstration
+  Select strategy (1-3):   New filter: m = 500, k = 4, Standard (FNV-1a + DJB2). All bits are 0.
+
+============================================
+                 BLOOM LAB
+      Probabilistic Data Structure
+============================================
+Bit array size : 500
+Hash count     : 4
+Hash strategy  : Standard (FNV-1a + DJB2)
+Set bits       : 0 / 500
+Fill ratio     : 0.00% [------------------------------]
+Insert calls   : 0
+============================================
+[1] Configure Bloom Filter
+[2] Insert Item
+[3] Check Membership
+[4] Visualize Bit Array
+[5] Filter Statistics
+[6] Hand-Trace Demonstration
+[7] Reset Filter
+[8] Membership Evaluation
+[9] Experiment Lab (random or real data)
+[0] Exit
+============================================
+Select an option:   Item to insert: Item           : "apple"
+Hash indices   : [135, 282, 429, 76]
+New bits set   : 4 of 4 positions
+
+============================================
+                 BLOOM LAB
+      Probabilistic Data Structure
+============================================
+Bit array size : 500
+Hash count     : 4
+Hash strategy  : Standard (FNV-1a + DJB2)
+Set bits       : 4 / 500
+Fill ratio     : 0.80% [------------------------------]
+Insert calls   : 1
+============================================
+[1] Configure Bloom Filter
+[2] Insert Item
+[3] Check Membership
+[4] Visualize Bit Array
+[5] Filter Statistics
+[6] Hand-Trace Demonstration
+[7] Reset Filter
+[8] Membership Evaluation
+[9] Experiment Lab (random or real data)
+[0] Exit
+============================================
+Select an option:   WARNING: this erases all 1 insert calls.
+  Reset the filter? [y/N]:   Filter reset. All bits are 0. m, k and the hash strategy are kept.
+
+============================================
+                 BLOOM LAB
+      Probabilistic Data Structure
+============================================
+Bit array size : 500
+Hash count     : 4
+Hash strategy  : Standard (FNV-1a + DJB2)
+Set bits       : 0 / 500
+Fill ratio     : 0.00% [------------------------------]
+Insert calls   : 0
+============================================
+[1] Configure Bloom Filter
+[2] Insert Item
+[3] Check Membership
+[4] Visualize Bit Array
+[5] Filter Statistics
+[6] Hand-Trace Demonstration
+[7] Reset Filter
+[8] Membership Evaluation
+[9] Experiment Lab (random or real data)
+[0] Exit
+============================================
+Select an option: Goodbye.

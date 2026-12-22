@@ -22,8 +22,9 @@ class BloomFilter {
 public:
     static constexpr std::size_t MAX_DISPLAY_BITS = 128; // Larger arrays are not printed
     // Throws std::invalid_argument for m == 0, k == 0, m > SIZE_MAX / 2 or a null hash function.
+    // Without a hash function the default strategy is used (Mixed since Week 3).
     BloomFilter(std::size_t m, std::size_t k,
-                BaseHasher Hashfn = &Productionbasehashes);
+                BaseHasher Hashfn = Gethasher(DEFAULT_HASH_STRATEGY));
     // Throws std::invalid_argument for HashStrategy::CUSTOM.
     BloomFilter(std::size_t m, std::size_t k, HashStrategy Selectedstrategy);
     void Add(const std::string& Item);

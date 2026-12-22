@@ -13,10 +13,13 @@ const OUT = process.argv[3];
 const SOURCE = process.argv[4] || "docs/Week1_Report.md";
 const md = fs.readFileSync(path.join(ROOT, SOURCE), "utf8").split("\n");
 const WEEK2 = SOURCE.includes("Week2");
-const REPORT = WEEK2
+const WEEK3 = SOURCE.includes("Week3");
+const REPORT = WEEK3
+  ? { title: "Week 3 Report", date: "2026-12-22", note: "Generated from docs/Week3_Report.md. AI-assisted work; see the AI section." }
+  : WEEK2
   ? { title: "Week 2 Report", date: "2026-12-15", note: "Generated from docs/Week2_Report.md. AI-assisted work; see Section 27." }
   : { title: "Week 1 Report (Final)", date: "2026-12-07", note: "Generated from docs/Week1_Report.md. AI-assisted work; see Section 21." };
-const HEADER = WEEK2 ? "Bloom Filter - Week 2 Report" : "Bloom Filter - Week 1 Report";
+const HEADER = WEEK3 ? "Bloom Filter - Week 3 Report" : WEEK2 ? "Bloom Filter - Week 2 Report" : "Bloom Filter - Week 1 Report";
 const sizeOf = (f) => JSON.parse(require("child_process").execSync(
   `python3 -c "from PIL import Image;import json,sys;print(json.dumps(Image.open(sys.argv[1]).size))" "${f}"`).toString());
 

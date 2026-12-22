@@ -19,7 +19,7 @@ struct ExperimentConfig {
     std::string Id;
     std::size_t m = 0;
     std::size_t k = 0;
-    HashStrategy Strategy = HashStrategy::STANDARD;
+    HashStrategy Strategy = DEFAULT_HASH_STRATEGY;
 };
 
 struct Interval {

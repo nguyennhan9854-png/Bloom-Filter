@@ -1,0 +1,36 @@
+WEEK 3 QUALITY CHECKS (2026-12-22 UTC, Linux cloud workspace, g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, cmake version 3.28.3)
+Release build with -Wall -Wextra -Wpedantic -Wshadow: 0 warning lines
+bloom_tests: Total tests : 81, Passed : 81, Failed : 0, exit code 0 (results/week3/week3_test_results.txt)
+CTest (runs from the build folder, uses BLOOM_SOURCE_DIR): 100% tests passed, 0 tests failed out of 1
+AddressSanitizer + UndefinedBehaviorSanitizer, bloom_tests: exit code 0, Passed : 81, sanitizer reports: 0
+AddressSanitizer + UndefinedBehaviorSanitizer, bloom_week3 full suite: exit code 0, sanitizer reports: 0
+bloom_week3 (official results in results/week3): exit code 0, Consistency checks: all passed
+Independent Python check: exit code 0, Independent check: all match
+Charts and analysis regenerated from CSV: exit code 0
+Mutation check of the Week 3 tests (each change undone after the run):
+  no lower-casing in Normalizeword -> T70, T72, T74 fail
+  duplicate removal switched off -> T72, T74 fail
+  shuffle uses Rng() % (i + 1) -> T75, T78, T79 fail
+  DEFAULT_HASH_STRATEGY set back to STANDARD -> T76 fails
+Regression: menu 6 hand traces A-E identical to the week2 build (only the dashboard strategy line differs); bloom_week2 output identical to results/week2 except timing columns (80 + 20 rows).
+
+RECHECK AFTER THE FIXES OF 2026-12-22 (independent review by ChatGPT GPT-6.2; same Linux workspace and compiler)
+Changes checked: bloom_week3 input checks (exit code 2/3), console message for too few words, HashFunctions.h comments, early-exit analysis lines, Windows script checks.
+Clean Release build with -Wall -Wextra -Wpedantic -Wshadow: 0 warning lines
+bloom_tests: Total tests : 81, Passed : 81, Failed : 0, exit code 0; output identical to week3_test_results.txt
+CTest: 100% tests passed, 0 tests failed out of 1
+AddressSanitizer + UBSan: bloom_tests 81/81 exit 0, 0 reports; bloom_week3 full suite exit 0, 0 reports; bloom_week3 with a 2-word file exit 2, 0 reports
+bloom_week3 rerun into a temporary folder: exit 0, consistency checks all passed; 80 + 20 + 16 CSV rows equal to results/week3 in every column except timings and storage bytes; dataset validation identical
+bloom_week2 rerun into a temporary folder: exit 0; 80 + 20 + 16 CSV rows equal to results/week2 in every column except timings and storage bytes
+Independent Python checks: week3 all match, week2 all match; data/real SHA256SUMS: 3 OK
+Console: menu 6 hand traces A-E byte-identical to the previous build; the saved Week 3 console session (menu 9 real data, missing file, Configure, Insert, Reset) replayed with only the 4 timing lines different; Insert + Check Membership work (POSSIBLY PRESENT / DEFINITELY NOT PRESENT)
+Input errors: results/week3/week3_input_error_checks.txt
+Not done here: PowerShell is not installed in this workspace, so tools/run_week3_windows.ps1 was reviewed but not executed; no Windows run was checked by Claude.
+
+SECOND RECHECK (2026-12-22, after the second ChatGPT GPT-6.2 review)
+Changes: Windows script digest pattern; word list downloaded by tools/get_real_dataset.py (not redistributed); download hints in bloom_tests, bloom_week3 and the console; wording fixes in the documents.
+Build with -Wall -Wextra -Wpedantic -Wshadow: 0 warning lines. bloom_tests 81/81, exit 0, output identical to week3_test_results.txt. ASan + UBSan: 81/81, 0 reports.
+Without data/real/words_alpha.txt: bloom_tests prints a note, 78 PASS, T77-T79 FAIL (cannot open word list), exit 1; bloom_week3 exit 2 with the download hint.
+tools/get_real_dataset.py: file present -> "already present, sha256 OK"; file removed -> downloaded, SHA-256 OK, byte-identical to the file used for all results; file damaged -> replaced; --check: license and README same as source; exit 0 in each case.
+Digest pattern 'Digest[^:]*:\s*0x[0-9a-fA-F]+\s*$' on results/week3/week3_dataset_validation.txt: 6 lines (the old pattern "Digest" gave 7). PowerShell is not installed here; the pattern was checked with the same regular expression in Python.
+bloom_week3 rerun into a temporary folder: exit 0; 80 + 20 + 16 rows equal to results/week3 except timings and storage bytes. Independent Python check: all match. Menu 6 hand traces unchanged.

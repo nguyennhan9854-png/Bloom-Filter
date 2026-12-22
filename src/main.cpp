@@ -16,9 +16,11 @@
 #include "Experiment.h"
 #include "ExperimentStats.h"
 #include "HashFunctions.h"
+#include "RealDataset.h"
 
 using bloom::BaseHashes;
 using bloom::BloomFilter;
+using bloom::DEFAULT_HASH_STRATEGY;
 using bloom::ExperimentStats;
 using bloom::HashStrategy;
 using bloom::QueryResult;
@@ -27,6 +29,7 @@ namespace {
 
 const std::size_t DEFAULT_BITS = 10;
 const std::size_t DEFAULT_HASHES = 3;
+const std::string DEFAULT_WORD_FILE = "data/real/words_alpha.txt"; // Week 3 real data, relative to the project folder
 const std::size_t MAX_BITS_IN_DEMO = 100000000; // About 12 MB of bits
 const std::size_t MAX_HASHES_IN_DEMO = 64;
 const std::size_t MAX_EVALUATION_WORDS = 20000; // Small Week 1 experiment only
@@ -203,7 +206,7 @@ void Printdashboard(const BloomFilter& Filter) {
               << "[6] Hand-Trace Demonstration\n"
               << "[7] Reset Filter\n"
               << "[8] Membership Evaluation\n"
-              << "[9] Week 2 Experiment Lab\n"
+              << "[9] Experiment Lab (random or real data)\n"
               << "[0] Exit\n";
     Printwideline();
 }
@@ -393,7 +396,7 @@ void Runhandtrace() {
     std::cout << "PART B: PRODUCTION HASH (FNV-1a 64 + DJB2 64)\n";
     std::cout << "  m = 10, k = 3. Values checked with an independent script.\n";
     Printline();
-    BloomFilter Real(10, 3);
+    BloomFilter Real(10, 3, HashStrategy::STANDARD); // Part B traces the Standard baseline
     std::cout << "  Initial bits     : " << Real.Getbitarraystring() << "\n";
     Traceinsert(Real, "cat");
     Traceinsert(Real, "dog");
@@ -457,8 +460,8 @@ void Configurefilter(std::unique_ptr<BloomFilter>& Filter) {
         return;
     }
     std::cout << "  Hash strategy:\n"
-              << "    [1] Standard - FNV-1a + DJB2\n"
-              << "    [2] Mixed    - improved hash distribution\n"
+              << "    [1] Standard - FNV-1a + DJB2 (baseline)\n"
+              << "    [2] Mixed    - improved hash distribution (default since Week 3)\n"
               << "    [3] Toy      - educational hand-trace demonstration\n";
     if (!Asknumber("  Select strategy (1-3): ", 1, 3, Choice)) {
         return;
@@ -582,7 +585,7 @@ void Membershipevaluation(const BloomFilter& Current) {
     Printfield("Fill ratio", Percent(Testfilter.Getfillratio()) + " " + Fillbar(Testfilter.Getfillratio()),
                WIDE_LABEL_WIDTH);
     Printwideline();
-    std::cout << "  Small single-seed run to check the module; the Week 2 experiments are in option 9.\n";
+    std::cout << "  Small single-seed run to check the module; the large experiments are in option 9.\n";
     if (Current.Gethashstrategy() == HashStrategy::TOY) {
         std::cout << "  Toy hashing has poor distribution; expect an FPR far above theory.\n";
     }
@@ -590,8 +593,8 @@ void Membershipevaluation(const BloomFilter& Current) {
 
 
 std::string Strategymenutext() {
-    return "    [1] Standard - FNV-1a + DJB2 (baseline)\n"
-           "    [2] Mixed    - fmix64 of both hashes\n";
+    return "    [1] Standard - FNV-1a + DJB2 (baseline, kept for comparison)\n"
+           "    [2] Mixed    - fmix64 of both hashes (default since Week 3)\n";
 }
 
 bool Askstrategy(HashStrategy& Strategy) {
@@ -642,16 +645,52 @@ void Printexperiment(const bloom::ExperimentResult& Result) {
     Printwideline();
 }
 
+// Week 3: real words from a file, split with the seed into members and non-members.
+bloom::Dataset Loadrealdataset(std::size_t Members, std::size_t Nonmembers, std::size_t Seed) {
+    std::string Path;
+    if (!Readline("  Word list file (Enter = " + DEFAULT_WORD_FILE + "): ", Path)) {
+        return bloom::Dataset{};
+    }
+    Path = Trim(Path).empty() ? DEFAULT_WORD_FILE : Trim(Path);
+    bloom::WordlistStats Stats;
+    std::vector<std::string> Words;
+    try {
+        Words = bloom::Loadwordlist(Path, Stats);
+    } catch (const std::runtime_error& Error) {
+        throw std::runtime_error(std::string(Error.what()) + " (run from the project folder or type the full path; download the word list with python tools/get_real_dataset.py)");
+    }
+    std::cout << "  Read " << Stats.Linesread << " lines: " << Stats.Keptwords << " distinct words kept, "
+              << Stats.Emptylines << " empty, " << Stats.Invalidlines << " invalid, " << Stats.Duplicatelines
+              << " duplicates.\n";
+    if (Words.size() < Members + Nonmembers) {
+        throw std::runtime_error("the file has " + std::to_string(Words.size()) + " distinct words, but " +
+                                 std::to_string(Members) + " + " + std::to_string(Nonmembers) + " are needed");
+    }
+    bloom::Dataset Data = bloom::Splitwords(Words, Members, Nonmembers, Seed);
+    if (!bloom::DataGenerator::Isvaliddataset(Data)) {
+        throw std::runtime_error("Real dataset split is not distinct and disjoint.");
+    }
+    std::cout << "  Dataset ok: " << Data.Members.size() << " real members, " << Data.Nonmembers.size()
+              << " real non-members, no overlap.\n";
+    return Data;
+}
+
 bloom::Dataset Askdataset(std::size_t& Seed) {
+    std::size_t Source = 0;
     std::size_t Members = 0;
     std::size_t Nonmembers = 0;
     const std::string Limit = std::to_string(MAX_EXPERIMENT_WORDS);
-    if (!Asknumberdefault("  Members n (1-" + Limit + ", Enter = 50000): ", 1, MAX_EXPERIMENT_WORDS, 50000,
+    if (!Asknumberdefault("  Data: [1] random strings (Week 2)  [2] real word list file (Week 3)  (Enter = 1): ",
+                          1, 2, 1, Source) ||
+        !Asknumberdefault("  Members n (1-" + Limit + ", Enter = 50000): ", 1, MAX_EXPERIMENT_WORDS, 50000,
                           Members) ||
         !Asknumberdefault("  Non-members (1-" + Limit + ", Enter = 50000): ", 1, MAX_EXPERIMENT_WORDS, 50000,
                           Nonmembers) ||
         !Asknumberdefault("  Seed (0-" + std::to_string(MAX_SEED) + ", Enter = 42): ", 0, MAX_SEED, 42, Seed)) {
         return bloom::Dataset{};
+    }
+    if (Source == 2) {
+        return Loadrealdataset(Members, Nonmembers, Seed);
     }
     std::cout << "  Generating and checking the dataset...\n";
     bloom::Dataset Data = bloom::DataGenerator(Seed).Generate(Members, Nonmembers);
@@ -697,7 +736,7 @@ void Runoneexperiment(std::vector<bloom::ExperimentResult>& Results) {
 }
 
 void Runsuite(std::vector<bloom::ExperimentResult>& Results) {
-    HashStrategy Strategy = HashStrategy::STANDARD;
+    HashStrategy Strategy = DEFAULT_HASH_STRATEGY;
     if (!Askstrategy(Strategy)) {
         return;
     }
@@ -787,7 +826,7 @@ void Week2lab() {
     while (true) {
         std::cout << "\n";
         Printwideline();
-        std::cout << "           WEEK 2 EXPERIMENT LAB\n";
+        std::cout << "     EXPERIMENT LAB (WEEK 2 RANDOM, WEEK 3 REAL DATA)\n";
         Printwideline();
         std::cout << "[1] Run one experiment (preset or custom m, k)\n"
                   << "[2] Run suite E01-E08 (theory vs measured)\n"
@@ -819,7 +858,7 @@ void Week2lab() {
 
 int main() {
     std::unique_ptr<BloomFilter> Filter =
-        std::make_unique<BloomFilter>(DEFAULT_BITS, DEFAULT_HASHES, HashStrategy::STANDARD);
+        std::make_unique<BloomFilter>(DEFAULT_BITS, DEFAULT_HASHES, DEFAULT_HASH_STRATEGY);
     while (true) {
         Printdashboard(*Filter);
         std::size_t Choice = 0;

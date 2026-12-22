@@ -1,0 +1,60 @@
+WEEK 3 DATASET VALIDATION (REAL DATA)
+Compiler: g++ 13.3.0, OS: Linux, build: release (NDEBUG)
+Word list file: data/real/words_alpha.txt
+  Lines read            : 370105
+  Empty lines           : 0
+  Invalid lines         : 0 (not 1..64 letters a-z after cleaning)
+  Duplicate lines       : 0
+  Lines ending with CR  : 370105 (Windows line ends, removed)
+  Changed by trim/lower : 0
+  Distinct words kept   : 370105
+  Digest of kept words  : 0xf5ecdb358601833b
+Split: Splitwords(words, 50000, 50000, seed), Fisher-Yates with mt19937_64 and plain %.
+Words not used in a split stay outside both lists.
+
+Seed 42
+  Members        : 50000
+  Non-members    : 50000
+  Distinct and disjoint : yes
+  Same split when made again : yes
+  Digest (FNV-1a of all words) : 0x21898f4caecaf87f
+  First members  : molendinary, arglebargled, cassata
+  First non-members : pulpwoods, betting, emptier
+
+Seed 1001
+  Members        : 50000
+  Non-members    : 50000
+  Distinct and disjoint : yes
+  Same split when made again : yes
+  Digest (FNV-1a of all words) : 0x8295f1e04a3f611e
+  First members  : outbridge, absorb, postoptic
+  First non-members : agrionia, outcaviling, junipers
+
+Seed 2026
+  Members        : 50000
+  Non-members    : 50000
+  Distinct and disjoint : yes
+  Same split when made again : yes
+  Digest (FNV-1a of all words) : 0x717035a229c461d5
+  First members  : remineralization, disseminated, epigrammatizer
+  First non-members : quondam, brongniardite, pretranslated
+
+Seed 31337
+  Members        : 50000
+  Non-members    : 50000
+  Distinct and disjoint : yes
+  Same split when made again : yes
+  Digest (FNV-1a of all words) : 0x7e10c8a8f628e7fe
+  First members  : tomcat, wergelt, detoxification
+  First non-members : benzodiazine, nonboastingly, untrig
+
+Seed 777777
+  Members        : 50000
+  Non-members    : 50000
+  Distinct and disjoint : yes
+  Same split when made again : yes
+  Digest (FNV-1a of all words) : 0x300929fc27dafc8b
+  First members  : grewsome, implementable, ourselves
+  First non-members : neverthelater, uncorrectablely, shahee
+
+The digests let another computer check that it used the same words and split.

@@ -418,6 +418,49 @@ Work still awaiting student verification:
 - Update (22:40): Nhan sent a revised answer 3 (62,500 bytes in theory and on Windows MinGW with 32-bit blocks, 62,504 bytes on Linux with 64-bit blocks). Claude replaced only the text of answer 3 with his version; the numbers match results/week2/windows/week2_test_results.txt and week2_experiment_results.csv (Windows) and the Linux results.
 - Outstanding: explaining without notes in the oral exam (both students).
 
+## Entry 25
+
+- Date: 2026-12-22
+- AI tool: Claude (Anthropic), Claude Opus 5.5.
+- Purpose: Week 3 work following the lecturer's Week 2 comment (hours per member, default hash from results, real data with a clear source, oral practice).
+- Prompt summary: "TRIỂN KHAI HOÀN CHỈNH BLOOM FILTER – WEEK 3" (team prompt with the lecturer's comment): hours table (actual hours only after the students confirm), default hash chosen from results, public dataset with source, license, SHA-256 and reproduction script, integration into the Experiment module, fair Standard vs Mixed runs, comparison with Week 2, new tests, report, two oral guides, QA, branch week3, ZIP; no fake data, no invented source, no change to Week 1 and 2 git history, no push, no submission.
+- What AI did and generated:
+  - Searched for a dataset. Tranco (domain names) was blocked by the workspace network (HTTP 403), so it was not used. Chose dwyl/english-words words_alpha.txt, pinned to commit 20f5cc9b3f0ccc8ce45d814c532b7c2031bba31c, Unlicense; downloaded it with the license and README; recorded SHA-256; checked content in Python (370,105 lines, a-z only, no duplicates, CRLF).
+  - Code: include/RealDataset.h, src/RealDataset.cpp, tools/week3_experiments.cpp (bloom_week3), DEFAULT_HASH_STRATEGY = MIXED in HashFunctions.h and its use in BloomFilter.h, Experiment.h, main.cpp; console real-data option in menu 9; hand trace Part B and the diagnostic name Standard explicitly; CMake changes.
+  - Tests T70-T79. T17, T25, T45 and T60 now name HashStrategy::STANDARD because they test the Standard hash and failed after the default changed (T17, T25, T60); expected values unchanged. T30's printed count changed from 109 to 132 of 200 (expected value unchanged).
+  - Scripts: tools/get_real_dataset.py, tools/week3_independent_check.py, tools/make_week3_charts.py, tools/run_week3_windows.ps1; tools/run_week2_windows.ps1 now compiles src/RealDataset.cpp.
+  - Results in results/week3 and charts in docs/week3/charts from real runs.
+  - Documents: docs/Week3_Report.md (.docx, .pdf), docs/week3/Hash_Strategy_Decision.md, Real_Dataset.md, Hours_Log.md (planned hours only), Week3_Tests_Guide.md, Oral_Defense_Nhan_Week3.md, Oral_Defense_Luan_Week3.md, Evidence_Index.md; data/README.md; WEEK3_SUBMISSION_CONTENT.md; AI_DECLARATION_WEEK3.md; README.md, CLAUDE.md and PROJECT_PROGRESS.md updates.
+- Verification performed: baseline 71/71 before changes; 81/81 after, 0 warnings, CTest pass, ASan/UBSan clean on tests and the full bloom_week3 run; bloom_week3 consistency checks all passed; independent Python check all match (SHA-256, cleaning, 5 split digests, 16 FP counts); tools/get_real_dataset.py re-download identical; mutation checks (T70, T72, T74, T75, T76, T78, T79 catch the planted errors); menu 6 hand traces and bloom_week2 output identical to Week 2 (except timings and the strategy line).
+- Not done by AI (student-owned): actual hours, Windows run, own verification runs, oral practice.
+- Outstanding issues: Week 3 not run on Windows; hours planned only; branch week3 not pushed.
+
+## Entry 26
+
+- Date: 2026-12-22 (afternoon)
+- AI tools: Claude (Anthropic), Claude Opus 5.5, for fixes, checks and documents. ChatGPT GPT-6.2 (OpenAI), used by the team to analyse the lecturer's comment, write the review prompt and check the first Week 3 package independently (as reported by the team).
+- Purpose: review and finish Week 3 after the independent check; record the students' confirmed work.
+- Prompt summary: team prompt with Nhan's confirmation (and Luan's through Nhan) of their study, checks, about 15 h and 16 h, and oral practice; ChatGPT's findings; requested fixes (early-exit wording, Windows script, small-dataset crash, outdated comments, license status, statistical caveats, .gitignore); retest and package; no push, no submission. Claude asked the team one question (3 items); answers: the per-task split of hours is close to reality, both practised without notes, the Windows script was run but the log is elsewhere (not available to Claude).
+- What AI changed:
+  - tools/make_week3_charts.py: analysis now gives the saved share of all probes and of non-member probes (results/week3/week3_analysis.txt and week3_vs_week2_comparison.csv regenerated; charts unchanged).
+  - tools/run_week3_windows.ps1: every required check increases Failures (test count and passes, exit codes, row counts, keys and deterministic columns of 3 CSV files vs Linux, digests); missing Linux results count as "comparison not done".
+  - tools/week3_experiments.cpp: input checked before Splitwords; clear message and exit code 2 for too few words, missing or empty file, bad output folder; exit 3 for other errors. src/main.cpp: clear console message for too few words.
+  - include/HashFunctions.h: outdated comments corrected. .gitignore: build-week3-windows/.
+  - Documents: report (MD, DOCX, PDF), Hash_Strategy_Decision.md, Real_Dataset.md, data/README.md, Hours_Log.md (confirmed hours), both oral guides (practice confirmed), Evidence_Index.md, PROJECT_PROGRESS.md, README.md, CLAUDE.md, WEEK3_SUBMISSION_CONTENT.md, AI_DECLARATION_WEEK3.md (ChatGPT block added).
+  - New result files: results/week3/week3_input_error_checks.txt; recheck section in week3_quality_checks.txt. Official experiment results were not rerun or changed.
+- Verification performed: clean build, 0 warnings; 81/81, output identical to the saved log; CTest; ASan/UBSan on tests, full bloom_week3 and a 2-word file; bloom_week3 and bloom_week2 rerun into temporary folders with all deterministic CSV cells equal to the saved results; independent Python checks all match; data checksums OK; menu 6 identical to the previous build; console session replayed (only timing lines differ). PowerShell is not available, so the new Windows script was not executed.
+- Outstanding: optional Windows log for Week 3; decision on pushing the week3 branch.
+
+## Entry 27
+
+- Date: 2026-12-22 (about 12:15)
+- AI tools: Claude (Anthropic), Claude Opus 5.5. ChatGPT GPT-6.2 checked the Ready-To-Submit package again (as reported by the team): ZIP and SHA-256 valid, PDF identical, 0 warnings, 81/81, all 80 Week 3 rows equal, Python check passed, input errors fixed.
+- Prompt summary: the team confirmed again the per-task hours (Nhan about 15 h, Luan about 16 h) and the oral practice; asked to fix the digest count in the Windows script (7 instead of 6), replace "Mixed works for every m", add the k = 1 exception to the early-exit text of the form, stop redistributing words_alpha.txt and finish the download script, sync documents, retest, update checksums and package; wait for Nhan before pushing.
+- What AI changed: tools/run_week3_windows.ps1 (digest pattern; downloads the pinned word list with a SHA-256 check when missing); tools/get_real_dataset.py (writes data/real/words_alpha.txt only after the SHA-256 check; --check for license and README); hints in tests/test_bloom.cpp (note before the tests when the file is missing; no test or expected value changed), tools/week3_experiments.cpp and src/main.cpp; .gitignore (data/real/words_alpha.txt); documents (report MD/DOCX/PDF, data/README.md, Real_Dataset.md, Hash_Strategy_Decision.md, oral guide of Nhan, tests guide, evidence index, README, CLAUDE.md, PROJECT_PROGRESS.md, WEEK3_SUBMISSION_CONTENT.md); results/week3/week3_input_error_checks.txt regenerated; recheck section in week3_quality_checks.txt.
+- Git: the word list was removed from every commit of the unpushed week3 branch (git filter-branch on c00b9e9..week3); week1, week2 and main are unchanged.
+- Verification performed: see the second recheck in results/week3/week3_quality_checks.txt (0 warnings, 81/81 with the downloaded file, 78/81 and a clear note without it, ASan/UBSan clean, deterministic results unchanged, download script tested in four cases, digest pattern gives 6 lines on the saved log).
+- Outstanding: push of week3 only after Nhan agrees; optional Windows log.
+
 ## Template for new entries
 
 - Date:

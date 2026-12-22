@@ -76,7 +76,7 @@ void Parityreport(const std::string& Name, BaseHasher Hashfn,
 
 // With even m, the correlation forces many items onto even positions only.
 void Evenindexreport(const Dataset& Data, std::size_t m, std::size_t k) {
-    BloomFilter Filter(m, k);
+    BloomFilter Filter(m, k, HashStrategy::STANDARD); // This report is about the Standard baseline
     std::size_t Alleven = 0, Allsameparityasstart = 0;
     for (const auto& w : Data.Members) {
         const std::vector<std::size_t> Idx = Filter.Gethashindices(w);

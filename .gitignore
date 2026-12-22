@@ -7,3 +7,8 @@ out/
 *.pdb
 *.ilk
 build-week2-windows/
+__pycache__/
+build-week3-windows/
+data/real/words_alpha.txt
+data/real/*.part
+data/real/download_check/
