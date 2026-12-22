@@ -10,7 +10,7 @@ Every number in this report comes from the real output files in results/week3/ a
 - Course: Data Structures and Algorithms, class DASA240179E_01FIE, HCMC University of Technology and Education.
 - Lecturer: Huynh Xuan Phung.
 - Team: Nguyen Trong Nhan, student ID 25110047 (core algorithm and console); Phan Van Hai Luan, student ID 25110040 (testing, data and analysis).
-- Repository: https://github.com/nguyennhan9854-png/Bloom-Filter. Approved versions: tag week1 (0b61c49), tag week2 (5075d5d). Week 3 work is on the local branch week3 and has not been pushed.
+- Repository: https://github.com/nguyennhan9854-png/Bloom-Filter. Approved versions: tag week1 (0b61c49), tag week2 (5075d5d). Week 3: branch week3 on GitHub (https://github.com/nguyennhan9854-png/Bloom-Filter/tree/week3).
 
 ## 2. Lecturer's review of Week 2 and how Week 3 answers it
 
@@ -292,7 +292,7 @@ Status: done according to the team. On 2026-12-22 Nhan and Luan confirmed that t
 - Claude (Anthropic), model Claude Opus 5.5, on 2026-12-22, following the team's Week 3 prompts: found and downloaded the dataset, wrote the loader, runner, tests T70-T79, scripts, charts, the decision document, this report, the hours table, the tests guide and the oral practice guides, ran all Linux builds, tests and experiments, and made the fixes after the independent review.
 - ChatGPT GPT-6.2 (OpenAI): helped the team analyse the lecturer's comment, write the master prompts, and checked the Week 3 package independently (Section 19).
 - Nhan and Luan (as confirmed by the team): studied the algorithm, read and reviewed the code, ran the tests, compared the results with the experiments, and practised the explanation. They did not write the Week 3 code; it is not claimed as their independent programming work.
-- Full record: docs/AI_Usage_Log.md (entries 25 to 27). Declaration for the weekly form: AI_DECLARATION_WEEK3.md.
+- Full record: docs/AI_Usage_Log.md (entries 25 to 28). Declaration for the weekly form: AI_DECLARATION_WEEK3.md.
 
 ## 24. Next steps (Week 4)
 

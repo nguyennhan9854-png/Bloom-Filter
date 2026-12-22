@@ -3,7 +3,7 @@
 DSA final project. Class DASA240179E_01FIE. Instructor: Huynh Xuan Phung.
 Team: Nguyen Trong Nhan, Phan Van Hai Luan.
 
-Status: Week 3 technical work done (2026-12-22, branch week3, not pushed yet); Weeks 1 and 2 approved by the lecturer (tags week1, week2). Week 4 not started.
+Status: Week 3 done (2026-12-22, branch week3 on GitHub: https://github.com/nguyennhan9854-png/Bloom-Filter/tree/week3); Weeks 1 and 2 approved by the lecturer (tags week1, week2). Week 4 not started.
 Week 3 report: docs/Week3_Report.md (also .docx and .pdf). Week 3 results: results/week3/. Week 3 documents: docs/week3/. Real data: data/real/ (see data/README.md).
 Week 2 report: docs/Week2_Report.md (also .docx and .pdf). Week 2 results: results/week2/. Week 2 documents: docs/week2/.
 Week 1 report: docs/Week1_Report.md (also as docs/Week1_Report.docx and docs/Week1_Report.pdf, same content). Week 1.1 review fixes: docs/Week1_Review.md.

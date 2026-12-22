@@ -1,6 +1,6 @@
 # Project Progress
 
-Last updated: 2026-12-22 (Week 3 done on branch week3, not pushed: real dataset, default hash Mixed, 81 tests; fixes after the ChatGPT review; hours and oral practice confirmed by the team; Windows run not verified by Claude).
+Last updated: 2026-12-22 (Week 3 done, branch week3 pushed to GitHub on 2026-12-22: real dataset, default hash Mixed, 81 tests; fixes after the ChatGPT review; hours and oral practice confirmed by the team; Windows run not verified by Claude).
 Rules for working on this project: CLAUDE.md.
 
 ## Overall status
@@ -9,7 +9,7 @@ Rules for working on this project: CLAUDE.md.
 - Week 1: approved by the lecturer after checking the repository (commits 0c09b7f, 0b61c49; tag week1).
 - Week 2: technical part done on 2026-12-15 (code, 69 tests, 50,000 + 50,000 experiments, charts, report), confirmed on Windows by Nhan. Nhan added T-NHAN-01 (70 tests), then Luan added T-LUAN-01 (71 tests, 71/71 PASS on Windows and Linux). Other student-owned Week 2 items are open (see below).
 - Week 2: approved by the lecturer (tag week2, commit 5075d5d on GitHub main).
-- Week 3: technical part done on 2026-12-22 on the local branch week3 (not pushed): real dataset with a clear source, default hash strategy Mixed, real-data experiments, 81 tests (81/81 PASS on Linux), report. Hours (Nhan about 15 h, Luan about 16 h) and oral practice without notes confirmed by the team; fixes after ChatGPT GPT-6.2's independent review applied and rechecked.
+- Week 3: technical part done on 2026-12-22 on branch week3 (pushed to GitHub by Nhan on 2026-12-22, https://github.com/nguyennhan9854-png/Bloom-Filter/tree/week3): real dataset with a clear source, default hash strategy Mixed, real-data experiments, 81 tests (81/81 PASS on Linux), report. Hours (Nhan about 15 h, Luan about 16 h) and oral practice without notes confirmed by the team; fixes after ChatGPT GPT-6.2's independent review applied and rechecked.
 - Week 4: not started.
 
 ## Week 1 history
@@ -103,7 +103,8 @@ All code and documents were implemented or drafted by AI (Claude, with ChatGPT f
 - [x] Luan (through Nhan): studied the algorithm, reviewed the code, ran tests with Nhan, checked results against the experiments, studied the data and analysis.
 - [x] Oral practice: both practised explaining the algorithm, code and results together, without notes. No official oral result yet.
 - [ ] Optional: a Windows log of tools/run_week3_windows.ps1 (the team said it was run; the log was not available to Claude).
-- [ ] Decide when to push the week3 branch (not pushed).
+- [x] Branch week3 pushed to GitHub by Nhan (2026-12-22, one commit on top of week2). Claude cloned it and checked it (AI log entry 28).
+- [ ] Optional: tag week3 after the lecturer approves, like week1 and week2.
 - Note for Luan: T30 now prints 132 of 200 (Mixed default) instead of 109 of 200; his Week 2 Self-Explanation answer 11 quotes 109 from the Week 1 record.
 
 ## Next steps (Week 4)

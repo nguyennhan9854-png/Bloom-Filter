@@ -461,6 +461,16 @@ Work still awaiting student verification:
 - Verification performed: see the second recheck in results/week3/week3_quality_checks.txt (0 warnings, 81/81 with the downloaded file, 78/81 and a clear note without it, ASan/UBSan clean, deterministic results unchanged, download script tested in four cases, digest pattern gives 6 lines on the saved log).
 - Outstanding: push of week3 only after Nhan agrees; optional Windows log.
 
+## Entry 28
+
+- Date: 2026-12-22 (about 13:00)
+- AI tool: Claude (Anthropic), Claude Opus 5.5.
+- Purpose: check the week3 branch that Nhan pushed to GitHub before the report is submitted.
+- What was checked: Nhan pushed the Ready-To-Submit content as one commit (73d4629 "Complete Week 3 Bloom Filter project") on top of the approved week2 commit 5075d5d. Its file tree is identical to the package Claude verified (same tree hash, 202 files). words_alpha.txt is not in the branch or its history; no build files, executables or caches. main and the tags week1 and week2 are unchanged.
+- Fresh clone of the branch: download script OK (SHA-256), build 0 warnings, 81/81 tests, bloom_week3 exit 0, independent Python check all match, all checksum files OK, Week3_Report.pdf identical.
+- Found: five places still said "not pushed". Fixed in README.md, docs/Week3_Report.md (MD, DOCX, PDF), WEEK3_SUBMISSION_CONTENT.md, docs/PROJECT_PROGRESS.md; this entry added. These changes need one more push.
+- Outstanding: push this small update; optional tag week3.
+
 ## Template for new entries
 
 - Date:

@@ -109,7 +109,7 @@ Tổng: Nhân khoảng 15 giờ, Luân khoảng 16 giờ, nhóm khoảng 31 gi�
 
 ### 11. Repository
 - GitHub: https://github.com/nguyennhan9854-png/Bloom-Filter (tag week1, tag week2 là các bản đã duyệt).
-- Phần tuần 3 nằm trên nhánh week3 (chưa push).
-- Code, test, kết quả và tài liệu tuần 3 do AI (Claude) tạo theo yêu cầu của nhóm; ChatGPT GPT-6.2 hỗ trợ phân tích yêu cầu, viết prompt và kiểm tra độc lập; chi tiết trong docs/AI_Usage_Log.md (mục 25 đến 27) và AI_DECLARATION_WEEK3.md.
+- Phần tuần 3: nhánh week3 trên GitHub: https://github.com/nguyennhan9854-png/Bloom-Filter/tree/week3
+- Code, test, kết quả và tài liệu tuần 3 do AI (Claude) tạo theo yêu cầu của nhóm; ChatGPT GPT-6.2 hỗ trợ phân tích yêu cầu, viết prompt và kiểm tra độc lập; chi tiết trong docs/AI_Usage_Log.md (mục 25 đến 28) và AI_DECLARATION_WEEK3.md.
 
 ---
