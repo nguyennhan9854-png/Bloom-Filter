@@ -1,6 +1,6 @@
 # Week 4: Requirement Traceability Matrix
 
-Prepared by Claude (AI) on 2026-12-26. Status words: VERIFIED (evidence checked by running or recomputing it in Week 4), IMPLEMENTED BUT NOT VERIFIED, PARTIALLY COMPLETE, PENDING STUDENT ACTION, BLOCKED, NOT APPLICABLE.
+Prepared by Claude (AI) on 2026-12-26; updated 23:20 after Nhan's Windows run and the team's confirmation. Status words: VERIFIED (evidence checked by running or recomputing it in Week 4), IMPLEMENTED BUT NOT VERIFIED, PARTIALLY COMPLETE, PENDING STUDENT ACTION, BLOCKED, NOT APPLICABLE.
 
 Sources:
 - [P] Original project requirements (docs/Week1_Report.md, section 19.1: requirements 1 to 5, minimum test cases, deliverables 1 to 3).
@@ -36,16 +36,16 @@ Week 4 regression evidence = results/week4/regression/regression_summary.txt (co
 | R19 | [P] | Realistic use case | 3 | N+L | real English word list (word-list membership, e.g. spell checker or blocked words) | docs/week3/Real_Dataset.md, results/week3 | VERIFIED | experiments reproduce | no separate end-user application (not required) |
 | R20 | [L1] | At least one test designed by each student | 2 | N, L | T-NHAN-01, T-LUAN-01 (written with AI help, declared) | tests_release.txt | VERIFIED | present, unchanged Expected, PASS | not fully independent (declared) |
 | R21 | [L1] | Self-Explanation by each member | 2 | N, L | docs/Self_Explanation_Nhan.md (37), docs/Self_Explanation_Luan.md (32) | files | VERIFIED (present) | answered with declared AI help | - |
-| R22 | [L1] | Explain hashes and early exit without code | 2-4 | N+L | oral guides | docs/week4/Oral_Defense_*_Final.md, Mock_Oral_Defense.md | PENDING STUDENT ACTION | material ready | practice records for Week 4 |
+| R22 | [L1] | Explain hashes and early exit without code | 2-4 | N+L | oral guides | docs/week4/Oral_Defense_*_Final.md, Mock_Oral_Defense.md | PARTIALLY COMPLETE | material ready; practice confirmed by the team (2026-12-26) | no session records; official oral result by the lecturer |
 | R23 | [L2] | Default hash chosen from results | 3 | N | DEFAULT_HASH_STRATEGY = MIXED | T76; Hash_Strategy_Decision.md | VERIFIED | PASS | - |
 | R24 | [L2] | Real data with a clear source | 3 | L | words_alpha.txt, pinned commit, download script | data/README.md, SHA256SUMS | VERIFIED | SHA-256 OK; Python check all match | redistribution rights not fully verified (file not committed) |
 | R25 | [L2] | Hours per member (Week 3) | 3 | N, L | docs/week3/Hours_Log.md | team confirmation | PARTIALLY COMPLETE | confirmed estimates, no time stamps | superseded by R26 for Week 4 |
-| R26 | [L3] 3 | Week 4 hours with time stamps or concrete evidence | 4 | N, L | docs/week4/Hours_Log.csv, tools/summarize_hours.py | Hours_Summary.md | PENDING STUDENT ACTION | checker tested; 0 rows yet | real sessions from both students |
+| R26 | [L3] 3 | Week 4 hours with time stamps or concrete evidence | 4 | N, L | docs/week4/Hours_Log.csv, Hours_Confirmation.md | git reflog and Windows run times (Nhan) | PARTIALLY COMPLETE | totals confirmed: Nhan 15 h, Luan 15 h; about 10 min of Nhan's time time-stamped | time stamps or evidence for the rest |
 | R27 | [L3] 1 | Real sanitizer evidence (fix W3-03) | 4 | N (read and explain), AI (run) | tools/run_week4_sanitizers.sh | results/week4/sanitizer/; Sanitizer_Verification.md | VERIFIED | ASan/UBSan/LSan on, canaries detected, 81/81, 0 reports | - |
-| R28 | [L3] 2 | Full Windows log with SHA-256 | 4 | N (L optional) | tools/collect_week4_windows_evidence.ps1 | results/week4/windows/<student>/ | PENDING STUDENT ACTION | scripts ready; verifier tested | the Windows run |
+| R28 | [L3] 2 | Full Windows log with SHA-256 | 4 | N (L optional) | tools/collect_week4_windows_evidence.ps1 | results/week4/windows/nhan/run_20261226_221753/, verification_nhan_run_20261226_221753.txt | VERIFIED | 81/81, all deterministic rows and digests equal to Linux, 14/14 SHA-256 OK | - |
 | R29 | [P] D1 | Source code with build and run instructions | 1-4 | N | README.md, CMakeLists.txt | regression from a clean build | VERIFIED | builds with 0 warnings | - |
-| R30 | [P] D2 | Written report (final) | 4 | N+L | docs/Final_Report.md/.docx/.pdf | rendered PDF checked | IMPLEMENTED BUT NOT VERIFIED | written and rendered by AI | students must read and confirm it |
+| R30 | [P] D2 | Written report (final) | 4 | N+L | docs/Final_Report.md/.docx/.pdf | rendered PDF checked | VERIFIED | written and rendered by AI; students confirm they reviewed the final results (2026-12-26) | - |
 | R31 | [P] D2 | AI Usage Log | 1-4 | N+L | docs/AI_Usage_Log.md, AI_DECLARATION_WEEK4.md | files | VERIFIED | entries 1 to 29 | students add their own Week 4 AI use if any |
-| R32 | [P] D3 | Oral defense readiness | 4 | N+L | oral question sets, mock oral, demo guide | docs/week4/ | PENDING STUDENT ACTION | material ready | practice and confirmation |
+| R32 | [P] D3 | Oral defense readiness | 4 | N+L | oral question sets, mock oral, demo guide | docs/week4/ | PARTIALLY COMPLETE | material ready; practice confirmed by the team | official oral exam |
 | R33 | [P] | Complexity analysis | 1, 4 | N | comments in code, reports | Final_Code_Review.md section 3 | VERIFIED | checked against code | - |
-| R34 | [T] | Windows run by a second student | 4 | L | same script, -Student luan | results/week4/windows/luan/ | PENDING STUDENT ACTION | optional team choice | - |
+| R34 | [T] | Windows run by a second student | 4 | L | same script, -Student luan | none | NOT APPLICABLE | optional team choice, not done | - |
