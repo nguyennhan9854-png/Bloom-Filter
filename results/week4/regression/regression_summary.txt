@@ -1,0 +1,40 @@
+WEEK 4 FINAL REGRESSION
+Started      : 2026-12-26 17:53:48 +07 (UTC+0700)
+Host OS      : Ubuntu 24.04.5 LTS, Linux 6.18.44-fc-v5705
+Compiler     : g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CMake        : cmake version 3.28.3
+Python       : Python 3.13.18
+Git commit   : 2c5ff3db8186257d5bc81dcc74854ba14e8f0446
+Working tree : NOT clean in code folders
+
+Build Release: cmake -S . -B <tmp> -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-Wall -Wextra -Wpedantic -Wshadow" && cmake --build <tmp> -j2
+CHECK PASS: Release build exit 0, warning lines 0
+CHECK PASS: Release bloom_tests exit 0, 81 of 81 passed
+CHECK PASS: Release ctest exit 0 (100% tests passed, 0 tests failed out of 1)
+Build Debug: cmake -S . -B <tmp> -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="-Wall -Wextra -Wpedantic -Wshadow" && cmake --build <tmp> -j2
+CHECK PASS: Debug build exit 0, warning lines 0
+CHECK PASS: Debug bloom_tests exit 0, 81 of 81 passed
+CHECK PASS: Debug ctest exit 0 (100% tests passed, 0 tests failed out of 1)
+CHECK PASS: test IDs unique (81 IDs, duplicates 0)
+CHECK PASS: no skipped test (0)
+Week 2 tests in the Week 2 log: 71; missing now: 0; Expected text changed: 0 []
+Personal tests present: T-NHAN-01 True, T-LUAN-01 True
+CHECK PASS: all 71 Week 2 tests still present with the same Expected text; T-NHAN-01 and T-LUAN-01 present
+CHECK PASS: bloom_week2 exit code
+CHECK PASS: bloom_week3 exit code
+week2/week2_experiment_results.csv: saved 80 rows, new 80 rows, 31 deterministic columns, different cells 0
+week2/week2_hash_comparison.csv: saved 20 rows, new 20 rows, 22 deterministic columns, different cells 0
+week2/week2_benchmark_results.csv: saved 16 rows, new 16 rows, 9 deterministic columns, different cells 0
+week3/week3_experiment_results.csv: saved 80 rows, new 80 rows, 31 deterministic columns, different cells 0
+week3/week3_hash_comparison.csv: saved 20 rows, new 20 rows, 22 deterministic columns, different cells 0
+week3/week3_benchmark_results.csv: saved 16 rows, new 16 rows, 9 deterministic columns, different cells 0
+CHECK PASS: Week 2 and Week 3 results reproduced (all deterministic CSV cells equal)
+CHECK PASS: Week 2 independent Python check (Independent check: all match)
+CHECK PASS: Week 3 independent Python check (Independent check: all match)
+CHECK PASS: data/real SHA-256 (3 OK)
+CHECK PASS: console menu 6 (hand traces A-E) exit 0
+CHECK PASS: console hand traces identical to the output of the submitted Week 3 commit
+CHECK PASS: console smoke test (configure m=64 k=3 Mixed, insert, query, statistics, reset) exit 0
+
+Finished     : 2026-12-26 17:54:32 +07
+Failed checks: 0

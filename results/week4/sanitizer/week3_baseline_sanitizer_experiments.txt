@@ -1,5 +1,5 @@
 WEEK 4 SANITIZER EXPERIMENT LOG (week3_baseline)
-Started      : 2026-12-26 17:42:02 +07 (UTC+0700)
+Started      : 2026-12-26 17:53:27 +07 (UTC+0700)
 Host OS      : Ubuntu 24.04.5 LTS, kernel Linux 6.18.44-fc-v5705, x86_64
 Compiler     : g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 CMake        : cmake version 3.28.3
@@ -12,9 +12,9 @@ ASAN_OPTIONS : detect_leaks=1:abort_on_error=0:halt_on_error=1
 UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
 
 ---- bloom_week3 full real-data suite (sanitizer build) ----
-Command      : /tmp/bloom_sanitizer_build.SrlwtX/bloom_week3 /tmp/w3base/data/real/words_alpha.txt /tmp/bloom_sanitizer_work.lFnfNe/week3_out
-Started      : 17:42:02
-Finished     : 17:42:17
+Command      : /tmp/bloom_sanitizer_build.Z0fJTf/bloom_week3 /tmp/w3base/data/real/words_alpha.txt /tmp/bloom_sanitizer_work.BURHM0/week3_out
+Started      : 17:53:27
+Finished     : 17:53:42
 Exit code    : 0
 Stdout lines : 93, stderr lines: 0
 Sanitizer reports found: 0
@@ -22,7 +22,7 @@ Sanitizer reports found: 0
 BLOOM FILTER - WEEK 3 EXPERIMENTS (REAL DATA)
 Compiler: g++ 13.3.0, OS: Linux, build: no NDEBUG (timings may be slower)
 Word list: /tmp/w3base/data/real/words_alpha.txt
-Output folder: /tmp/bloom_sanitizer_work.lFnfNe/week3_out
+Output folder: /tmp/bloom_sanitizer_work.BURHM0/week3_out
 
 WEEK 3 EXPERIMENT RESULTS (REAL DATA: /tmp/w3base/data/real/words_alpha.txt)
 Compiler: g++ 13.3.0, OS: Linux, build: no NDEBUG (timings may be slower)
@@ -120,17 +120,17 @@ CHECK PASS: no sanitizer report in bloom_week3
 CHECK PASS: week3_experiment_results.csv rows: 80 (expected 80)
 CHECK PASS: rows with FN > 0: 0
 ---- bloom_week3 with a 2-word file ----
-Command      : /tmp/bloom_sanitizer_build.SrlwtX/bloom_week3 /tmp/bloom_sanitizer_work.lFnfNe/two_words.txt /tmp/bloom_sanitizer_work.lFnfNe/o1
-Started      : 17:42:17
-Finished     : 17:42:17
+Command      : /tmp/bloom_sanitizer_build.Z0fJTf/bloom_week3 /tmp/bloom_sanitizer_work.BURHM0/two_words.txt /tmp/bloom_sanitizer_work.BURHM0/o1
+Started      : 17:53:42
+Finished     : 17:53:42
 Exit code    : 2
 Stdout lines : 6, stderr lines: 0
 Sanitizer reports found: 0
 [stdout]
 BLOOM FILTER - WEEK 3 EXPERIMENTS (REAL DATA)
 Compiler: g++ 13.3.0, OS: Linux, build: no NDEBUG (timings may be slower)
-Word list: /tmp/bloom_sanitizer_work.lFnfNe/two_words.txt
-Output folder: /tmp/bloom_sanitizer_work.lFnfNe/o1
+Word list: /tmp/bloom_sanitizer_work.BURHM0/two_words.txt
+Output folder: /tmp/bloom_sanitizer_work.BURHM0/o1
 
 ERROR: the word list has 2 distinct valid words, but 50000 members + 50000 non-members need 100000.
 [stderr]
@@ -138,47 +138,47 @@ ERROR: the word list has 2 distinct valid words, but 50000 members + 50000 non-m
 
 CHECK PASS: 2-word file: exit code 2 (expected 2), sanitizer reports 0
 ---- bloom_week3 with a missing file ----
-Command      : /tmp/bloom_sanitizer_build.SrlwtX/bloom_week3 /tmp/bloom_sanitizer_work.lFnfNe/missing.txt /tmp/bloom_sanitizer_work.lFnfNe/o2
-Started      : 17:42:17
-Finished     : 17:42:17
+Command      : /tmp/bloom_sanitizer_build.Z0fJTf/bloom_week3 /tmp/bloom_sanitizer_work.BURHM0/missing.txt /tmp/bloom_sanitizer_work.BURHM0/o2
+Started      : 17:53:42
+Finished     : 17:53:42
 Exit code    : 2
 Stdout lines : 7, stderr lines: 0
 Sanitizer reports found: 0
 [stdout]
 BLOOM FILTER - WEEK 3 EXPERIMENTS (REAL DATA)
 Compiler: g++ 13.3.0, OS: Linux, build: no NDEBUG (timings may be slower)
-Word list: /tmp/bloom_sanitizer_work.lFnfNe/missing.txt
-Output folder: /tmp/bloom_sanitizer_work.lFnfNe/o2
+Word list: /tmp/bloom_sanitizer_work.BURHM0/missing.txt
+Output folder: /tmp/bloom_sanitizer_work.BURHM0/o2
 
-ERROR: cannot open word list: /tmp/bloom_sanitizer_work.lFnfNe/missing.txt
+ERROR: cannot open word list: /tmp/bloom_sanitizer_work.BURHM0/missing.txt
 (the word list is not stored in the repository; download it with python tools/get_real_dataset.py)
 [stderr]
 [end of bloom_week3 with a missing file]
 
 CHECK PASS: missing file: exit code 2 (expected 2), sanitizer reports 0
 ---- bloom_week3 with an empty file ----
-Command      : /tmp/bloom_sanitizer_build.SrlwtX/bloom_week3 /tmp/bloom_sanitizer_work.lFnfNe/empty.txt /tmp/bloom_sanitizer_work.lFnfNe/o3
-Started      : 17:42:17
-Finished     : 17:42:17
+Command      : /tmp/bloom_sanitizer_build.Z0fJTf/bloom_week3 /tmp/bloom_sanitizer_work.BURHM0/empty.txt /tmp/bloom_sanitizer_work.BURHM0/o3
+Started      : 17:53:42
+Finished     : 17:53:42
 Exit code    : 2
 Stdout lines : 7, stderr lines: 0
 Sanitizer reports found: 0
 [stdout]
 BLOOM FILTER - WEEK 3 EXPERIMENTS (REAL DATA)
 Compiler: g++ 13.3.0, OS: Linux, build: no NDEBUG (timings may be slower)
-Word list: /tmp/bloom_sanitizer_work.lFnfNe/empty.txt
-Output folder: /tmp/bloom_sanitizer_work.lFnfNe/o3
+Word list: /tmp/bloom_sanitizer_work.BURHM0/empty.txt
+Output folder: /tmp/bloom_sanitizer_work.BURHM0/o3
 
-ERROR: word list has no valid word: /tmp/bloom_sanitizer_work.lFnfNe/empty.txt
+ERROR: word list has no valid word: /tmp/bloom_sanitizer_work.BURHM0/empty.txt
 (the word list is not stored in the repository; download it with python tools/get_real_dataset.py)
 [stderr]
 [end of bloom_week3 with an empty file]
 
 CHECK PASS: empty file: exit code 2 (expected 2), sanitizer reports 0
 ---- bloom_week3 with an output path that is a file ----
-Command      : /tmp/bloom_sanitizer_build.SrlwtX/bloom_week3 /tmp/w3base/data/real/words_alpha.txt /tmp/bloom_sanitizer_work.lFnfNe/output_is_a_file
-Started      : 17:42:17
-Finished     : 17:42:18
+Command      : /tmp/bloom_sanitizer_build.Z0fJTf/bloom_week3 /tmp/w3base/data/real/words_alpha.txt /tmp/bloom_sanitizer_work.BURHM0/output_is_a_file
+Started      : 17:53:42
+Finished     : 17:53:43
 Exit code    : 2
 Stdout lines : 6, stderr lines: 0
 Sanitizer reports found: 0
@@ -186,19 +186,19 @@ Sanitizer reports found: 0
 BLOOM FILTER - WEEK 3 EXPERIMENTS (REAL DATA)
 Compiler: g++ 13.3.0, OS: Linux, build: no NDEBUG (timings may be slower)
 Word list: /tmp/w3base/data/real/words_alpha.txt
-Output folder: /tmp/bloom_sanitizer_work.lFnfNe/output_is_a_file
+Output folder: /tmp/bloom_sanitizer_work.BURHM0/output_is_a_file
 
-ERROR: cannot use output folder /tmp/bloom_sanitizer_work.lFnfNe/output_is_a_file
+ERROR: cannot use output folder /tmp/bloom_sanitizer_work.BURHM0/output_is_a_file
 [stderr]
 [end of bloom_week3 with an output path that is a file]
 
 CHECK PASS: output path is a file: exit code 2 (expected 2), sanitizer reports 0
 ---- bloom_demo smoke test (insert, query, hand traces, reset, exit) ----
-Command      : bash -c printf '2\nbloom\n3\nbloom\n3\nfilter\n6\n5\ny\n0\n' | '/tmp/bloom_sanitizer_build.SrlwtX/bloom_demo'
-Started      : 17:42:18
-Finished     : 17:42:18
+Command      : bash -c printf '2\nbloom\n3\nbloom\n3\nfilter\n6\n7\ny\n0\n' | '/tmp/bloom_sanitizer_build.Z0fJTf/bloom_demo'
+Started      : 17:53:43
+Finished     : 17:53:43
 Exit code    : 0
-Stdout lines : 315, stderr lines: 0
+Stdout lines : 309, stderr lines: 0
 Sanitizer reports found: 0
 [stdout]
 
@@ -484,13 +484,8 @@ Insert calls   : 1
 [9] Experiment Lab (random or real data)
 [0] Exit
 ============================================
-Select an option: Bit array size : 10 bits (~2 bytes)
-Hash count     : 3
-Hash strategy  : Mixed (fmix64 of FNV-1a and DJB2)
-Set bits       : 3
-Fill ratio     : 30.00% [#########---------------------]
-Insert calls   : 1 (Add() calls, repeats included)
-Estimated FPR  : ~2.7000% (fill ratio ^ k)
+Select an option:   WARNING: this erases all 1 insert calls.
+  Reset the filter? [y/N]:   Filter reset. All bits are 0. m, k and the hash strategy are kept.
 
 ============================================
                  BLOOM LAB
@@ -499,9 +494,9 @@ Estimated FPR  : ~2.7000% (fill ratio ^ k)
 Bit array size : 10
 Hash count     : 3
 Hash strategy  : Mixed (fmix64 of FNV-1a and DJB2)
-Set bits       : 3 / 10
-Fill ratio     : 30.00% [#########---------------------]
-Insert calls   : 1
+Set bits       : 0 / 10
+Fill ratio     : 0.00% [------------------------------]
+Insert calls   : 0
 ============================================
 [1] Configure Bloom Filter
 [2] Insert Item
@@ -514,11 +509,10 @@ Insert calls   : 1
 [9] Experiment Lab (random or real data)
 [0] Exit
 ============================================
-Select an option:   Invalid input. Enter a whole number from 0 to 9.
 Select an option: Goodbye.
 [stderr]
 [end of bloom_demo smoke test (insert, query, hand traces, reset, exit)]
 
 CHECK PASS: bloom_demo smoke test: exit code 0, sanitizer reports 0
 Experiment log failures: 0
-Finished     : 2026-12-26 17:42:18 +07
+Finished     : 2026-12-26 17:53:43 +07

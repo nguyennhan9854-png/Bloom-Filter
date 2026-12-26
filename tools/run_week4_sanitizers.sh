@@ -179,7 +179,7 @@ Testfailures=$Failures
     Report $([ "$Lastcode" -eq 2 ] && [ "$Reports" -eq 0 ] && echo 0 || echo 1) "empty file: exit code $Lastcode (expected 2), sanitizer reports $Reports"
     Runlogged "bloom_week3 with an output path that is a file" "$Build/bloom_week3" "$Src/data/real/words_alpha.txt" "$Work/output_is_a_file"
     Report $([ "$Lastcode" -eq 2 ] && [ "$Reports" -eq 0 ] && echo 0 || echo 1) "output path is a file: exit code $Lastcode (expected 2), sanitizer reports $Reports"
-    Runlogged "bloom_demo smoke test (insert, query, hand traces, reset, exit)" bash -c "printf '2\nbloom\n3\nbloom\n3\nfilter\n6\n5\ny\n0\n' | '$Build/bloom_demo'"
+    Runlogged "bloom_demo smoke test (insert, query, hand traces, reset, exit)" bash -c "printf '2\nbloom\n3\nbloom\n3\nfilter\n6\n7\ny\n0\n' | '$Build/bloom_demo'"
     Report $([ "$Lastcode" -eq 0 ] && [ "$Reports" -eq 0 ] && echo 0 || echo 1) "bloom_demo smoke test: exit code $Lastcode, sanitizer reports $Reports"
     echo "Experiment log failures: $((Failures - Testfailures))"
     echo "Finished     : $(date '+%Y-%m-%d %H:%M:%S %Z')"
