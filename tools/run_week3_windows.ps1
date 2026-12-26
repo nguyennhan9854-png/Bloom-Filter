@@ -4,13 +4,19 @@
 # compare them with the Linux results in results/week3. Exit code 0 only if every required check passes.
 # Usage (from any folder):  powershell -ExecutionPolicy Bypass -File tools\run_week3_windows.ps1
 # Written by Claude (AI). Output: results\week3\windows\ (the Week 2 results are not touched)
+# Week 4: -OutDir and -BuildDir let tools\collect_week4_windows_evidence.ps1 keep each student's run apart.
+param(
+    [string]$OutDir = "",
+    [string]$BuildDir = ""
+)
 
 $ErrorActionPreference = "Continue" # g++ writes warnings to stderr; "Stop" would abort on them
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
-$Out = Join-Path $Root "results\week3\windows"
-$Build = Join-Path $Root "build-week3-windows"
+$Out = if ($OutDir) { $OutDir } else { Join-Path $Root "results\week3\windows" }
+$Build = if ($BuildDir) { $BuildDir } else { Join-Path $Root "build-week3-windows" }
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
+Get-ChildItem -Path $Out -File -ErrorAction SilentlyContinue | Remove-Item -Force # no stale results from an older run
 New-Item -ItemType Directory -Force -Path $Build | Out-Null
 $Failures = 0
 
