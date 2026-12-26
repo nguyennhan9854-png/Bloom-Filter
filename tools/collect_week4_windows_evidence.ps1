@@ -50,20 +50,20 @@ if (-not (Get-Command g++ -ErrorAction SilentlyContinue)) {
 }
 $Started = Get-Date
 $Os = Get-CimInstance Win32_OperatingSystem
-$Info = @(
+$Info = @( # each line in parentheses: a comma binds before +, which split lines in the first Week 4 run
     "WEEK 4 WINDOWS EVIDENCE",
-    "Student        : " + $People[$Student][0],
-    "Student ID     : " + $People[$Student][1],
-    "Started        : " + $Started.ToString("yyyy-MM-dd HH:mm:ss zzz"),
-    "Time zone      : " + (Get-TimeZone).Id,
-    "Git version    : " + (Tool-Version "git" "--version"),
-    "Git commit     : " + ((& git rev-parse HEAD 2>&1) -as [string]),
-    "Git branch     : " + ((& git rev-parse --abbrev-ref HEAD 2>&1) -as [string]),
-    "Working tree   : " + $(if ($Status.Count -eq 0) { "clean" } else { "$($Status.Count) changed or new path(s), listed below" }),
-    "Compiler       : " + (Tool-Version "g++" "--version"),
-    "g++ location   : " + $(if (Get-Command g++ -ErrorAction SilentlyContinue) { (Get-Command g++).Source } else { "not found" }),
-    "OS             : " + $Os.Caption + " " + $Os.Version,
-    "PowerShell     : " + $PSVersionTable.PSVersion.ToString(),
+    ("Student        : " + $People[$Student][0]),
+    ("Student ID     : " + $People[$Student][1]),
+    ("Started        : " + $Started.ToString("yyyy-MM-dd HH:mm:ss zzz")),
+    ("Time zone      : " + (Get-TimeZone).Id),
+    ("Git version    : " + (Tool-Version "git" "--version")),
+    ("Git commit     : " + ((& git rev-parse HEAD 2>&1) -as [string])),
+    ("Git branch     : " + ((& git rev-parse --abbrev-ref HEAD 2>&1) -as [string])),
+    ("Working tree   : " + $(if ($Status.Count -eq 0) { "clean" } else { "$($Status.Count) changed or new path(s), listed below" })),
+    ("Compiler       : " + (Tool-Version "g++" "--version")),
+    ("g++ location   : " + $(if (Get-Command g++ -ErrorAction SilentlyContinue) { (Get-Command g++).Source } else { "not found" })),
+    ("OS             : " + $Os.Caption + " " + $Os.Version),
+    ("PowerShell     : " + $PSVersionTable.PSVersion.ToString()),
     "Command        : powershell -NoProfile -ExecutionPolicy Bypass -File tools\run_week3_windows.ps1 -OutDir <run folder>\week3_run -BuildDir <temp folder>"
 )
 if ($Status.Count -gt 0) {
