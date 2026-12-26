@@ -20,7 +20,7 @@ Where the evidence comes from: every file in results/week3/ was produced on 2026
 |---|---|---|
 | W3-01 | results/week3/week3_baseline_tests.txt | before any Week 3 change: 71 tests, 71 PASS (same as Week 2) |
 | W3-02 | results/week3/week3_test_results.txt | after Week 3: 81 tests (71 old + T70-T79), 81 PASS, exit code 0 |
-| W3-03 | results/week3/week3_sanitizer_tests.txt | the 81 tests under AddressSanitizer + UBSan: 81 PASS, no errors |
+| W3-03 | results/week3/week3_sanitizer_tests.txt | CORRECTED 2026-12-26 (Week 4): this file holds only the standard output of bloom_tests and is byte-identical to W3-02 (SHA-256 4dbd8f9d...). It does not prove that sanitizers were on. Replaced by the Week 4 sanitizer logs in results/week4/sanitizer/ (see docs/week4/Sanitizer_Verification.md) |
 | W3-04 | results/week3/week3_dataset_validation.txt | cleaning counts, 5 seeds: 50,000 + 50,000 real words, distinct, disjoint, reproducible, digests |
 | W3-05 | results/week3/week3_experiment_results.csv | 80 runs (E01-E08 x Standard/Mixed x 5 seeds) on real words |
 | W3-06 | results/week3/week3_experiment_results.txt | readable summary: pooled FPR, 95% CI, theory, parity model, fill, early exit, consistency checks passed |
@@ -30,7 +30,7 @@ Where the evidence comes from: every file in results/week3/ was produced on 2026
 | W3-10 | results/week3/week3_independent_check.txt | Python re-implementation: SHA-256, cleaning, 5 split digests, 16 FP counts equal to C++ |
 | W3-11 | results/week3/week3_vs_week2_comparison.csv | per setting and strategy: Week 2 vs Week 3 FPR, CI, ratio, seed SD |
 | W3-12 | results/week3/week3_analysis.txt | summary generated from the CSV files (closeness to theory, hash comparison, timing, early exit) |
-| W3-13 | results/week3/week3_quality_checks.txt | 0 warnings, CTest, sanitizers on tests and bloom_week3, mutation checks, regression checks; recheck after the fixes of 2026-12-22 |
+| W3-13 | results/week3/week3_quality_checks.txt | 0 warnings, CTest, sanitizer runs as described in notes (not proven by a saved sanitizer log, see W3-03), mutation checks, regression checks; recheck after the fixes of 2026-12-22 |
 | W3-14 | results/week3/week3_console_session.txt | real console session: menu 9 with real data (E07 Mixed and Standard), missing file error, Reset |
 | W3-15 | results/week3/week3_input_error_checks.txt | after the fix: too few words, missing file, empty file, bad output folder end with a message and exit code 2 |
 

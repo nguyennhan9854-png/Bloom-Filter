@@ -1,0 +1,155 @@
+WEEK 4 SANITIZER BUILD LOG (week3_baseline)
+Started      : 2026-12-26 17:41:41 +07 (UTC+0700)
+Host OS      : Ubuntu 24.04.5 LTS, kernel Linux 6.18.44-fc-v5705, x86_64
+Compiler     : g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CMake        : cmake version 3.28.3
+Source       : /tmp/w3base
+Git commit   : 8cde18dc543ddb62dffac46212ea1a186bff0684
+Git branch   : HEAD
+Working tree : clean
+Sanitizer flags (compile and link): -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1
+ASAN_OPTIONS : detect_leaks=1:abort_on_error=0:halt_on_error=1
+UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+
+Configure command: cmake -S /tmp/w3base -B /tmp/bloom_sanitizer_build.SrlwtX -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1" -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1"
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/bloom_sanitizer_build.SrlwtX
+CHECK PASS: configure exit code 0
+
+Build command: cmake --build /tmp/bloom_sanitizer_build.SrlwtX -j2 -- VERBOSE=1
+/usr/bin/cmake -S/tmp/w3base -B/tmp/bloom_sanitizer_build.SrlwtX --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /tmp/bloom_sanitizer_build.SrlwtX/CMakeFiles /tmp/bloom_sanitizer_build.SrlwtX//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '/tmp/bloom_sanitizer_build.SrlwtX'
+/usr/bin/gmake  -f CMakeFiles/bloom_core.dir/build.make CMakeFiles/bloom_core.dir/depend
+gmake[2]: Entering directory '/tmp/bloom_sanitizer_build.SrlwtX'
+cd /tmp/bloom_sanitizer_build.SrlwtX && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/w3base /tmp/w3base /tmp/bloom_sanitizer_build.SrlwtX /tmp/bloom_sanitizer_build.SrlwtX /tmp/bloom_sanitizer_build.SrlwtX/CMakeFiles/bloom_core.dir/DependInfo.cmake "--color="
+gmake[2]: Leaving directory '/tmp/bloom_sanitizer_build.SrlwtX'
+/usr/bin/gmake  -f CMakeFiles/bloom_core.dir/build.make CMakeFiles/bloom_core.dir/build
+gmake[2]: Entering directory '/tmp/bloom_sanitizer_build.SrlwtX'
+[  5%] Building CXX object CMakeFiles/bloom_core.dir/src/BloomFilter.cpp.o
+/usr/bin/c++  -I/tmp/w3base/include -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -std=c++17 -Wall -Wextra -Wpedantic -MD -MT CMakeFiles/bloom_core.dir/src/BloomFilter.cpp.o -MF CMakeFiles/bloom_core.dir/src/BloomFilter.cpp.o.d -o CMakeFiles/bloom_core.dir/src/BloomFilter.cpp.o -c /tmp/w3base/src/BloomFilter.cpp
+[ 11%] Building CXX object CMakeFiles/bloom_core.dir/src/HashFunctions.cpp.o
+/usr/bin/c++  -I/tmp/w3base/include -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -std=c++17 -Wall -Wextra -Wpedantic -MD -MT CMakeFiles/bloom_core.dir/src/HashFunctions.cpp.o -MF CMakeFiles/bloom_core.dir/src/HashFunctions.cpp.o.d -o CMakeFiles/bloom_core.dir/src/HashFunctions.cpp.o -c /tmp/w3base/src/HashFunctions.cpp
+[ 17%] Building CXX object CMakeFiles/bloom_core.dir/src/DataGenerator.cpp.o
+/usr/bin/c++  -I/tmp/w3base/include -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -std=c++17 -Wall -Wextra -Wpedantic -MD -MT CMakeFiles/bloom_core.dir/src/DataGenerator.cpp.o -MF CMakeFiles/bloom_core.dir/src/DataGenerator.cpp.o.d -o CMakeFiles/bloom_core.dir/src/DataGenerator.cpp.o -c /tmp/w3base/src/DataGenerator.cpp
+[ 23%] Building CXX object CMakeFiles/bloom_core.dir/src/ExperimentStats.cpp.o
+/usr/bin/c++  -I/tmp/w3base/include -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -std=c++17 -Wall -Wextra -Wpedantic -MD -MT CMakeFiles/bloom_core.dir/src/ExperimentStats.cpp.o -MF CMakeFiles/bloom_core.dir/src/ExperimentStats.cpp.o.d -o CMakeFiles/bloom_core.dir/src/ExperimentStats.cpp.o -c /tmp/w3base/src/ExperimentStats.cpp
+[ 29%] Building CXX object CMakeFiles/bloom_core.dir/src/Experiment.cpp.o
+/usr/bin/c++  -I/tmp/w3base/include -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -std=c++17 -Wall -Wextra -Wpedantic -MD -MT CMakeFiles/bloom_core.dir/src/Experiment.cpp.o -MF CMakeFiles/bloom_core.dir/src/Experiment.cpp.o.d -o CMakeFiles/bloom_core.dir/src/Experiment.cpp.o -c /tmp/w3base/src/Experiment.cpp
+[ 35%] Building CXX object CMakeFiles/bloom_core.dir/src/RealDataset.cpp.o
+/usr/bin/c++  -I/tmp/w3base/include -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -std=c++17 -Wall -Wextra -Wpedantic -MD -MT CMakeFiles/bloom_core.dir/src/RealDataset.cpp.o -MF CMakeFiles/bloom_core.dir/src/RealDataset.cpp.o.d -o CMakeFiles/bloom_core.dir/src/RealDataset.cpp.o -c /tmp/w3base/src/RealDataset.cpp
+[ 41%] Linking CXX static library libbloom_core.a
+/usr/bin/cmake -P CMakeFiles/bloom_core.dir/cmake_clean_target.cmake
+/usr/bin/cmake -E cmake_link_script CMakeFiles/bloom_core.dir/link.txt --verbose=1
+/usr/bin/ar qc libbloom_core.a CMakeFiles/bloom_core.dir/src/BloomFilter.cpp.o CMakeFiles/bloom_core.dir/src/HashFunctions.cpp.o CMakeFiles/bloom_core.dir/src/DataGenerator.cpp.o CMakeFiles/bloom_core.dir/src/ExperimentStats.cpp.o CMakeFiles/bloom_core.dir/src/Experiment.cpp.o CMakeFiles/bloom_core.dir/src/RealDataset.cpp.o
+/usr/bin/ranlib libbloom_core.a
+gmake[2]: Leaving directory '/tmp/bloom_sanitizer_build.SrlwtX'
+[ 41%] Built target bloom_core
+/usr/bin/gmake  -f CMakeFiles/bloom_demo.dir/build.make CMakeFiles/bloom_demo.dir/depend
+/usr/bin/gmake  -f CMakeFiles/bloom_tests.dir/build.make CMakeFiles/bloom_tests.dir/depend
+gmake[2]: Entering directory '/tmp/bloom_sanitizer_build.SrlwtX'
+cd /tmp/bloom_sanitizer_build.SrlwtX && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/w3base /tmp/w3base /tmp/bloom_sanitizer_build.SrlwtX /tmp/bloom_sanitizer_build.SrlwtX /tmp/bloom_sanitizer_build.SrlwtX/CMakeFiles/bloom_demo.dir/DependInfo.cmake "--color="
+gmake[2]: Entering directory '/tmp/bloom_sanitizer_build.SrlwtX'
+cd /tmp/bloom_sanitizer_build.SrlwtX && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/w3base /tmp/w3base /tmp/bloom_sanitizer_build.SrlwtX /tmp/bloom_sanitizer_build.SrlwtX /tmp/bloom_sanitizer_build.SrlwtX/CMakeFiles/bloom_tests.dir/DependInfo.cmake "--color="
+gmake[2]: Leaving directory '/tmp/bloom_sanitizer_build.SrlwtX'
+/usr/bin/gmake  -f CMakeFiles/bloom_demo.dir/build.make CMakeFiles/bloom_demo.dir/build
+gmake[2]: Entering directory '/tmp/bloom_sanitizer_build.SrlwtX'
+gmake[2]: Leaving directory '/tmp/bloom_sanitizer_build.SrlwtX'
+/usr/bin/gmake  -f CMakeFiles/bloom_tests.dir/build.make CMakeFiles/bloom_tests.dir/build
+gmake[2]: Entering directory '/tmp/bloom_sanitizer_build.SrlwtX'
+[ 47%] Building CXX object CMakeFiles/bloom_demo.dir/src/main.cpp.o
+/usr/bin/c++  -I/tmp/w3base/include -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -std=c++17 -Wall -Wextra -Wpedantic -MD -MT CMakeFiles/bloom_demo.dir/src/main.cpp.o -MF CMakeFiles/bloom_demo.dir/src/main.cpp.o.d -o CMakeFiles/bloom_demo.dir/src/main.cpp.o -c /tmp/w3base/src/main.cpp
+[ 52%] Building CXX object CMakeFiles/bloom_tests.dir/tests/test_bloom.cpp.o
+/usr/bin/c++ -DBLOOM_SOURCE_DIR=\"/tmp/w3base\" -I/tmp/w3base/include -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -std=c++17 -Wall -Wextra -Wpedantic -MD -MT CMakeFiles/bloom_tests.dir/tests/test_bloom.cpp.o -MF CMakeFiles/bloom_tests.dir/tests/test_bloom.cpp.o.d -o CMakeFiles/bloom_tests.dir/tests/test_bloom.cpp.o -c /tmp/w3base/tests/test_bloom.cpp
+[ 58%] Linking CXX executable bloom_demo
+/usr/bin/cmake -E cmake_link_script CMakeFiles/bloom_demo.dir/link.txt --verbose=1
+/usr/bin/c++ -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 CMakeFiles/bloom_demo.dir/src/main.cpp.o -o bloom_demo  libbloom_core.a 
+gmake[2]: Leaving directory '/tmp/bloom_sanitizer_build.SrlwtX'
+[ 58%] Built target bloom_demo
+/usr/bin/gmake  -f CMakeFiles/bloom_diagnostic.dir/build.make CMakeFiles/bloom_diagnostic.dir/depend
+gmake[2]: Entering directory '/tmp/bloom_sanitizer_build.SrlwtX'
+cd /tmp/bloom_sanitizer_build.SrlwtX && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/w3base /tmp/w3base /tmp/bloom_sanitizer_build.SrlwtX /tmp/bloom_sanitizer_build.SrlwtX /tmp/bloom_sanitizer_build.SrlwtX/CMakeFiles/bloom_diagnostic.dir/DependInfo.cmake "--color="
+gmake[2]: Leaving directory '/tmp/bloom_sanitizer_build.SrlwtX'
+/usr/bin/gmake  -f CMakeFiles/bloom_diagnostic.dir/build.make CMakeFiles/bloom_diagnostic.dir/build
+gmake[2]: Entering directory '/tmp/bloom_sanitizer_build.SrlwtX'
+[ 64%] Building CXX object CMakeFiles/bloom_diagnostic.dir/tools/hash_diagnostic.cpp.o
+/usr/bin/c++  -I/tmp/w3base/include -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -std=c++17 -Wall -Wextra -Wpedantic -MD -MT CMakeFiles/bloom_diagnostic.dir/tools/hash_diagnostic.cpp.o -MF CMakeFiles/bloom_diagnostic.dir/tools/hash_diagnostic.cpp.o.d -o CMakeFiles/bloom_diagnostic.dir/tools/hash_diagnostic.cpp.o -c /tmp/w3base/tools/hash_diagnostic.cpp
+[ 70%] Linking CXX executable bloom_diagnostic
+/usr/bin/cmake -E cmake_link_script CMakeFiles/bloom_diagnostic.dir/link.txt --verbose=1
+/usr/bin/c++ -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 CMakeFiles/bloom_diagnostic.dir/tools/hash_diagnostic.cpp.o -o bloom_diagnostic  libbloom_core.a 
+gmake[2]: Leaving directory '/tmp/bloom_sanitizer_build.SrlwtX'
+[ 70%] Built target bloom_diagnostic
+/usr/bin/gmake  -f CMakeFiles/bloom_week2.dir/build.make CMakeFiles/bloom_week2.dir/depend
+gmake[2]: Entering directory '/tmp/bloom_sanitizer_build.SrlwtX'
+cd /tmp/bloom_sanitizer_build.SrlwtX && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/w3base /tmp/w3base /tmp/bloom_sanitizer_build.SrlwtX /tmp/bloom_sanitizer_build.SrlwtX /tmp/bloom_sanitizer_build.SrlwtX/CMakeFiles/bloom_week2.dir/DependInfo.cmake "--color="
+gmake[2]: Leaving directory '/tmp/bloom_sanitizer_build.SrlwtX'
+/usr/bin/gmake  -f CMakeFiles/bloom_week2.dir/build.make CMakeFiles/bloom_week2.dir/build
+gmake[2]: Entering directory '/tmp/bloom_sanitizer_build.SrlwtX'
+[ 76%] Building CXX object CMakeFiles/bloom_week2.dir/tools/week2_experiments.cpp.o
+/usr/bin/c++  -I/tmp/w3base/include -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -std=c++17 -Wall -Wextra -Wpedantic -MD -MT CMakeFiles/bloom_week2.dir/tools/week2_experiments.cpp.o -MF CMakeFiles/bloom_week2.dir/tools/week2_experiments.cpp.o.d -o CMakeFiles/bloom_week2.dir/tools/week2_experiments.cpp.o -c /tmp/w3base/tools/week2_experiments.cpp
+[ 82%] Linking CXX executable bloom_week2
+/usr/bin/cmake -E cmake_link_script CMakeFiles/bloom_week2.dir/link.txt --verbose=1
+/usr/bin/c++ -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 CMakeFiles/bloom_week2.dir/tools/week2_experiments.cpp.o -o bloom_week2  libbloom_core.a 
+gmake[2]: Leaving directory '/tmp/bloom_sanitizer_build.SrlwtX'
+[ 82%] Built target bloom_week2
+/usr/bin/gmake  -f CMakeFiles/bloom_week3.dir/build.make CMakeFiles/bloom_week3.dir/depend
+gmake[2]: Entering directory '/tmp/bloom_sanitizer_build.SrlwtX'
+cd /tmp/bloom_sanitizer_build.SrlwtX && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/w3base /tmp/w3base /tmp/bloom_sanitizer_build.SrlwtX /tmp/bloom_sanitizer_build.SrlwtX /tmp/bloom_sanitizer_build.SrlwtX/CMakeFiles/bloom_week3.dir/DependInfo.cmake "--color="
+gmake[2]: Leaving directory '/tmp/bloom_sanitizer_build.SrlwtX'
+/usr/bin/gmake  -f CMakeFiles/bloom_week3.dir/build.make CMakeFiles/bloom_week3.dir/build
+gmake[2]: Entering directory '/tmp/bloom_sanitizer_build.SrlwtX'
+[ 88%] Building CXX object CMakeFiles/bloom_week3.dir/tools/week3_experiments.cpp.o
+/usr/bin/c++  -I/tmp/w3base/include -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -std=c++17 -Wall -Wextra -Wpedantic -MD -MT CMakeFiles/bloom_week3.dir/tools/week3_experiments.cpp.o -MF CMakeFiles/bloom_week3.dir/tools/week3_experiments.cpp.o.d -o CMakeFiles/bloom_week3.dir/tools/week3_experiments.cpp.o -c /tmp/w3base/tools/week3_experiments.cpp
+[ 94%] Linking CXX executable bloom_tests
+/usr/bin/cmake -E cmake_link_script CMakeFiles/bloom_tests.dir/link.txt --verbose=1
+/usr/bin/c++ -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 CMakeFiles/bloom_tests.dir/tests/test_bloom.cpp.o -o bloom_tests  libbloom_core.a 
+gmake[2]: Leaving directory '/tmp/bloom_sanitizer_build.SrlwtX'
+[ 94%] Built target bloom_tests
+[100%] Linking CXX executable bloom_week3
+/usr/bin/cmake -E cmake_link_script CMakeFiles/bloom_week3.dir/link.txt --verbose=1
+/usr/bin/c++ -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 CMakeFiles/bloom_week3.dir/tools/week3_experiments.cpp.o -o bloom_week3  libbloom_core.a 
+gmake[2]: Leaving directory '/tmp/bloom_sanitizer_build.SrlwtX'
+[100%] Built target bloom_week3
+gmake[1]: Leaving directory '/tmp/bloom_sanitizer_build.SrlwtX'
+/usr/bin/cmake -E cmake_progress_start /tmp/bloom_sanitizer_build.SrlwtX/CMakeFiles 0
+CHECK PASS: build exit code 0
+CHECK PASS: compile commands with -fsanitize=address,undefined: 11 of 11
+CHECK PASS: link commands of bloom_tests, bloom_week3, bloom_demo with sanitizer flags: 3
+
+Executables and the sanitizer runtime they load (ldd):
+bloom_tests: 4b89119c01d503c67a254a2bb6f351b7b2b0a046e01b28aa5fdead39eead777d
+	libasan.so.8 => /lib/x86_64-linux-gnu/libasan.so.8
+	libubsan.so.1 => /lib/x86_64-linux-gnu/libubsan.so.1
+CHECK PASS: bloom_tests links libasan and libubsan
+bloom_week3: b0211935b48f4f559c457b43079bfd64e5a6f7c8872f4b7fb4c5ae68a11bc884
+	libasan.so.8 => /lib/x86_64-linux-gnu/libasan.so.8
+	libubsan.so.1 => /lib/x86_64-linux-gnu/libubsan.so.1
+CHECK PASS: bloom_week3 links libasan and libubsan
+bloom_demo: 1828457b46d68116715604c41cb6e67eb989f6c4f916174c9ee622b24e95fe28
+	libasan.so.8 => /lib/x86_64-linux-gnu/libasan.so.8
+	libubsan.so.1 => /lib/x86_64-linux-gnu/libubsan.so.1
+CHECK PASS: bloom_demo links libasan and libubsan
+
+Canary programs (same flags): each one contains a deliberate bug and the sanitizer must report it.
+This shows that the toolchain in this environment really detects errors; a silent run is not taken on trust.
+(volatile accesses keep the -O1 optimizer from removing the bugs.)
+asan canary build: g++ -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -fno-sanitize=undefined asan_canary.cpp
+asan canary: exit code 1, first report line: ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000020 at pc 0x55577421422e bp 0x7ffc810c3a80 sp 0x7ffc810c3a70
+CHECK PASS: asan canary detected (ERROR: AddressSanitizer: heap-buffer-overflow)
+ubsan canary build: g++ -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1  ubsan_canary.cpp
+ubsan canary: exit code 1, first report line: /tmp/bloom_sanitizer_work.lFnfNe/ubsan_canary.cpp:5:7: runtime error: signed integer overflow: 1 + 2147483647 cannot be represented in type 'int'
+CHECK PASS: ubsan canary detected (runtime error: signed integer overflow)
+lsan canary build: g++ -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1  lsan_canary.cpp
+lsan canary: exit code 1, first report line: ERROR: LeakSanitizer: detected memory leaks
+CHECK PASS: lsan canary detected (ERROR: LeakSanitizer: detected memory leaks)
+
+Build log failures: 0
+Finished     : 2026-12-26 17:41:55 +07

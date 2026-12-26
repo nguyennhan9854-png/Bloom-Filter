@@ -1,0 +1,13 @@
+SANITIZER SCRIPT SELF-CHECK (2026-12-26 17:43 +07)
+Purpose: show that tools/run_week4_sanitizers.sh reports failure when the program really fails.
+Method: copy of commit 8cde18d with one planted bug (src/RealDataset.cpp line 24: upper case letters no longer lowered), then the script was run on it. The copy was deleted afterwards; the repository was not changed.
+Script exit code: 1
+Script summary: SANITIZER RUN FAILED (mutation_check): 3 failed check(s)
+Failed checks reported by the script:
+  CHECK FAIL: bloom_tests exit code 1
+  CHECK FAIL: all tests passed (78 of 81)
+  CHECK FAIL: ctest exit code 8
+Failed tests in the log:
+  [T70] Week 3: word cleaning
+  [T72] Week 3: parsing blank lines, duplicates and bad lines
+  [T74] Week 3: reading a valid file with Windows line ends
