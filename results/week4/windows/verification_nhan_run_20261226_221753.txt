@@ -1,0 +1,43 @@
+VERIFICATION OF NHAN'S WINDOWS EVIDENCE (2026-12-26 23:17 +07)
+Checked by Claude (AI) on Linux. Source: C:\Users\NHAN\Downloads\Bloom-Filter-GitHub-Week3\results\week4\windows\nhan\run_20261226_221753, copied unchanged into the repository.
+Command: python tools/verify_week4_windows_evidence.py results/week4/windows/nhan/run_20261226_221753
+
+PASS  SHA256SUMS.txt present
+PASS  SHA-256 of 14 listed files (files on disk: 14), mismatches: 0
+INFO  no screenshots in the run folder (optional)
+PASS  environment.txt records Student: Nguyen Trong Nhan
+PASS  environment.txt records Student ID: 25110047
+PASS  environment.txt records Started: 2026-12-26 22:17:53 +07:00
+PASS  environment.txt records Time zone: SE Asia Standard Time
+PASS  environment.txt records Git commit: d83efa60f1b905cc5814a435f9c5badb45cd8c5e
+PASS  environment.txt records Compiler: g++.exe (Rev7, Built by MSYS2 project) 16.2.0
+PASS  environment.txt records Exit code: 0
+PASS  run_week3_windows.ps1 exit code 0
+PASS  tests: total 81, passed 81 (expected 81 and 81)
+PASS  week3_experiment_results.csv: 80 rows (expected 80)
+PASS  week3_experiment_results.csv: deterministic columns equal to Linux (31 columns, differences: 0)
+PASS  rows with FN > 0: 0
+PASS  member queries 4000000, non-member queries 4000000 (expected 4,000,000 each)
+PASS  week3_hash_comparison.csv: 20 rows (expected 20)
+PASS  week3_hash_comparison.csv: deterministic columns equal to Linux (22 columns, differences: 0)
+PASS  week3_benchmark_results.csv: 16 rows (expected 16)
+PASS  week3_benchmark_results.csv: deterministic columns equal to Linux (9 columns, differences: 0)
+PASS  dataset digests equal to Linux: 6 found, expected 6
+RESULT: ALL CHECKS PASSED (0 failed check(s))
+Verifier exit code: 0
+
+Independent check: cd results/week4/windows/nhan/run_20261226_221753 && sha256sum -c SHA256SUMS.txt
+console_output.txt: OK
+environment.txt: OK
+exit_code.txt: OK
+week3_run/week3_benchmark_results.csv: OK
+week3_run/week3_build_log.txt: OK
+week3_run/week3_compiler_version.txt: OK
+week3_run/week3_dataset_validation.txt: OK
+week3_run/week3_exit_code.txt: OK
+week3_run/week3_experiment_results.csv: OK
+week3_run/week3_experiment_results.txt: OK
+week3_run/week3_hash_comparison.csv: OK
+week3_run/week3_run_output.txt: OK
+week3_run/week3_test_results.txt: OK
+week3_run/week3_windows_checks.txt: OK

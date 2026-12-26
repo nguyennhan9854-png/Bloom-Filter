@@ -1,0 +1,13 @@
+﻿PASS  bloom_tests exit code 0 (expected 0)
+PASS  tests run: 81 (expected 81)
+PASS  tests passed: 81 (expected 81)
+PASS  bloom_week3 exit code 0 (expected 0)
+PASS  week3_experiment_results.csv: 80 rows (expected 80)
+PASS  week3_hash_comparison.csv: 20 rows (expected 20)
+PASS  week3_benchmark_results.csv: 16 rows (expected 16)
+PASS  rows with FN > 0: 0 (expected 0)
+PASS  week3_experiment_results.csv: 80 of 80 rows equal to Linux in keys and deterministic columns
+PASS  week3_hash_comparison.csv: 20 of 20 rows equal to Linux in keys and deterministic columns
+PASS  week3_benchmark_results.csv: 16 of 16 rows equal to Linux in keys and deterministic columns
+PASS  dataset digests (word list + 5 splits) equal to Linux: 6 found, expected 6
+Not compared (machine dependent): insert_ms, query_ms, total_ms, ns_per_insert, ns_per_query, storage_bytes, filter_object_bytes

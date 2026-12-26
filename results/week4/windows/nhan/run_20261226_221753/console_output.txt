@@ -1,0 +1,46 @@
+
+== Checking g++
+g++.exe (Rev7, Built by MSYS2 project) 16.2.0
+
+== Building (C++17, -O2, warnings on)
+  bloom_tests.exe
+  bloom_week3.exe
+  bloom_demo.exe
+Build ok, warnings: 0
+
+== Checking data\real\words_alpha.txt
+Downloading the pinned word list from https://raw.githubusercontent.com/dwyl/english-words/20f5cc9b3f0ccc8ce45d814c532b7c2031bba31c/words_alpha.txt
+words_alpha.txt present, SHA-256 OK
+
+== Running bloom_tests
+SUMMARY
+  Total tests : 81
+  Passed      : 81
+  Failed      : 0
+  Pass rate   : 100.0%
+
+== Running bloom_week3 (real words: 80 runs, hash comparison, benchmark)
+Finished in 5.7 s, exit code 0
+
+== Checking tests, CSV files and the Linux comparison
+PASS  bloom_tests exit code 0 (expected 0)
+PASS  tests run: 81 (expected 81)
+PASS  tests passed: 81 (expected 81)
+PASS  bloom_week3 exit code 0 (expected 0)
+PASS  week3_experiment_results.csv: 80 rows (expected 80)
+PASS  week3_hash_comparison.csv: 20 rows (expected 20)
+PASS  week3_benchmark_results.csv: 16 rows (expected 16)
+PASS  rows with FN > 0: 0 (expected 0)
+PASS  week3_experiment_results.csv: 80 of 80 rows equal to Linux in keys and deterministic columns
+PASS  week3_hash_comparison.csv: 20 of 20 rows equal to Linux in keys and deterministic columns
+PASS  week3_benchmark_results.csv: 16 of 16 rows equal to Linux in keys and deterministic columns
+PASS  dataset digests (word list + 5 splits) equal to Linux: 6 found, expected 6
+Not compared (machine dependent): insert_ms, query_ms, total_ms, ns_per_insert, ns_per_query, storage_bytes, filter_object_bytes
+
+== Summary
+Compiler : g++.exe (Rev7, Built by MSYS2 project) 16.2.0
+Warnings : 0
+Tests    : 81 of 81 passed, exit code 0
+Suite    : exit code 0
+Results  : C:\Users\NHAN\Downloads\Bloom-Filter-GitHub-Week3\results\week4\windows\nhan\run_20261226_221753\week3_run
+ALL CHECKS PASSED

@@ -1,0 +1,31 @@
+WEEK 4 WINDOWS EVIDENCE
+Student        : 
+Nguyen Trong Nhan
+Student ID     : 
+25110047
+Started        : 
+2026-12-26 22:17:53 +07:00
+Time zone      : 
+SE Asia Standard Time
+Git version    : 
+git version 2.56.0.windows.4
+Git commit     : 
+d83efa60f1b905cc5814a435f9c5badb45cd8c5e
+Git branch     : 
+week4
+Working tree   : 
+clean
+Compiler       : 
+g++.exe (Rev7, Built by MSYS2 project) 16.2.0
+g++ location   : 
+C:\msys64\ucrt64\bin\g++.exe
+OS             : 
+Microsoft Windows 11 Home
+ 
+10.0.26300
+PowerShell     : 
+5.1.26100.10248
+Command        : powershell -NoProfile -ExecutionPolicy Bypass -File tools\run_week3_windows.ps1 -OutDir <run folder>\week3_run -BuildDir <temp folder>
+Finished       : 2026-12-26 22:18:40 +07:00
+Duration       : 47 s
+Exit code      : 0
