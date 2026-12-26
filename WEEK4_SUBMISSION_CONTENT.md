@@ -1,6 +1,6 @@
 # Nội dung điền biểu mẫu báo cáo tuần 4
 
-Do Claude (AI) soạn ngày 26/12/2026 (cập nhật 23:50) từ minh chứng thật và xác nhận của nhóm. Nhóm đọc lại trước khi nộp.
+Do Claude (AI) soạn ngày 26/12/2026 (cập nhật 27/12/2026) từ minh chứng thật và xác nhận của nhóm. Nhóm đọc lại trước khi nộp.
 
 Copy phần giữa hai đường kẻ vào ô "Nội dung". Các ô khai báo AI lấy từ AI_DECLARATION_WEEK4.md.
 
@@ -32,9 +32,10 @@ Môn: Data Structures and Algorithms (DASA240179E_01FIE). GVHD: Huỳnh Xuân Ph
 
 ### 3. Công việc của từng thành viên (theo xác nhận)
 
-- Nguyễn Trọng Nhân: push nhánh week4; chạy script minh chứng Windows trên máy cá nhân và tự kiểm tra log, SHA-256; kiểm tra kết quả kiểm thử, thực nghiệm và đối chiếu Linux; cùng Luân rà soát mã nguồn, thuật toán, chiến lược băm và kết quả; luyện vấn đáp cùng Luân. 15 giờ.
-- Phan Văn Hải Luân: cùng Nhân nghiên cứu và rà soát thuật toán, mã nguồn, dữ liệu, phương pháp thực nghiệm và kết quả; cùng phân tích minh chứng kỹ thuật và kiểm tra nội dung trước khi nộp; luyện vấn đáp cùng Nhân. 15 giờ. (Luân không chạy Windows trên máy riêng.)
+- Nguyễn Trọng Nhân (Core Algorithm Developer): nghiên cứu thuật toán Bloom Filter, mã nguồn, bit array, m, n, k, double hashing, early exit và các chiến lược băm; trực tiếp chạy script minh chứng Windows (có log và SHA-256); kiểm tra 81 test, kết quả thực nghiệm, đối chiếu Windows và Linux, log và SHA-256; rà soát báo cáo tuần 4, báo cáo tổng kết và sản phẩm cuối; push nhánh week4; luyện vấn đáp cùng Luân. 15 giờ.
+- Phan Văn Hải Luân (Testing & Analysis Developer): nghiên cứu phương pháp kiểm thử và dataset; kiểm tra phương pháp thực nghiệm; phân tích TP, TN, FP, FN, FPR, FNR, FPR lý thuyết, so sánh Standard và Mixed; cùng Nhân rà soát kết quả Windows và Linux, số liệu, bảng và kết luận; thảo luận, phản biện và luyện vấn đáp cùng Nhân; rà soát báo cáo và sản phẩm cuối. 15 giờ. (Luân không chạy Windows trên máy riêng.)
 - Mã nguồn, test, script và tài liệu do AI tạo; hai bạn không ghi là tự lập trình độc lập.
+- Chi tiết từng hoạt động và loại minh chứng: docs/week4/Individual_Contribution_Nhan.md, docs/week4/Individual_Contribution_Luan.md.
 
 ### 4. Công việc AI hỗ trợ
 
@@ -63,6 +64,6 @@ Môn: Data Structures and Algorithms (DASA240179E_01FIE). GVHD: Huỳnh Xuân Ph
 ### 8. Repository
 
 - https://github.com/nguyennhan9854-png/Bloom-Filter/tree/week4 (commit cuối: xem GitHub sau khi push bản cập nhật)
-- Chi tiết sử dụng AI: docs/AI_Usage_Log.md (mục 29 và 30), AI_DECLARATION_WEEK4.md.
+- Chi tiết sử dụng AI: docs/AI_Usage_Log.md (mục 29 đến 31), AI_DECLARATION_WEEK4.md.
 
 ---

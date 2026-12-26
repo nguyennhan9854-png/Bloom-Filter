@@ -1,16 +1,73 @@
 {
-  "updated": "2026-12-26 23:50 +0700",
+  "updated": "2026-12-27 +0700",
   "branch": "week4",
   "baseline_commit": "8cde18dc543ddb62dffac46212ea1a186bff0684",
   "pushed_commit": "d83efa6",
   "code_changed_since_baseline": false,
-  "current_phase": "final completion done; waiting for Nhan to push the update",
-  "phases_done": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],
-  "tests": {"total": 81, "passed_release": 81, "passed_debug": 81, "passed_sanitizer": 81, "passed_windows_nhan": 81, "regression_checks": "18/18", "experiment_audit_failed_checks": 0},
-  "sanitizer": {"week3_baseline": "PASSED", "week4_final": "PASSED"},
-  "windows": {"nhan": "run_20261226_221753, ALL CHECKS PASSED, SHA-256 14/14, verifier 0 failed", "luan": "not run (optional)"},
-  "lecturer_requests": {"W4-R01": "DONE", "W4-R02": "DONE", "W4-R03": "PARTIALLY COMPLETE (Nhan 15 h + Luan 15 h confirmed; about 10 min time-stamped)"},
+  "current_phase": "final completion of 2026-12-27 done; waiting for Nhan to push the update and for the students to submit",
+  "phases_done": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "tests": {
+    "total": 81,
+    "passed_release": 81,
+    "passed_debug": 81,
+    "passed_sanitizer": 81,
+    "passed_windows_nhan": 81,
+    "regression_checks": "18/18",
+    "experiment_audit_failed_checks": 0
+  },
+  "sanitizer": {
+    "week3_baseline": "PASSED",
+    "week4_final": "PASSED"
+  },
+  "windows": {
+    "nhan": "run_20261226_221753, ALL CHECKS PASSED, SHA-256 14/14, verifier 0 failed",
+    "luan": "not run (optional)"
+  },
+  "lecturer_requests": {
+    "W4-R01": "DONE",
+    "W4-R02": "DONE",
+    "W4-R03": "PARTIALLY COMPLETE (Nhan 15 h + Luan 15 h confirmed; about 10 min time-stamped)"
+  },
   "quality_gate": "NOT FULLY PASSED (Gate 1 partial: W4-R03)",
   "package": "Bloom-Filter-Week4-Review-Package.zip",
-  "next_steps": ["Nhan pushes the update from the bundle (CHECKLIST_NHAN_WEEK4.md section 8)", "students record future sessions with start and end times"]
+  "next_steps": [
+    "Nhan pushes the update from the bundle (CHECKLIST_NHAN_WEEK4.md section 8)",
+    "students record future sessions with start and end times"
+  ],
+  "contribution_files": [
+    "docs/week4/Individual_Contribution_Nhan.md",
+    "docs/week4/Individual_Contribution_Luan.md",
+    "docs/week4/Team_Contribution_Summary.md",
+    "docs/week4/Student_Work_Confirmation.md"
+  ],
+  "hours": {
+    "nhan": "15 h self-reported, about 10 min time-stamped",
+    "luan": "15 h self-reported, none time-stamped",
+    "total": "30 h"
+  },
+  "oral_practice": "confirmed by the team (no dates, rounds or scores recorded)",
+  "github_week4": "d83efa6 (update not yet pushed)"
 }

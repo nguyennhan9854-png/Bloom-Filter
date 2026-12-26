@@ -24,6 +24,9 @@ không nộp bài.
 26/12/2026 (23:16): "HOÀN THIỆN VÀ KIỂM ĐỊNH CUỐI CÙNG DỰ ÁN BLOOM FILTER – TUẦN 4" (lưu tại
 docs/week4/Week4_Completion_Prompt.md): xác nhận của Nhân và Luân, tích hợp và kiểm tra log Windows của Nhân,
 cập nhật giờ công 15 + 15 giờ kèm giới hạn minh chứng, cập nhật tài liệu và đóng gói.
+27/12/2026 (00:02): "CHỈ THỊ HOÀN THIỆN TOÀN BỘ HỒ SƠ CUỐI KỲ – BLOOM FILTER WEEK 4" (lưu tại
+docs/week4/Week4_Final_Completion_Prompt.md): xác nhận bổ sung của Nhân, hồ sơ đóng góp từng người, kiểm định
+lần cuối, đồng bộ tài liệu và đóng gói.
 ```
 
 **Nội dung AI tạo ra:**
@@ -52,6 +55,10 @@ Theo xác nhận ngày 26/12/2026:
   soát mã nguồn, thuật toán, chiến lược băm và kết quả; luyện vấn đáp cùng Luân. Tổng 15 giờ (tự khai).
 - Luân cùng Nhân rà soát thuật toán, mã nguồn, dữ liệu, phương pháp và kết quả, phân tích minh chứng, kiểm tra
   nội dung trước khi nộp, luyện vấn đáp. Tổng 15 giờ (tự khai).
+Xác nhận bổ sung ngày 27/12/2026: cả hai đã hoàn thành công việc được phân công; Nhân nghiên cứu thuật toán, mã nguồn,
+double hashing, early exit, chiến lược băm và kiểm tra test, thực nghiệm, đối chiếu Windows và Linux; Luân nghiên cứu
+phương pháp kiểm thử, dataset, TP, TN, FP, FN, FPR, FNR, Standard và Mixed; cả hai rà soát báo cáo và luyện vấn đáp
+cùng nhau (chi tiết: docs/week4/Individual_Contribution_Nhan.md và Individual_Contribution_Luan.md).
 Hai bạn không tự viết mã nguồn hay tài liệu tuần 4; các phần này do AI tạo.
 ```
 
@@ -78,7 +85,9 @@ Phân tích yêu cầu, master prompt tuần 4 và prompt hoàn thiện cuối c
 **Phần sinh viên đã sửa / hoàn thiện:**
 
 ```
-[Nhóm điền: phần đã tự sửa trong master prompt, nếu có.]
+Nhóm chưa nêu riêng phần đã tự sửa trong các prompt. Phần xác nhận trong prompt (công việc đã làm, giờ công,
+giới hạn minh chứng) là thông tin do Nhân và Luân cung cấp. Nếu có phần tự sửa khác, nhóm bổ sung vào đây
+trước khi nộp.
 ```
 
 Nếu tuần 4 có dùng thêm công cụ AI khác (ví dụ khi luyện vấn đáp), thêm một khối mới với tên công cụ, phiên bản, prompt, nội dung tạo ra và phần đã tự sửa.

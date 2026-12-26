@@ -1,9 +1,9 @@
 # Mô phỏng vấn đáp chung (3 vòng)
 
 Do Claude (AI) soạn ngày 26/12/2026. Một bạn hỏi, một bạn trả lời, rồi đổi vai. Câu trả lời không nhìn tài liệu; người hỏi đối chiếu với file đáp án tham khảo (Oral_Defense_Nhan_Final_Answers.md, Oral_Defense_Luan_Final_Answers.md).
-Claude không chấm điểm và không tự đánh dấu đã luyện. Chỉ hai bạn điền phần nhật ký ở cuối.
+Claude không chấm điểm. Trạng thái: ĐÃ LUYỆN theo xác nhận của nhóm (xem đoạn dưới).
 
-Xác nhận của nhóm ngày 26/12/2026: Nhân và Luân đã luyện vấn đáp cùng nhau, trao đổi và phản biện về thuật toán, nghiên cứu cách giải thích mã nguồn, phân tích và thống nhất cách giải thích kết quả thực nghiệm, chuẩn bị cho buổi vấn đáp chính thức. Nhóm không cung cấp ngày giờ, số buổi hay số vòng, nên bảng nhật ký bên dưới chưa có dòng nào; Claude không tự điền. Chưa có kết quả vấn đáp chính thức.
+Xác nhận của nhóm ngày 26/12/2026: Nhân và Luân đã luyện vấn đáp cùng nhau, trao đổi và phản biện về thuật toán, nghiên cứu cách giải thích mã nguồn, phân tích và thống nhất cách giải thích kết quả thực nghiệm, chuẩn bị cho buổi vấn đáp chính thức. Xác nhận bổ sung ngày 27/12/2026: hai bạn đã cùng nghiên cứu chuyên sâu, trao đổi câu hỏi, phản biện và thống nhất cách giải thích các kết quả kỹ thuật. Nhóm không lưu ngày giờ, số buổi, số vòng hay điểm, nên bảng nhật ký bên dưới không có dòng nào; Claude không tự điền. Đây là giới hạn minh chứng, không có nghĩa là chưa luyện. Chưa có kết quả vấn đáp chính thức.
 
 ## Vòng 1: Kiến thức cơ bản (10 phút)
 

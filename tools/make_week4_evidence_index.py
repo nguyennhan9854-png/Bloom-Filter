@@ -41,7 +41,7 @@ ENTRIES = [
     ("W4-E27", "R30", "docs/Week4_Report.pdf", "Week 4 report (PDF)", AI),
     ("W4-E28", "all", "docs/week4/Requirement_Traceability_Matrix.md", "Requirement traceability matrix", AI),
     ("W4-E29", "R27-R28, R26", "docs/week4/Lecturer_Feedback_Response.md", "Response to the three Week 3 lecturer comments", AI),
-    ("W4-E30", "R31", "docs/AI_Usage_Log.md", "AI usage log, entries 1 to 30", AI),
+    ("W4-E30", "R31", "docs/AI_Usage_Log.md", "AI usage log, entries 1 to 31", AI),
     ("W4-E31", "R31", "AI_DECLARATION_WEEK4.md", "AI declaration for the Week 4 form", AI),
     ("W4-E32", "R32", "docs/week4/Final_Demo_Guide.md", "Demo script with checked examples", AI),
     ("W4-E33", "R24", "data/real/SHA256SUMS.txt", "SHA-256 of the word list, license and README", AI + " (Week 3)"),
@@ -51,6 +51,9 @@ ENTRIES = [
     ("W4-E37", "R28", "results/week4/windows/nhan/run_20261226_221753/environment.txt", "Nhan's Windows run: OS, compiler, git commit, clean tree, time zone", "Nhan (script run on his computer)"),
     ("W4-E38", "R28", "results/week4/windows/verification_nhan_run_20261226_221753.txt", "Claude's check of Nhan's folder on Linux: sha256sum -c 14/14 and verifier 0 failed checks", AI),
     ("W4-E39", "R26", "docs/week4/Hours_Confirmation.md", "Confirmed Week 4 hours (15 h + 15 h) separated from the time-stamped part", AI + " (from the students' confirmation)"),
+    ("W4-E40", "R26", "docs/week4/Individual_Contribution_Nhan.md", "Nhan's Week 4 activities, each marked confirmed or with technical evidence", AI + " (from Nhan's confirmation)"),
+    ("W4-E41", "R26", "docs/week4/Individual_Contribution_Luan.md", "Luan's Week 4 activities (team confirmation; no technical evidence)", AI + " (from the team's confirmation)"),
+    ("W4-E42", "R26", "docs/week4/Student_Work_Confirmation.md", "Record of the students' confirmations of 2026-12-26 and 2026-12-27", AI),
 ]
 
 

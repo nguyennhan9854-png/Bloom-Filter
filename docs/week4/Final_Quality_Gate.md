@@ -2,7 +2,7 @@
 
 Checked by Claude (AI) on 2026-12-26 on branch week4. Statuses: PASS, FAIL, BLOCKED, PENDING STUDENT ACTION.
 
-Updated 2026-12-26, 23:50, after Nhan's Windows run and the team's confirmation.
+Updated 2026-12-27 after the team's second confirmation. Code unchanged since 8cde18d.
 
 Overall result: NOT FULLY PASSED. Gate 1 is PARTIAL because the lecturer's request for time-stamped hours (W4-R03) is only partly met: the 30 hours are confirmed by the students, but only about 10 minutes have time stamps. All other gates pass. The package is therefore named Bloom-Filter-Week4-Review-Package.zip (not Final-Submission); its contents are complete and verified, and the limitation is stated in every report.
 
@@ -39,7 +39,7 @@ Overall result: NOT FULLY PASSED. Gate 1 is PARTIAL because the lecturer's reque
 - Roles unchanged (Nhan core algorithm, Luan testing and analysis): PASS.
 - AI work separated from student work in every Week 4 document: PASS.
 - Student work recorded only from the students' own confirmation or real evidence; no hours, sessions, practice records or Windows run invented (Luan's Windows run is not claimed): PASS.
-- Nhan's Windows run is backed by a verified log; the rest of the students' Week 4 work rests on their confirmation.
+- Nhan's Windows run is backed by a verified log; the rest of the students' Week 4 work rests on their confirmation (2026-12-26 and 2026-12-27), recorded per activity in Individual_Contribution_Nhan.md and Individual_Contribution_Luan.md with the status of each item.
 
 ## GATE 6 - Documentation: PASS
 

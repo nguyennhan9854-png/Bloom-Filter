@@ -503,6 +503,21 @@ Work still awaiting student verification:
 - Not done by AI: the students' hours rows, the push of this update, the submission.
 - Outstanding: W4-R03 only partly met (most of the 30 hours have no time stamps).
 
+## Entry 31
+
+- Date: 2026-12-27 (from 00:02, UTC+7)
+- AI tool: Claude (Anthropic), Claude Opus 5.5.
+- Prompt: "CHỈ THỊ HOÀN THIỆN TOÀN BỘ HỒ SƠ CUỐI KỲ – BLOOM FILTER WEEK 4" (saved as docs/week4/Week4_Final_Completion_Prompt.md), written by the team with ChatGPT GPT-6.2: Nhan's second confirmation (both members completed their Week 4 tasks; activity lists; 15 h each; oral practice; some evidence not kept), contribution documents, final checks, documents and package.
+- What AI did:
+  - Checked GitHub (week4 still at d83efa6; tags week1, week2 and branch week3 unchanged) and Nhan's local reflog (bundle of 2026-12-26 not yet merged).
+  - Wrote docs/week4/Individual_Contribution_Nhan.md, Individual_Contribution_Luan.md, Team_Contribution_Summary.md and Student_Work_Confirmation.md. Each activity is marked "confirmed" or "technical evidence"; no session times were invented.
+  - Added the confirmed totals table to Hours_Summary.md (tools/summarize_hours.py). Hours_Log.csv was not changed: it holds only sessions with real start and end times entered by the students.
+  - Marked the oral practice as done by the team's confirmation in the oral and mock oral files, without dates, rounds or scores.
+  - Updated both checklists, both reports (MD, DOCX, PDF), RTM, feedback response, quality gate, progress, checkpoint, README, AI declaration, submission text, evidence index and checksums.
+  - Re-checked the three lecturer requirements from the saved files; rebuilt the bundle and the review package and tested the package from the extracted copy.
+- Not done by AI: the students' hours rows, the push, the submission.
+- Outstanding: W4-R03 only partly met.
+
 ## Template for new entries
 
 - Date:

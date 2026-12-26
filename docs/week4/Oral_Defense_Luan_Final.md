@@ -2,7 +2,7 @@
 
 Do Claude (AI) soạn ngày 26/12/2026. Câu hỏi để tự luyện, KHÔNG kèm đáp án. Đáp án tham khảo ở docs/week4/Oral_Defense_Luan_Final_Answers.md; chỉ mở sau khi đã tự trả lời thành tiếng.
 Luân cũng cần hiểu phần thuật toán (mục A), không chỉ phần thống kê.
-Trạng thái luyện tập tuần 4: chưa có xác nhận.
+Trạng thái luyện tập tuần 4: ĐÃ LUYỆN theo xác nhận của nhóm (26/12 và 27/12/2026): Nhân và Luân luyện vấn đáp cùng nhau, hỏi đáp, phản biện và thống nhất cách giải thích. Nhóm không lưu ngày giờ, số vòng hay điểm, nên không ghi các thông tin đó. Trước buổi vấn đáp chính thức, Luân có thể tự kiểm tra lại bằng cách trả lời không nhìn tài liệu rồi đối chiếu đáp án.
 
 ## A. Thuật toán (phần chung)
 
