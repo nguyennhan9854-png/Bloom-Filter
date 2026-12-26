@@ -1,6 +1,6 @@
 BLOOM FILTER - WEEK 2 EXPERIMENTS
 Compiler: g++ 13.3.0, OS: Linux, build: release (NDEBUG)
-Output folder: /tmp/bloom_regression.RRAikh/w2
+Output folder: /tmp/bloom_regression.mGDL94/w2
 
 WEEK 2 EXPERIMENT RESULTS
 Compiler: g++ 13.3.0, OS: Linux, build: release (NDEBUG)
