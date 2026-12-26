@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-26 18:11 +0700",
+  "updated": "2026-12-26 23:50 +0700",
   "branch": "week4",
   "baseline_commit": "8cde18dc543ddb62dffac46212ea1a186bff0684",
-  "current_commit_before_this_file": "8e2095ab753245389e2a0f0b2a3188802f6f5d57",
+  "pushed_commit": "d83efa6",
   "code_changed_since_baseline": false,
-  "current_phase": "21 done; waiting for student actions",
+  "current_phase": "final completion done; waiting for Nhan to push the update",
   "phases_done": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],
-  "phases_waiting_for_students": {"3": "Windows run (W4-R02)", "4": "time-stamped hours (W4-R03)", "12-14": "oral practice records", "10": "student confirmation of the reports"},
-  "tests": {"total": 81, "passed_release": 81, "passed_debug": 81, "passed_sanitizer": 81, "regression_checks": "18/18", "experiment_audit_failed_checks": 0},
+  "tests": {"total": 81, "passed_release": 81, "passed_debug": 81, "passed_sanitizer": 81, "passed_windows_nhan": 81, "regression_checks": "18/18", "experiment_audit_failed_checks": 0},
   "sanitizer": {"week3_baseline": "PASSED", "week4_final": "PASSED"},
-  "lecturer_requests": {"W4-R01": "DONE", "W4-R02": "PENDING STUDENT ACTION", "W4-R03": "PENDING STUDENT ACTION"},
-  "quality_gate": "NOT PASSED (gates 1 and 5 pending students)",
+  "windows": {"nhan": "run_20261226_221753, ALL CHECKS PASSED, SHA-256 14/14, verifier 0 failed", "luan": "not run (optional)"},
+  "lecturer_requests": {"W4-R01": "DONE", "W4-R02": "DONE", "W4-R03": "PARTIALLY COMPLETE (Nhan 15 h + Luan 15 h confirmed; about 10 min time-stamped)"},
+  "quality_gate": "NOT FULLY PASSED (Gate 1 partial: W4-R03)",
   "package": "Bloom-Filter-Week4-Review-Package.zip",
-  "next_steps": ["Nhan pushes week4 from the bundle", "Nhan (and optionally Luan) run collect_week4_windows_evidence.ps1", "students fill docs/week4/Hours_Log.csv", "Claude verifies, updates reports, repackages as Final only if all gates pass"]
+  "next_steps": ["Nhan pushes the update from the bundle (CHECKLIST_NHAN_WEEK4.md section 8)", "students record future sessions with start and end times"]
 }

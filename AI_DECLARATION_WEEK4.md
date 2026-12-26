@@ -21,6 +21,9 @@ SHA với log test thường; log Windows tuần 3 chưa xác minh, cần export
 có mốc thời gian hoặc bằng chứng), kiểm định mã nguồn, regression, kiểm tra thực nghiệm, báo cáo tổng kết,
 tài liệu vấn đáp, demo, evidence index, quality gate; không tạo dữ liệu, log, giờ công giả; không push,
 không nộp bài.
+26/12/2026 (23:16): "HOÀN THIỆN VÀ KIỂM ĐỊNH CUỐI CÙNG DỰ ÁN BLOOM FILTER – TUẦN 4" (lưu tại
+docs/week4/Week4_Completion_Prompt.md): xác nhận của Nhân và Luân, tích hợp và kiểm tra log Windows của Nhân,
+cập nhật giờ công 15 + 15 giờ kèm giới hạn minh chứng, cập nhật tài liệu và đóng gói.
 ```
 
 **Nội dung AI tạo ra:**
@@ -34,15 +37,22 @@ tools/summarize_hours.py) - không điền giờ thay sinh viên. Kiểm định
 liệu thực nghiệm (không đổi mã nguồn, không đổi kết quả cũ). Báo cáo tổng kết và báo cáo tuần 4 (MD, DOCX,
 PDF), ma trận yêu cầu, phản hồi nhận xét của thầy, bộ câu hỏi vấn đáp (đáp án tách riêng), mô phỏng vấn đáp,
 kịch bản demo, evidence index, quality gate, checklist cho Nhân và Luân, nội dung form (bản nháp) và bản
-khai báo này.
+khai báo này. Sau đó: kiểm tra lại SHA-256 và nội dung log Windows của Nhân, đưa vào repository nguyên vẹn, sửa lỗi
+trình bày trong script thu minh chứng, tìm mốc thời gian có thật (reflog git, log Windows) cho giờ công, cập nhật
+tài liệu và đóng gói lại.
 ```
 
 **Phần sinh viên đã sửa / hoàn thiện:**
 
 ```
 Nguyễn Trọng Nhân soạn và gửi master prompt tuần 4 (soạn cùng ChatGPT GPT-6.2).
-[Điền sau khi làm: chạy script Windows (ngày giờ, commit, kết quả), ghi giờ công theo phiên, luyện vấn đáp,
-đọc và xác nhận báo cáo, push GitHub.]
+Theo xác nhận ngày 26/12/2026:
+- Nhân push nhánh week4 lên GitHub; chạy script thu minh chứng Windows trên máy cá nhân lúc 22:17:53
+  (commit d83efa6, ALL CHECKS PASSED, Claude đã kiểm tra lại SHA-256); tự kiểm tra log và SHA-256; cùng Luân rà
+  soát mã nguồn, thuật toán, chiến lược băm và kết quả; luyện vấn đáp cùng Luân. Tổng 15 giờ (tự khai).
+- Luân cùng Nhân rà soát thuật toán, mã nguồn, dữ liệu, phương pháp và kết quả, phân tích minh chứng, kiểm tra
+  nội dung trước khi nộp, luyện vấn đáp. Tổng 15 giờ (tự khai).
+Hai bạn không tự viết mã nguồn hay tài liệu tuần 4; các phần này do AI tạo.
 ```
 
 ## Khối 2: ChatGPT
@@ -54,14 +64,15 @@ Nguyễn Trọng Nhân soạn và gửi master prompt tuần 4 (soạn cùng Cha
 **Prompt đã dùng:**
 
 ```
-Nhóm dùng ChatGPT để phân tích nhận xét tuần 3 của thầy và soạn master prompt tuần 4 (toàn văn prompt nằm
-trong lịch sử chat ChatGPT của nhóm; bản cuối lưu tại docs/week4/Week4_Master_Prompt.md).
+Nhóm dùng ChatGPT để phân tích nhận xét tuần 3 của thầy, soạn master prompt tuần 4 và prompt hoàn thiện cuối
+cùng (toàn văn prompt nằm trong lịch sử chat ChatGPT của nhóm; master prompt lưu tại
+docs/week4/Week4_Master_Prompt.md, prompt hoàn thiện lưu tại docs/week4/Week4_Completion_Prompt.md).
 ```
 
 **Nội dung AI tạo ra:**
 
 ```
-Phân tích yêu cầu và master prompt tuần 4.
+Phân tích yêu cầu, master prompt tuần 4 và prompt hoàn thiện cuối cùng.
 ```
 
 **Phần sinh viên đã sửa / hoàn thiện:**

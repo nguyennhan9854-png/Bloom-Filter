@@ -2,7 +2,7 @@
 
 Data Structures and Algorithms (DASA240179E_01FIE). Lecturer: Huynh Xuan Phung. Date: 2026-12-26.
 
-This report covers only the work of Week 4. The integrated report of the whole project is docs/Final_Report.pdf. The Week 4 technical work, logs and documents were made by Claude (AI) at the team's request (Section 10). Items that need the students are marked PENDING STUDENT ACTION; on 2026-12-26 the Windows run and the time-stamped hours had not been received.
+This report covers only the work of Week 4. The integrated report of the whole project is docs/Final_Report.pdf. The Week 4 scripts, Linux runs, analysis and documents were made by Claude (AI) at the team's request (Section 10). The Windows run was made by Nhan on his own computer and verified by Claude. The hours and the oral practice are confirmed by the students; only part of the time has time stamps (Section 7). Updated 2026-12-26, 23:20 (UTC+7).
 
 ## 1. Project information
 
@@ -15,8 +15,8 @@ This report covers only the work of Week 4. The integrated report of the whole p
 | ID | Lecturer request (verbatim) | Week 4 work | Status |
 |---|---|---|---|
 | W4-R01 | "(1) File week3_sanitizer_tests.txt hiện trùng nội dung với log test thường (cùng SHA 4dbd8f9d) nhưng Evidence_Index W3-03 ghi là log ASan+UBSan; em chạy lại sanitizer, thay file cho đúng, hoặc sửa Evidence_Index nếu không chạy." | Logged sanitizer script with flags, ldd and canaries; real run on 8cde18d; W3-03 corrected | DONE |
-| W4-R02 | "(2) Log chạy trên Windows tuần 3 em tự ghi là chưa xác minh — tuần 4 em chụp lại hoặc export log đầy đủ kèm SHA." | Evidence collection script per student with SHA-256, verifier, guides | PENDING STUDENT ACTION |
-| W4-R03 | "(3) Giờ công tuần 4 em ghi kèm mốc thời gian hoặc bằng chứng cụ thể, không chỉ ước tính." | Time-stamped CSV log with checker and summary | PENDING STUDENT ACTION |
+| W4-R02 | "(2) Log chạy trên Windows tuần 3 em tự ghi là chưa xác minh — tuần 4 em chụp lại hoặc export log đầy đủ kèm SHA." | Evidence script per student with SHA-256; Nhan's run on Windows 11 verified by Claude | DONE |
+| W4-R03 | "(3) Giờ công tuần 4 em ghi kèm mốc thời gian hoặc bằng chứng cụ thể, không chỉ ước tính." | Confirmed totals (Nhan 15 h, Luan 15 h) and the time stamps that exist | PARTIALLY COMPLETE |
 
 Details: docs/week4/Lecturer_Feedback_Response.md.
 
@@ -50,19 +50,27 @@ Details: docs/week4/Lecturer_Feedback_Response.md.
 - New tools/collect_week4_windows_evidence.ps1 -Student nhan|luan: one folder per student and per run with environment.txt (student, ID, start and end with time zone, commit, branch, working tree, git, g++, OS), console_output.txt, exit_code.txt, the logs and CSV files, and SHA256SUMS.txt. No user or computer name is recorded.
 - New tools/verify_week4_windows_evidence.py: Claude's check of a returned folder (hashes, exit code, 81 tests, rows, FN = 0, 4,000,000 queries of each kind, columns and digests equal to Linux). Tested on a simulated folder (PASS, then FAIL after one changed byte).
 - Guides: docs/week4/Windows_Guide_Nhan.md, Windows_Guide_Luan.md. The second machine is a team choice, not a lecturer requirement.
-- Status: PENDING STUDENT ACTION. Claude has no Windows computer and no PowerShell, so the scripts were reviewed but not executed by Claude.
+- Nhan's run (2026-12-26, 22:17:53 to 22:18:40, UTC+7; Windows 11 Home, g++ 16.2.0 MSYS2 UCRT64; commit d83efa6 on week4, clean tree): 0 warnings; 81 of 81 tests passed; bloom_week3 exit code 0 in 5.7 s; 80 of 80 experiment rows, 20 of 20 hash-comparison rows and 16 of 16 benchmark rows equal to Linux in keys and all deterministic columns; 6 of 6 dataset digests equal; FN = 0; exit code 0; ALL CHECKS PASSED.
+- Claude's check on Linux: SHA-256 of all 14 files in SHA256SUMS.txt match; tools/verify_week4_windows_evidence.py: 0 failed checks (results/week4/windows/verification_nhan_run_20261226_221753.txt). The folder is in the repository unchanged (results/week4/windows/nhan/run_20261226_221753/).
+- Defect found: environment.txt puts each value on the line after its label (a comma binds before + in the PowerShell array). The content is complete and hashed, so the evidence was kept as it is; the script was fixed for later runs.
+- Luan did not run the script (optional team choice). No screenshots were added (optional).
+- Status: DONE.
 
 ## 7. W4-R03: Actual working hours
 
 - docs/week4/Hours_Log.csv: one row per real session (work ID, name, ID, date, start, end, UTC+7, break, task, result, evidence, commit, AI help, student part, status).
 - tools/summarize_hours.py checks every row (format, end after start, break, no overlapping sessions, evidence present, known student) and writes Hours_Log_Nhan.md, Hours_Log_Luan.md and Hours_Summary.md. Actual minutes = end - start - break; only CONFIRMED rows count. Tested with deliberately wrong rows (overlap, negative duration, missing evidence, wrong ID, wrong status): all detected.
 - Planned hours stay in Task_Assignment_Week4.md and are never copied into the log.
-- Status: PENDING STUDENT ACTION (0 rows on 2026-12-26).
+- Team confirmation (2026-12-26): Nhan 15 hours, Luan 15 hours, total 30 person-hours. Nhan states that he forgot to keep some evidence of his working time.
+- Time stamps found: Nhan's git reflog (bundle fetched 22:09:45, week4 checked out 22:10:17), the Windows run (22:17:53 to 22:18:40) and the push of week4 to GitHub. That is about 10 minutes of Nhan's time; no time stamp was found for Luan.
+- Hours_Log.csv contains only rows entered by the students; none yet. Claude did not enter rows for them.
+- Status: PARTIALLY COMPLETE. The totals are self-reported and are not presented as verified evidence (docs/week4/Hours_Confirmation.md).
 
-| Student | Confirmed sessions | Actual hours (from Hours_Summary.md) |
+| Student | Confirmed total | Time with time stamps or concrete evidence |
 |---|---|---|
-| Nguyen Trong Nhan | 0 | PENDING |
-| Phan Van Hai Luan | 0 | PENDING |
+| Nguyen Trong Nhan | 15 h | about 10 min (2026-12-26, 22:09 to 22:19) |
+| Phan Van Hai Luan | 15 h | none found |
+| Total | 30 h | about 10 min |
 
 ## 8. Final verification (AI work)
 
@@ -82,18 +90,18 @@ Details: docs/week4/Lecturer_Feedback_Response.md.
 ## 10. AI usage
 
 - Claude (Anthropic), Claude Opus 5.5, 2026-12-26: all Week 4 scripts, runs on Linux, analysis and documents listed above.
-- ChatGPT (OpenAI), GPT-6.2: used by the team to analyse the lecturer's Week 3 review and write the Week 4 master prompt.
-- Students: Week 4 work to be recorded with time stamps (Section 7). Oral practice for Week 4 is not yet confirmed.
-- Details: docs/AI_Usage_Log.md (entry 29), AI_DECLARATION_WEEK4.md.
+- ChatGPT (OpenAI), GPT-6.2: used by the team to analyse the lecturer's Week 3 review and write the Week 4 master prompt and the final completion prompt.
+- Students (as confirmed by them): Nhan ran the Windows evidence script and checked its log and SHA-256, reviewed code, hash strategy and results with Luan; Luan reviewed algorithm, code, data, method and results and analysed the evidence with Nhan; both practised the oral defense together. They did not write the Week 4 code or documents.
+- Details: docs/AI_Usage_Log.md (entries 29 and 30), AI_DECLARATION_WEEK4.md.
 
 ## 11. Limitations
 
-- W4-R02 and W4-R03 are open until the students run the Windows script and record their sessions.
+- W4-R03 is only partly met: most of the 30 confirmed hours have no time stamps.
+- Windows was verified on one machine (Nhan's).
 - All Week 4 verification ran on Linux in Claude's workspace.
 - No rubric for the final report was available; the structure follows the team's Week 4 prompt.
 
 ## 12. Next steps
 
-- Nhan: Windows run and push (docs/week4/Windows_Guide_Nhan.md); record sessions; oral practice.
-- Luan: optional Windows run and own CSV check (docs/week4/Windows_Guide_Luan.md); record sessions; oral practice.
-- Claude: verify the returned Windows folders, update the hours summary, the reports and the quality gate, and repackage.
+- Nhan: push this update (CHECKLIST_NHAN_WEEK4.md, section 8); from now on record each session with start and end time.
+- Both: oral exam and final defense.

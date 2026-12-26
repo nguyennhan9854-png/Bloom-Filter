@@ -488,6 +488,21 @@ Work still awaiting student verification:
 - Not done by AI (student-owned): Windows runs, time-stamped hours, oral practice for Week 4, confirmation of the final report, push and submission.
 - Outstanding: W4-R02 and W4-R03 pending; package named Review (not Final) until they are done.
 
+## Entry 30
+
+- Date: 2026-12-26 (23:16 to about 23:50, UTC+7)
+- AI tool: Claude (Anthropic), Claude Opus 5.5.
+- Prompt: "HOÀN THIỆN VÀ KIỂM ĐỊNH CUỐI CÙNG DỰ ÁN BLOOM FILTER – TUẦN 4" (saved as docs/week4/Week4_Completion_Prompt.md), written by the team with ChatGPT GPT-6.2: confirmations of Nhan and Luan (15 h each, oral practice), Nhan's Windows run, hours with honest limits, final documents and packaging.
+- What AI did:
+  - Read Nhan's evidence folder results\week4\windows\nhan\run_20261226_221753 directly from his computer (device bridge), checked all 14 SHA-256 values and ran tools/verify_week4_windows_evidence.py (0 failed checks); copied the folder into the repository unchanged and added .gitattributes -text for it.
+  - Found and fixed a formatting bug in tools/collect_week4_windows_evidence.ps1 (comma before + split the environment.txt lines); the existing evidence was not changed.
+  - Looked for real time stamps: Nhan's local git reflog (22:09:45 fetch, 22:10:17 checkout) and the Windows run (22:17:53 to 22:18:40). The public GitHub event feed did not show the week4 push.
+  - Wrote docs/week4/Hours_Confirmation.md (confirmed totals vs time-stamped part). Claude tried to add an evidence-based CONFIRMED row to Hours_Log.csv; the action was blocked, and the row is offered in Hours_Confirmation.md as a DRAFT for Nhan to add himself.
+  - Updated Windows_Verification, Lecturer_Feedback_Response, Requirement_Traceability_Matrix, Mock_Oral_Defense, checklists, Week4_Report and Final_Report (MD, DOCX, PDF), PROJECT_PROGRESS, README, CLAUDE.md, AI_DECLARATION_WEEK4, WEEK4_SUBMISSION_CONTENT, Evidence_Index, quality gate, progress and checkpoint.
+- Verification performed: sha256sum -c and the verifier on Nhan's folder; regenerated evidence index; checksum files re-checked; package built and tested from the extracted copy.
+- Not done by AI: the students' hours rows, the push of this update, the submission.
+- Outstanding: W4-R03 only partly met (most of the 30 hours have no time stamps).
+
 ## Template for new entries
 
 - Date:

@@ -28,22 +28,27 @@ Commit: the files are committed on branch week4; the commit that contains them i
 | W4-E20 | R01-R05 | results/week4/regression/console_smoke.txt | Console smoke test: configure, insert, query, visualize, statistics, reset | Claude (AI) | 2026-12-26 | 2474725a8255ac1ad623cffa6c938ca8921896e16ab9e2febe31627e4d13c5a9 | VERIFIED |
 | W4-E21 | R14-R16 | results/week4/experiment_audit.txt | Recomputation of all Week 2 and Week 3 experiment numbers from the CSV files | Claude (AI) | 2026-12-26 | ee73cb50dd2b95c8dfde50f55c53b08f3a4852cdb72dc859a909af6c3d040ebf | VERIFIED |
 | W4-E22 | R33 | results/week4/static_analysis.txt | GCC -fanalyzer and clang-tidy output | Claude (AI) | 2026-12-26 | e8de93d49da71f43bc9e2cb9e674fd97bd6c9681e7c773f866cafbc2d21c7bf8 | VERIFIED |
-| W4-E23 | R28 | docs/week4/Windows_Verification.md | Windows status (PENDING), script review, results table | Claude (AI) | 2026-12-26 | f0c673b7cf5643f1ea14b6c7567239e4d54180172c0c7112536ccc15e362ea23 | VERIFIED |
-| W4-E24 | R26 | docs/week4/Hours_Log.csv | Week 4 hours log (filled in by the students; 0 rows on 2026-12-26) | students | 2026-12-26 | 6298d396603d5a6f61f4fe866fcc8b64cedfab2c32d703be3e97f01f450924b1 | VERIFIED |
-| W4-E25 | R26 | docs/week4/Hours_Summary.md | Checked summary of the hours log | Claude (AI) (tools/summarize_hours.py) | 2026-12-26 | 87fcc677aba81765b6deab5ce81718f1684171120764d16182d75f1028a5f37e | VERIFIED |
-| W4-E26 | R30 | docs/Final_Report.pdf | Final integrated report (PDF) | Claude (AI) | 2026-12-26 | 4a4819dc7ae6627fcdc33cdbbae46f7eecbaa6e09fc3857f201eacf762a46bc7 | VERIFIED |
-| W4-E27 | R30 | docs/Week4_Report.pdf | Week 4 report (PDF) | Claude (AI) | 2026-12-26 | 689f91b17bf169381688e2eb4c94f39b23a90c3cb3b43c890617e6e3c2b08e51 | VERIFIED |
-| W4-E28 | all | docs/week4/Requirement_Traceability_Matrix.md | Requirement traceability matrix | Claude (AI) | 2026-12-26 | 23d5fc5fff6853323c77695774d676874f76b2be319c74996094785c60e8e00f | VERIFIED |
-| W4-E29 | R27-R28, R26 | docs/week4/Lecturer_Feedback_Response.md | Response to the three Week 3 lecturer comments | Claude (AI) | 2026-12-26 | 14c17d68d4f96c92be77bf5625beb94732800da89a58d085b9e84889895b3f90 | VERIFIED |
-| W4-E30 | R31 | docs/AI_Usage_Log.md | AI usage log, entries 1 to 29 | Claude (AI) | 2026-12-26 | b3c70c008e91c5056447cac60f53eebfc4ec8486d481ec554190ac9996496e3d | VERIFIED |
-| W4-E31 | R31 | AI_DECLARATION_WEEK4.md | AI declaration for the Week 4 form | Claude (AI) | 2026-12-26 | 67d78b8ad3f9eb179996b06b2d6f3ff8cd9b30360bd29e4327e6732849c6ba09 | VERIFIED |
+| W4-E23 | R28 | docs/week4/Windows_Verification.md | Windows status (DONE for Nhan), script review, results of the verified run | Claude (AI) | 2026-12-26 | 7f5efd7cda5258e440dcc6ea02d3e145bbc683f0194936b8bc48c6220d219354 | VERIFIED |
+| W4-E24 | R26 | docs/week4/Hours_Log.csv | Week 4 hours log (only the students add rows; header only on 2026-12-26) | students | 2026-12-26 | 6298d396603d5a6f61f4fe866fcc8b64cedfab2c32d703be3e97f01f450924b1 | VERIFIED |
+| W4-E25 | R26 | docs/week4/Hours_Summary.md | Checked summary of the hours log | Claude (AI) (tools/summarize_hours.py) | 2026-12-26 | 99804027cfe27c1aa79fe09b0d57158df04849d2d9214308a2d2b88e6f86595c | VERIFIED |
+| W4-E26 | R30 | docs/Final_Report.pdf | Final integrated report (PDF) | Claude (AI) | 2026-12-26 | ec13799779cf101be7324ef9ff8f3aced8644973d1a7ecb654753a20d3f25487 | VERIFIED |
+| W4-E27 | R30 | docs/Week4_Report.pdf | Week 4 report (PDF) | Claude (AI) | 2026-12-26 | 5370af230a37a463ac4f83ad4569c626728fe77ab06d53295209c5ce16c4ca3a | VERIFIED |
+| W4-E28 | all | docs/week4/Requirement_Traceability_Matrix.md | Requirement traceability matrix | Claude (AI) | 2026-12-26 | 4ede822888f988c256566479f971d4a97ade1bba101640d6b4d1b8c53306762c | VERIFIED |
+| W4-E29 | R27-R28, R26 | docs/week4/Lecturer_Feedback_Response.md | Response to the three Week 3 lecturer comments | Claude (AI) | 2026-12-26 | d8c154aee8d4b0efd76663bafd5e35d0926f89d1c863cf18bb4605cbc9d27afe | VERIFIED |
+| W4-E30 | R31 | docs/AI_Usage_Log.md | AI usage log, entries 1 to 30 | Claude (AI) | 2026-12-26 | 2fb285529c75028c79de53addbe789c4ae7950e44f04be3d863757637541ff6f | VERIFIED |
+| W4-E31 | R31 | AI_DECLARATION_WEEK4.md | AI declaration for the Week 4 form | Claude (AI) | 2026-12-26 | 1efd36cf98e59a796553defd470c0a6a627eb83c54c4f9206cb3140ef827121d | VERIFIED |
 | W4-E32 | R32 | docs/week4/Final_Demo_Guide.md | Demo script with checked examples | Claude (AI) | 2026-12-26 | 47f9ad0f1358fffe0f256f395f215e298530655b82ba9be20131d298cbd28447 | VERIFIED |
 | W4-E33 | R24 | data/real/SHA256SUMS.txt | SHA-256 of the word list, license and README | Claude (AI) (Week 3) | 2026-12-26 | aa1f43bb6320effd9ecf9720495cadcae25672ba504c957a286e6542aa15f03a | VERIFIED |
 | W4-E34 | R27 | docs/week3/Evidence_Index.md | Week 3 index with W3-03 corrected | Claude (AI) | 2026-12-26 | 50121294a3caafdf964ccf84f7f2a6690cb9b4b5f4e2611387a66d14c6876b39 | VERIFIED |
+| W4-E35 | R28 | results/week4/windows/nhan/run_20261226_221753/SHA256SUMS.txt | Nhan's Windows run 2026-12-26 22:17:53: SHA-256 of all 14 files of the run folder | Nhan (script run on his computer) | 2026-12-26 | c3f94d919bc94a219942be155ac94402ffba8e45838b4cc10506d05478e108bf | VERIFIED |
+| W4-E36 | R28 | results/week4/windows/nhan/run_20261226_221753/console_output.txt | Nhan's Windows run: full console log (build, 81/81 tests, experiments, CSV comparison, ALL CHECKS PASSED) | Nhan (script run on his computer) | 2026-12-26 | 113d767d569472b694a18ba46d270a7ebc103a9b7cf4c6d4c997107b560dd6ad | VERIFIED |
+| W4-E37 | R28 | results/week4/windows/nhan/run_20261226_221753/environment.txt | Nhan's Windows run: OS, compiler, git commit, clean tree, time zone | Nhan (script run on his computer) | 2026-12-26 | fd16a7979114ecf64c865e80292051cf265d5193456a050f0fe4851c3f150e6d | VERIFIED |
+| W4-E38 | R28 | results/week4/windows/verification_nhan_run_20261226_221753.txt | Claude's check of Nhan's folder on Linux: sha256sum -c 14/14 and verifier 0 failed checks | Claude (AI) | 2026-12-26 | 63673129ee7ba8f86fecb40ea6257290ba98b56b8d938c75600f084b7b2c73e9 | VERIFIED |
+| W4-E39 | R26 | docs/week4/Hours_Confirmation.md | Confirmed Week 4 hours (15 h + 15 h) separated from the time-stamped part | Claude (AI) (from the students' confirmation) | 2026-12-26 | f3a7759af46bfece5a8f2d8c3b8c3c9acf76d6080a6fb728fbcc7e6d7b8cba1e | VERIFIED |
 
 ## Windows evidence (W4-R02)
 
-- None received yet: PENDING STUDENT ACTION. Expected in results/week4/windows/nhan/run_<date>_<time>/ (and optionally luan/).
+- results/week4/windows/nhan/run_20261226_221753 (SHA256SUMS.txt inside; check with tools/verify_week4_windows_evidence.py)
 
 ## Earlier evidence (unchanged)
 

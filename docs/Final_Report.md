@@ -6,7 +6,7 @@ Team: Nguyen Trong Nhan (25110047), core algorithm; Phan Van Hai Luan (25110040)
 
 Repository: https://github.com/nguyennhan9854-png/Bloom-Filter (tag week1 = 0b61c49, tag week2 = 5075d5d, branch week3 = 8cde18d, branch week4).
 
-Status note: this report was written by Claude (AI) from the real files in the repository. Every number comes from a result file named in the text. Items that depend on the students and were not available on 2026-12-26 are marked PENDING: the Week 4 Windows run (Section 28) and the Week 4 time-stamped hours (Section 32).
+Status note: this report was written by Claude (AI) from the real files in the repository. Every number comes from a result file named in the text. Nhan's Week 4 Windows run was verified on 2026-12-26 (Section 28). The Week 4 hours are confirmed by the students but only partly time-stamped (Section 32).
 
 ## 1. Abstract
 
@@ -241,7 +241,7 @@ The lecturer noted that the Week 3 file week3_sanitizer_tests.txt was identical 
 - Week 1: Nhan built and ran the program and the 55 tests on Windows 11 (MSYS2 g++ 16.2.0): 55 of 55 passed (results/week1_final_test_results_windows.txt, 12 screenshots in docs/evidence/windows/).
 - Week 2: Nhan ran tools/run_week2_windows.ps1: tests passed, 80 experiment runs; TP, TN, FP, FN, set bits, FPR, probes and dataset digests identical to Linux; only timings and allocated bytes differ (results/week2/week2_windows_vs_linux_check.txt).
 - Week 3: reported as run by the team, but no log was kept; unverified.
-- Week 4: tools/collect_week4_windows_evidence.ps1 keeps a complete, hashed evidence folder per student; tools/verify_week4_windows_evidence.py checks it against Linux. Status: PENDING (the run must be made on the students' Windows computers; docs/week4/Windows_Verification.md).
+- Week 4: Nhan ran tools/collect_week4_windows_evidence.ps1 on Windows 11 (g++ 16.2.0, MSYS2 UCRT64) on 2026-12-26 at 22:17:53, on commit d83efa6 (same code as Week 3): 0 warnings, 81 of 81 tests passed, 80 of 80 experiment rows, 20 of 20 hash-comparison rows and 16 of 16 benchmark rows equal to Linux in every deterministic column, 6 of 6 dataset digests, FN = 0, exit code 0. Claude checked the folder on Linux: 14 of 14 SHA-256 values match and the verifier reports 0 failed checks (results/week4/windows/). Only timings and allocated bytes differ, as expected.
 
 ## 29. Response to lecturer feedback
 
@@ -255,8 +255,8 @@ The lecturer noted that the Week 3 file week3_sanitizer_tests.txt was identical 
 | After Week 2 | Default hash from results; real data with a clear source | Mixed; words_alpha.txt (Sections 16, 20) | done |
 | After Week 2 | Practise the explanation without notes | Confirmed by the team for Week 3 | done (team confirmation) |
 | After Week 3 | (1) Real sanitizer evidence | Section 27 | done |
-| After Week 3 | (2) Full Windows log with SHA-256 | Section 28 | PENDING student run |
-| After Week 3 | (3) Week 4 hours with time stamps or evidence | Section 32 | PENDING student data |
+| After Week 3 | (2) Full Windows log with SHA-256 | Section 28 | done (Nhan's run verified) |
+| After Week 3 | (3) Week 4 hours with time stamps or evidence | Section 32 | partly done (30 h confirmed, about 10 min time-stamped) |
 
 Details: docs/week4/Lecturer_Feedback_Response.md and docs/week4/Requirement_Traceability_Matrix.md.
 
@@ -270,20 +270,20 @@ The code, tests (except the two personal tests), scripts and documents were writ
 
 | Student | Responsibility | Direct work recorded |
 |---|---|---|
-| Nguyen Trong Nhan (25110047) | Core algorithm: Bloom filter, hashes, double hashing, early exit, default strategy, real-data loader, bloom_week3 flow, console, build, GitHub | Week 1: Windows build, 55/55 tests and 12 screenshots; prompts to the AI tools. Week 2: handwritten Part D, test T-NHAN-01 (with ChatGPT help), Windows run of the Week 2 script, Self-Explanation (37 answers, with AI help). Week 3: study of the code and results, test runs, comparison with the experiments, oral practice (team confirmation, about 15 h). GitHub pushes of Weeks 1 to 3. Week 4: PENDING (Windows run, hours). |
-| Phan Van Hai Luan (25110040) | Testing and analysis: data, preprocessing, split, tests, metrics, theory, charts, comparisons | Week 1: handwritten Part C. Week 2: test T-LUAN-01 (with ChatGPT GPT-6.2 help), handwritten Part E with program check, Self-Explanation (32 answers, with AI help). Week 3: study of the data and analysis, test runs with Nhan, oral practice (team confirmation, about 16 h). Week 4: PENDING (optional Windows run, hours). |
+| Nguyen Trong Nhan (25110047) | Core algorithm: Bloom filter, hashes, double hashing, early exit, default strategy, real-data loader, bloom_week3 flow, console, build, GitHub | Week 1: Windows build, 55/55 tests and 12 screenshots; prompts to the AI tools. Week 2: handwritten Part D, test T-NHAN-01 (with ChatGPT help), Windows run of the Week 2 script, Self-Explanation (37 answers, with AI help). Week 3: study of the code and results, test runs, comparison with the experiments, oral practice (team confirmation, about 15 h). GitHub pushes of Weeks 1 to 4. Week 4 (confirmed): ran the Windows evidence script (verified), checked the log and SHA-256, reviewed code, hash strategy and results with Luan, oral practice with Luan; 15 h. |
+| Phan Van Hai Luan (25110040) | Testing and analysis: data, preprocessing, split, tests, metrics, theory, charts, comparisons | Week 1: handwritten Part C. Week 2: test T-LUAN-01 (with ChatGPT GPT-6.2 help), handwritten Part E with program check, Self-Explanation (32 answers, with AI help). Week 3: study of the data and analysis, test runs with Nhan, oral practice (team confirmation, about 16 h). Week 4 (team confirmation): review of algorithm, code, data, method and results, analysis of the evidence with Nhan, oral practice with Nhan; 15 h. No Windows run by Luan. |
 
 ## 32. Actual working hours
 
 - Week 3: confirmed estimates without time stamps: Nhan about 15 h, Luan about 16 h (docs/week3/Hours_Log.md).
-- Week 4: recorded per session with date, start and end time (UTC+7), break, task and evidence in docs/week4/Hours_Log.csv, checked by tools/summarize_hours.py. Status on 2026-12-26: no session recorded yet (PENDING). The totals will be taken from docs/week4/Hours_Summary.md once the students have filled in their real sessions. Planned hours (docs/week4/Task_Assignment_Week4.md) are kept separate and are not reported as actual hours.
+- Week 4: confirmed by the students: Nhan 15 h, Luan 15 h, total 30 h. Time stamps exist only for part of Nhan's work on 2026-12-26 (git reflog 22:09:45 and 22:10:17, Windows run 22:17:53 to 22:18:40, push of week4): about 10 minutes. The rest is self-reported; Nhan states that he forgot to keep some evidence. The lecturer's request for time stamps is therefore only partly met (docs/week4/Hours_Confirmation.md). Planned hours (docs/week4/Task_Assignment_Week4.md) are kept separate.
 
 ## 33. AI usage and disclosure
 
 - Claude (Anthropic), model Claude Opus 5.5: wrote the C++ code, tests T01-T69 and T70-T79, scripts, charts and reports of Weeks 1 to 4; ran the Linux builds, tests, sanitizers and experiments; made the Week 4 audit, regression and documents.
 - ChatGPT (OpenAI), GPT-6.2: helped the students write T-NHAN-01 and T-LUAN-01 and reference material for hand traces, analysed the lecturer's comments, wrote the master prompts and checked the Week 3 package independently.
-- The students wrote the prompts, ran the programs on Windows, made the handwritten traces, answered the Self-Explanation questions with declared AI help, reviewed the results and practised the oral explanation.
-- Full log: docs/AI_Usage_Log.md (entries 1 to 29). Declarations: AI_DECLARATION_WEEK1.md to AI_DECLARATION_WEEK4.md.
+- The students wrote the prompts, ran the programs on Windows (Week 4: Nhan's verified run), made the handwritten traces, answered the Self-Explanation questions with declared AI help, reviewed the results and practised the oral explanation.
+- Full log: docs/AI_Usage_Log.md (entries 1 to 30). Declarations: AI_DECLARATION_WEEK1.md to AI_DECLARATION_WEEK4.md.
 
 ## 34. Limitations
 
@@ -293,11 +293,11 @@ The code, tests (except the two personal tests), scripts and documents were writ
 - The theory is an approximation and the pooled intervals are model-based; agreement is evidence for the tested settings only.
 - Timings come from one shared machine per run and are not portable benchmarks.
 - The redistribution rights of the word list are not fully verified; it must be downloaded.
-- Week 4 Windows evidence and Week 4 hours are pending; the lecturer's rubric for the final report was not available to the team when this report was written.
+- Week 4 hours are mostly self-reported; Windows was verified on one machine; the lecturer's rubric for the final report was not available to the team when this report was written.
 
 ## 35. Conclusion
 
-The Bloom filter meets the project requirements: configurable m, k and strategy; add and might_contain with early exit; no false negative in any test or run; 50,000 + 50,000 items in 8 settings, 2 strategies, 5 seeds and 2 datasets; measured FPR compared with theory and the gap explained. The parity effect of the FNV-1a / DJB2 baseline with an even m was found, measured and removed by the Mixed strategy, which is now the default. The results reproduce exactly, and sanitizer runs found no memory or undefined-behaviour error. Two lecturer requests of Week 3 still depend on the students: the Windows log with SHA-256 and the time-stamped Week 4 hours.
+The Bloom filter meets the project requirements: configurable m, k and strategy; add and might_contain with early exit; no false negative in any test or run; 50,000 + 50,000 items in 8 settings, 2 strategies, 5 seeds and 2 datasets; measured FPR compared with theory and the gap explained. The parity effect of the FNV-1a / DJB2 baseline with an even m was found, measured and removed by the Mixed strategy, which is now the default. The results reproduce exactly, and sanitizer runs found no memory or undefined-behaviour error. Of the three Week 3 lecturer requests, the sanitizer evidence and the Windows log with SHA-256 are done; the time-stamped hours are only partly met, because most of the 30 confirmed hours have no time stamps.
 
 ## 36. References
 

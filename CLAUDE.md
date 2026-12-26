@@ -78,7 +78,7 @@ Before claiming any result: clean build with warnings on (-Wall -Wextra -Wpedant
 - Do only the current week's scope. Do not implement later weeks early.
 - Week 2 (done 2026-12-15, technical part): official 50,000 + 50,000 experiment, 8 settings, 2 hashes, 5 seeds, timing and memory, theory vs measured with Wilson intervals (the lecturer asked for the comparison in Week 2). Results: results/week2/; report: docs/Week2_Report.md.
 - Week 3 (done 2026-12-22, technical part, branch week3): lecturer's requests: hours per member, default hash chosen from results (Mixed), real data with a clear source (data/real/words_alpha.txt), oral practice. Results: results/week3/; report: docs/Week3_Report.md. Hours confirmed by the team on 2026-12-22 (estimated actual: Nhan about 15 h, Luan about 16 h); oral practice confirmed. No verified Windows run for Week 3.
-- Week 4 (started 2026-12-26, branch week4): lecturer's Week 3 review: (1) real sanitizer evidence (done, results/week4/sanitizer/), (2) Windows log with SHA-256 (pending student run), (3) Week 4 hours with time stamps or evidence (pending, docs/week4/Hours_Log.csv; never fill in hours for the students). Final report: docs/Final_Report.md. Checkpoint: CHECKPOINT_WEEK4.json and docs/week4/Week4_Progress.md.
+- Week 4 (started 2026-12-26, branch week4): lecturer's Week 3 review: (1) real sanitizer evidence (done, results/week4/sanitizer/), (2) Windows log with SHA-256 (done: Nhan's run verified, results/week4/windows/), (3) Week 4 hours with time stamps or evidence (partly: 15 h + 15 h confirmed, few time stamps, docs/week4/Hours_Confirmation.md; never fill in hours for the students). Final report: docs/Final_Report.md. Checkpoint: CHECKPOINT_WEEK4.json and docs/week4/Week4_Progress.md.
 
 ## Documentation
 

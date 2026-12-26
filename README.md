@@ -3,7 +3,7 @@
 DSA final project. Class DASA240179E_01FIE. Instructor: Huynh Xuan Phung.
 Team: Nguyen Trong Nhan, Phan Van Hai Luan.
 
-Status: Week 4 in progress on branch week4 (2026-12-26): AI verification and documents done; the Windows run and the time-stamped hours are pending student action. Week 3 submitted (branch week3, 8cde18d); Weeks 1 and 2 approved by the lecturer (tags week1, week2).
+Status: Week 4 on branch week4 (2026-12-26): sanitizer evidence done; Windows log of Nhan verified (results/week4/windows/nhan/run_20261226_221753/); hours confirmed (Nhan 15 h, Luan 15 h) but only partly time-stamped. Week 3 submitted (branch week3, 8cde18d); Weeks 1 and 2 approved by the lecturer (tags week1, week2).
 Final report: docs/Final_Report.md (also .docx and .pdf). Week 4 report: docs/Week4_Report.md. Week 4 documents and evidence: docs/week4/, results/week4/.
 Week 3 report: docs/Week3_Report.md (also .docx and .pdf). Week 3 results: results/week3/. Week 3 documents: docs/week3/. Real data: data/real/ (see data/README.md).
 Week 2 report: docs/Week2_Report.md (also .docx and .pdf). Week 2 results: results/week2/. Week 2 documents: docs/week2/.

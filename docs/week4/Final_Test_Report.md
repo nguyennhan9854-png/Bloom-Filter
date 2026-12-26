@@ -55,6 +55,6 @@ The sanitizer script was run again on the final Week 4 commit. Because the code 
 
 ## 6. Limits
 
-- Linux only. The Windows run is a pending student action.
+- Sanitizers on Linux only. Windows: Nhan's run of 2026-12-26 on commit d83efa6 (81/81, all deterministic results equal to Linux; docs/week4/Windows_Verification.md).
 - Timings in the rerun logs are from a shared cloud machine and are not compared.
 - Sanitizers and tests cover the paths that are executed; they do not prove the absence of all defects.
