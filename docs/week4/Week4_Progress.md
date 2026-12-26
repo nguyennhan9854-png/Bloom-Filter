@@ -5,7 +5,7 @@ Updated by Claude (AI) on 2026-12-27 (UTC+7). Contribution files added: Individu
 ## Baseline and branch
 
 - Baseline: origin/week3 = 8cde18dc543ddb62dffac46212ea1a186bff0684 (submitted Week 3).
-- Branch: week4. Pushed by Nhan at d83efa6; the update with his Windows evidence is in a new bundle (CHECKLIST_NHAN_WEEK4.md, section 8).
+- Branch: week4 on GitHub. Nhan pushed d83efa6 (2026-12-26 22:14:38) and 5173d86 with his Windows evidence (2026-12-27 00:28:37, GitHub server times). The last documentation update (stale status lines, merge and push times) follows on the same branch.
 - Code (src, include, tests, CMakeLists.txt) unchanged since 8cde18d.
 
 ## Phases
@@ -30,7 +30,7 @@ Updated by Claude (AI) on 2026-12-27 (UTC+7). Contribution files added: Individu
 | 17 | WEEK4_SUBMISSION_CONTENT.md | done |
 | 18 | Evidence index with SHA-256 | done |
 | 19 | Document check (render PDFs) | done |
-| 20 | Git commits, bundle, review package | done |
+| 20 | Git commits, push to GitHub, review package | done |
 | 21 | Final quality gate | done: Gate 1 partial (hours), others pass |
 
 ## Tests and runs (all Linux, Claude)
@@ -41,5 +41,5 @@ Updated by Claude (AI) on 2026-12-27 (UTC+7). Contribution files added: Individu
 
 ## Remaining
 
-- Nhan: push the update (bundle) to branch week4; record future sessions with time stamps.
+- Students: read the reports and submit them on the school system; record future sessions with time stamps.
 - The time-stamped hours request (W4-R03) stays partly met for Week 4.

@@ -20,7 +20,7 @@ Môn: Data Structures and Algorithms (DASA240179E_01FIE). GVHD: Huỳnh Xuân Ph
 
 - (1) Sanitizer - đã hoàn thành: file week3_sanitizer_tests.txt cũ chỉ lưu stdout nên trùng hoàn toàn với log test thường (SHA 4dbd8f9d...), không chứng minh được đã bật sanitizer. Tuần 4 nhóm chạy lại sanitizer thật trên commit tuần 3 (8cde18d) bằng script ghi đủ cờ -fsanitize=address,undefined ở bước biên dịch và link, ldd (libasan, libubsan), 3 chương trình canary cố ý có lỗi đều bị phát hiện, stdout, stderr và exit code. Kết quả: 81/81 test PASS, 0 lỗi ASan/UBSan/LSan, kể cả khi chạy toàn bộ thực nghiệm tuần 3. Đã sửa mô tả W3-03 trong Evidence_Index. Minh chứng: results/week4/sanitizer/ kèm SHA256SUMS.txt.
 - (2) Windows - đã hoàn thành: Nhân chạy script thu log trên máy Windows 11 cá nhân ngày 26/12/2026, 22:17:53 đến 22:18:40 (commit d83efa6, GCC 16.2.0 MSYS2 UCRT64): 0 cảnh báo, 81/81 test PASS, 80/80 dòng thực nghiệm, 20/20 dòng so sánh hash, 16/16 dòng benchmark và 6/6 digest khớp Linux ở các cột xác định, FN = 0, exit code 0, ALL CHECKS PASSED. Thư mục results/week4/windows/nhan/run_20261226_221753 có SHA256SUMS.txt cho 14 file; kiểm tra lại trên Linux: 14/14 khớp.
-- (3) Giờ công - hoàn thành một phần: Nhân 15 giờ, Luân 15 giờ, tổng 30 giờ (hai bạn tự xác nhận). Phần có mốc thời gian cụ thể: lịch sử git trên máy Nhân (22:09:45 lấy nhánh week4, 22:10:17 checkout) và log Windows (22:17:53 đến 22:18:40). Phần còn lại là tự khai; Nhân quên lưu một số minh chứng thời gian. Giới hạn này được ghi rõ trong docs/week4/Hours_Confirmation.md. Từ nay nhóm ghi mỗi phiên làm việc một dòng có giờ bắt đầu, giờ kết thúc và minh chứng trong docs/week4/Hours_Log.csv.
+- (3) Giờ công - hoàn thành một phần: Nhân 15 giờ, Luân 15 giờ, tổng 30 giờ (hai bạn tự xác nhận). Phần có mốc thời gian cụ thể: lịch sử git trên máy Nhân (22:09:45 lấy nhánh week4, 22:10:17 checkout; 00:28:48 ngày 27/12 merge bản cập nhật), log Windows (22:17:53 đến 22:18:40) và thời gian push ghi trên GitHub (22:14:38 ngày 26/12 và 00:28:37 ngày 27/12). Phần còn lại là tự khai; Nhân quên lưu một số minh chứng thời gian. Giới hạn này được ghi rõ trong docs/week4/Hours_Confirmation.md. Từ nay nhóm ghi mỗi phiên làm việc một dòng có giờ bắt đầu, giờ kết thúc và minh chứng trong docs/week4/Hours_Log.csv.
 
 ### 2. Công việc đã hoàn thành trong tuần 4
 
@@ -51,7 +51,7 @@ Môn: Data Structures and Algorithms (DASA240179E_01FIE). GVHD: Huỳnh Xuân Ph
 
 | Thành viên | Tổng giờ (tự xác nhận) | Phần có mốc thời gian |
 |---|---|---|
-| Nguyễn Trọng Nhân | 15 giờ | khoảng 10 phút (26/12, 22:09 đến 22:19) |
+| Nguyễn Trọng Nhân | 15 giờ | khoảng 10 phút (26/12, 22:09 đến 22:19; merge và push lúc 00:28 ngày 27/12) |
 | Phan Văn Hải Luân | 15 giờ | chưa có |
 | Tổng | 30 giờ | |
 
@@ -63,7 +63,7 @@ Môn: Data Structures and Algorithms (DASA240179E_01FIE). GVHD: Huỳnh Xuân Ph
 
 ### 8. Repository
 
-- https://github.com/nguyennhan9854-png/Bloom-Filter/tree/week4 (commit cuối: xem GitHub sau khi push bản cập nhật)
-- Chi tiết sử dụng AI: docs/AI_Usage_Log.md (mục 29 đến 31), AI_DECLARATION_WEEK4.md.
+- https://github.com/nguyennhan9854-png/Bloom-Filter/tree/week4
+- Chi tiết sử dụng AI: docs/AI_Usage_Log.md (mục 29 đến 32), AI_DECLARATION_WEEK4.md.
 
 ---

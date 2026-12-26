@@ -27,6 +27,9 @@ cập nhật giờ công 15 + 15 giờ kèm giới hạn minh chứng, cập nh�
 27/12/2026 (00:02): "CHỈ THỊ HOÀN THIỆN TOÀN BỘ HỒ SƠ CUỐI KỲ – BLOOM FILTER WEEK 4" (lưu tại
 docs/week4/Week4_Final_Completion_Prompt.md): xác nhận bổ sung của Nhân, hồ sơ đóng góp từng người, kiểm định
 lần cuối, đồng bộ tài liệu và đóng gói.
+27/12/2026 (01:15): "BLOOM FILTER WEEK 4 — FINAL COMPLETION & SUBMISSION" (lưu tại
+docs/week4/Week4_Submission_Prompt.md): sửa trạng thái lỗi thời sau khi Nhân push, bổ sung mốc merge, kiểm tra
+kỹ thuật lần cuối, build lại báo cáo và đóng gói.
 ```
 
 **Nội dung AI tạo ra:**

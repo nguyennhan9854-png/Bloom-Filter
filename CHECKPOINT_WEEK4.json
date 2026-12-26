@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-27 +0700",
+  "updated": "2026-12-27 01:25 +0700",
   "branch": "week4",
   "baseline_commit": "8cde18dc543ddb62dffac46212ea1a186bff0684",
-  "pushed_commit": "d83efa6",
+  "pushed_commit": "5173d86",
   "code_changed_since_baseline": false,
-  "current_phase": "final completion of 2026-12-27 done; waiting for Nhan to push the update and for the students to submit",
+  "current_phase": "Week 4 complete on GitHub branch week4; waiting only for the students to read and submit",
   "phases_done": [
     0,
     1,
@@ -54,7 +54,7 @@
   "quality_gate": "NOT FULLY PASSED (Gate 1 partial: W4-R03)",
   "package": "Bloom-Filter-Week4-Review-Package.zip",
   "next_steps": [
-    "Nhan pushes the update from the bundle (CHECKLIST_NHAN_WEEK4.md section 8)",
+    "students read the reports and submit them on the school system",
     "students record future sessions with start and end times"
   ],
   "contribution_files": [
@@ -69,5 +69,5 @@
     "total": "30 h"
   },
   "oral_practice": "confirmed by the team (no dates, rounds or scores recorded)",
-  "github_week4": "d83efa6 (update not yet pushed)"
+  "github_week4": "pushed by Nhan: d83efa6 (2026-12-26 22:14:38) and 5173d86 (2026-12-27 00:28:37, GitHub server times); final documentation commit follows on week4"
 }

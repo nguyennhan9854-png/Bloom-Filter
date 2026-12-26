@@ -3,7 +3,7 @@
 - Student: Nguyen Trong Nhan, MSSV 25110047.
 - Role: Core Algorithm Developer (unchanged since Week 1).
 - Week 4 hours: 15 hours, confirmed by Nhan (self-reported).
-- Prepared by Claude (AI) on 2026-12-27 from Nhan's written confirmations of 2026-12-26 and 2026-12-27 and from the evidence in the repository. Nhan takes responsibility for the truth of the information he gave.
+- Prepared by Claude (AI) on 2026-12-27 (updated 01:20) from Nhan's written confirmations of 2026-12-26 and 2026-12-27 and from the evidence in the repository. Nhan takes responsibility for the truth of the information he gave.
 
 ## 1. How to read this file
 
@@ -32,7 +32,8 @@
 | 15 | Reviewed the Week 4 report and the final report | Confirmed by Nhan |
 | 16 | Checked that the final product is consistent | Confirmed by Nhan |
 | 17 | Fetched the Week 4 bundle and checked out branch week4 | Technical evidence: Nhan's local git reflog, 2026-12-26 22:09:45 and 22:10:17 |
-| 18 | Pushed branch week4 to GitHub | Technical evidence: GitHub branch week4 at commit d83efa6 |
+| 18 | Pushed branch week4 to GitHub | Technical evidence: GitHub activity API, 2026-12-26 22:14:38 (branch created at d83efa6) |
+| 19 | Merged the update bundle and pushed it | Technical evidence: reflog merge 2026-12-27 00:28:48 (fast-forward to 5173d86); GitHub activity API push 00:28:37 (server clock); GitHub week4 = 5173d86 |
 
 ## 3. What Nhan did not do
 
@@ -42,6 +43,6 @@
 
 ## 4. Limits of the evidence
 
-- Only about 10 minutes of the 15 hours have machine time stamps (items 6, 17 and the push).
+- Only about 10 minutes of the 15 hours have machine time stamps (items 6, 17, 18 and 19).
 - The rest is self-reported. The team did not keep full records (screenshots, session times) while working. This is a mistake by the team, stated openly.
 - The 15 hours are not split into sessions, because no real start and end times exist. Claude did not invent them.

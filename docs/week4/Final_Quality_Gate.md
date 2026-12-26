@@ -50,4 +50,27 @@ Overall result: NOT FULLY PASSED. Gate 1 is PARTIAL because the lecturer's reque
 ## GATE 7 - Packaging: PASS
 
 - Bloom-Filter-Week4-Review-Package.zip made with git archive from the committed tree: no build folders, no binaries, no word list, no credentials; unzip test OK; built and tested again from the extracted copy (results in the hand-over report).
-- Git bundle bloom-filter-week4.bundle for Nhan to push the week4 commits unchanged.
+- Branch week4 on GitHub; all Week 4 commits are fast-forward on top of 8cde18d (no history rewritten).
+
+## Final check against the lecturer's requirements (2026-12-27, 01:20)
+
+Checks run on 2026-12-27 by Claude on the final Week 4 tree (code identical to 8cde18d): tools/run_week4_regression.sh (18 of 18 PASS), tools/week4_experiment_audit.py (0 failed checks, output byte-identical to results/week4/experiment_audit.txt), a fresh clone of GitHub week4 at 5173d86 (0 warnings, 81/81, all SHA256SUMS OK, evidence index 0 mismatches), tools/verify_week4_windows_evidence.py (0 failed checks). Full list of 34 requirements: docs/week4/Requirement_Traceability_Matrix.md.
+
+| Lecturer requirement | Work done | Evidence file | Check result | Status |
+|---|---|---|---|---|
+| Bloom filter: m, k, bit array, add, might_contain, reset, double hashing, early exit (R01-R08) | Implemented in Weeks 1 to 3, unchanged in Week 4 | src/, include/, tests/ | 81/81 tests (Release, Debug, sanitizer, Windows) | PASS |
+| Hand trace and membership evaluation TP, TN, FP, FN (R09-R10) | Hand traces A to E, ExperimentStats | docs/, results/week4/regression/console_smoke.txt | hand traces identical to the Week 3 commit | PASS |
+| 50,000 + 50,000 experiment, at least 4 settings, theory vs measured FPR, gap explained (R11-R16) | 8 settings, 2 hashes, 5 seeds (Week 2); real data (Week 3) | results/week2/, results/week3/, results/week4/experiment_audit.txt | reproduced cell by cell; audit 0 failures; FN = 0 | PASS |
+| Large-scale test, edge cases, realistic use case (R17-R19) | 4,000,000 queries per type; bad-input runs; spell-check use case | results/week3/, Final_Report section 30 | regression and sanitizer runs PASS | PASS |
+| One test per student, Self-Explanation (R20-R21) | T-NHAN-01, T-LUAN-01; Self-Explanation files (Week 2) | tests/, docs/Self_Explanation_*.md | tests present and passing | PASS |
+| Explain hashes and early exit without code (R22) | Oral question sets, mock oral, answers | docs/week4/Oral_Defense_*.md | practice confirmed by the team; no record of dates or scores | PARTIAL |
+| Default hash chosen from results, real data with clear source (R23-R24) | Mixed by default; word list pinned by commit and SHA-256 | results/week3/, data/real/SHA256SUMS.txt | data SHA-256 3 OK | PASS |
+| Week 3 review (1): real sanitizer evidence, W3-03 fixed (R27) | New sanitizer script with flags, ldd, canaries | results/week4/sanitizer/ | 81/81, 0 reports, 3 canaries detected, SHA-256 OK | PASS |
+| Week 3 review (2): full Windows log with SHA-256 (R28) | Nhan's run 2026-12-26 22:17:53 | results/week4/windows/nhan/run_20261226_221753/ | 14/14 SHA-256, verifier 0 failed, equal to Linux | PASS |
+| Week 3 review (3): Week 4 hours with time stamps or evidence (R26) | 15 h + 15 h confirmed; real time stamps collected | docs/week4/Hours_Confirmation.md, Individual_Contribution_*.md | about 10 min of Nhan's time time-stamped; none for Luan | PARTIAL |
+| Source code with build and run instructions, final report, AI log (R29-R31) | README, Final_Report, Week4_Report, AI log entries 1 to 32 | README.md, docs/*.pdf, docs/AI_Usage_Log.md | PDFs rendered and checked page by page | PASS |
+| Complexity analysis (R33) | Time and memory analysis | Final_Report sections on complexity and memory | numbers checked against the code and CSV | PASS |
+| Oral defense readiness (R32) | Material and team practice | docs/week4/ | official oral exam not yet held | PARTIAL |
+
+No requirement is FAIL. The PARTIAL items depend on records the team did not keep, or on the oral exam itself; they cannot be fixed by more AI work.
+

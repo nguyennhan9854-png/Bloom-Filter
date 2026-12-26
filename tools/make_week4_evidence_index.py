@@ -41,7 +41,7 @@ ENTRIES = [
     ("W4-E27", "R30", "docs/Week4_Report.pdf", "Week 4 report (PDF)", AI),
     ("W4-E28", "all", "docs/week4/Requirement_Traceability_Matrix.md", "Requirement traceability matrix", AI),
     ("W4-E29", "R27-R28, R26", "docs/week4/Lecturer_Feedback_Response.md", "Response to the three Week 3 lecturer comments", AI),
-    ("W4-E30", "R31", "docs/AI_Usage_Log.md", "AI usage log, entries 1 to 31", AI),
+    ("W4-E30", "R31", "docs/AI_Usage_Log.md", "AI usage log, entries 1 to 32", AI),
     ("W4-E31", "R31", "AI_DECLARATION_WEEK4.md", "AI declaration for the Week 4 form", AI),
     ("W4-E32", "R32", "docs/week4/Final_Demo_Guide.md", "Demo script with checked examples", AI),
     ("W4-E33", "R24", "data/real/SHA256SUMS.txt", "SHA-256 of the word list, license and README", AI + " (Week 3)"),

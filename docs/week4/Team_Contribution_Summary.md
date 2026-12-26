@@ -22,7 +22,7 @@ Details: Individual_Contribution_Nhan.md, Individual_Contribution_Luan.md, Hours
 
 ## 3. Evidence status
 
-- Technical evidence exists for: Nhan's Windows run and his git actions on 2026-12-26.
+- Technical evidence exists for: Nhan's Windows run and his git actions on 2026-12-26 and 2026-12-27 (fetch, checkout, two pushes, merge).
 - Self-reported only: the remaining hours of Nhan, all of Luan's work, and the oral practice.
 - Reason for the gap: the team did not keep full records (screenshots, session times) while working.
 - Lecturer request W4-R03 (hours with time stamps or concrete evidence) is therefore only partly met.

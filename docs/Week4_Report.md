@@ -62,7 +62,7 @@ Details: docs/week4/Lecturer_Feedback_Response.md.
 - tools/summarize_hours.py checks every row (format, end after start, break, no overlapping sessions, evidence present, known student) and writes Hours_Log_Nhan.md, Hours_Log_Luan.md and Hours_Summary.md. Actual minutes = end - start - break; only CONFIRMED rows count. Tested with deliberately wrong rows (overlap, negative duration, missing evidence, wrong ID, wrong status): all detected.
 - Planned hours stay in Task_Assignment_Week4.md and are never copied into the log.
 - Team confirmation (2026-12-26 and 2026-12-27): Nhan 15 hours, Luan 15 hours, total 30 person-hours. Some evidence of the working time was not kept, by the team's mistake; Nhan takes responsibility for the information (docs/week4/Student_Work_Confirmation.md).
-- Time stamps found: Nhan's git reflog (bundle fetched 22:09:45, week4 checked out 22:10:17), the Windows run (22:17:53 to 22:18:40) and the push of week4 to GitHub. That is about 10 minutes of Nhan's time; no time stamp was found for Luan.
+- Time stamps found: Nhan's git reflog (bundle fetched 22:09:45, week4 checked out 22:10:17), the Windows run (22:17:53 to 22:18:40) the push of week4 to GitHub (22:14:38, GitHub server time), and on 2026-12-27 the merge of the update (00:28:48) and its push (00:28:37, server time). That is about 10 minutes of Nhan's time; no time stamp was found for Luan.
 - Hours_Log.csv contains only rows entered by the students; none yet. Claude did not enter rows for them.
 - Status: PARTIALLY COMPLETE. The totals are self-reported and are not presented as verified evidence (docs/week4/Hours_Confirmation.md).
 
@@ -94,7 +94,7 @@ Details: docs/week4/Lecturer_Feedback_Response.md.
 - Nhan (Core Algorithm Developer), as he confirms: studied the algorithm, the code, m, n, k, double hashing, early exit and the hash strategies; ran the Windows evidence script (verified); checked the 81 tests, the experiment results, the Windows and Linux comparison, the log and the SHA-256; reviewed the reports and the final product; practised the oral defense with Luan. Full list: docs/week4/Individual_Contribution_Nhan.md.
 - Luan (Testing and Analysis Developer), as the team confirms: studied testing methods and the dataset; checked the experiment method; analysed TP, TN, FP, FN, FPR, FNR, the theoretical FPR and Standard vs Mixed; reviewed the Windows and Linux results, the numbers, tables and conclusions with Nhan; practised the oral defense with Nhan. Full list: docs/week4/Individual_Contribution_Luan.md.
 - The students did not write the Week 4 code or documents. Only Nhan's Windows run and git actions have technical evidence; the rest is self-reported (docs/week4/Team_Contribution_Summary.md).
-- Details: docs/AI_Usage_Log.md (entries 29 to 31), AI_DECLARATION_WEEK4.md.
+- Details: docs/AI_Usage_Log.md (entries 29 to 32), AI_DECLARATION_WEEK4.md.
 
 ## 11. Limitations
 
@@ -105,5 +105,6 @@ Details: docs/week4/Lecturer_Feedback_Response.md.
 
 ## 12. Next steps
 
-- Nhan: push this update (CHECKLIST_NHAN_WEEK4.md, section 8); from now on record each session with start and end time.
+- Done: Nhan pushed the update; GitHub week4 is at the final commit (see README).
+- Students: read the reports, submit them on the school system, and record each future session with start and end time.
 - Both: oral exam and final defense.

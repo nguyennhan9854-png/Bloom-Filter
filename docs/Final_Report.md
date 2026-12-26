@@ -276,14 +276,14 @@ The code, tests (except the two personal tests), scripts and documents were writ
 ## 32. Actual working hours
 
 - Week 3: confirmed estimates without time stamps: Nhan about 15 h, Luan about 16 h (docs/week3/Hours_Log.md).
-- Week 4: confirmed by the students: Nhan 15 h, Luan 15 h, total 30 h. Time stamps exist only for part of Nhan's work on 2026-12-26 (git reflog 22:09:45 and 22:10:17, Windows run 22:17:53 to 22:18:40, push of week4): about 10 minutes. The rest is self-reported; the team did not keep full records while working (docs/week4/Team_Contribution_Summary.md). The lecturer's request for time stamps is therefore only partly met (docs/week4/Hours_Confirmation.md). Planned hours (docs/week4/Task_Assignment_Week4.md) are kept separate.
+- Week 4: confirmed by the students: Nhan 15 h, Luan 15 h, total 30 h. Time stamps exist only for part of Nhan's work on 2026-12-26 (git reflog 22:09:45 and 22:10:17, push of week4 22:14:38 by GitHub server time, Windows run 22:17:53 to 22:18:40) and on 2026-12-27 (merge 00:28:48, push 00:28:37 by server time): about 10 minutes. The rest is self-reported; the team did not keep full records while working (docs/week4/Team_Contribution_Summary.md). The lecturer's request for time stamps is therefore only partly met (docs/week4/Hours_Confirmation.md). Planned hours (docs/week4/Task_Assignment_Week4.md) are kept separate.
 
 ## 33. AI usage and disclosure
 
 - Claude (Anthropic), model Claude Opus 5.5: wrote the C++ code, tests T01-T69 and T70-T79, scripts, charts and reports of Weeks 1 to 4; ran the Linux builds, tests, sanitizers and experiments; made the Week 4 audit, regression and documents.
 - ChatGPT (OpenAI), GPT-6.2: helped the students write T-NHAN-01 and T-LUAN-01 and reference material for hand traces, analysed the lecturer's comments, wrote the master prompts and checked the Week 3 package independently.
 - The students wrote the prompts, ran the programs on Windows (Week 4: Nhan's verified run), made the handwritten traces, answered the Self-Explanation questions with declared AI help, reviewed the results and practised the oral explanation.
-- Full log: docs/AI_Usage_Log.md (entries 1 to 31). Declarations: AI_DECLARATION_WEEK1.md to AI_DECLARATION_WEEK4.md.
+- Full log: docs/AI_Usage_Log.md (entries 1 to 32). Declarations: AI_DECLARATION_WEEK1.md to AI_DECLARATION_WEEK4.md.
 
 ## 34. Limitations
 

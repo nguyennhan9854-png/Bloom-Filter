@@ -518,6 +518,20 @@ Work still awaiting student verification:
 - Not done by AI: the students' hours rows, the push, the submission.
 - Outstanding: W4-R03 only partly met.
 
+## Entry 32
+
+- Date: 2026-12-27 (from 01:15, UTC+7)
+- AI tool: Claude (Anthropic), Claude Opus 5.5.
+- Prompt: "BLOOM FILTER WEEK 4 — FINAL COMPLETION & SUBMISSION" (saved as docs/week4/Week4_Submission_Prompt.md), written by the team with ChatGPT GPT-6.2: fix stale status lines after Nhan's push, add the verified merge time, final technical check, reports, package, push if possible.
+- What AI did:
+  - Confirmed GitHub week4 = 5173d86 and Nhan's local evidence folder byte-identical to the repository (16/16 files).
+  - Collected real time stamps: Nhan's reflog merge 2026-12-27 00:28:48; GitHub repository activity API: branch week4 created 2026-12-26 22:14:38 and update pushed 2026-12-27 00:28:37 (server clock; Nhan's clock was at least 11 s ahead). Added them to the hours and contribution files; no hours were added.
+  - Removed the stale "waiting for Nhan to push" statements (checkpoint, progress, Week 4 report, checklist, submission text, quality gate).
+  - Reran tools/run_week4_regression.sh (18/18 PASS) and tools/week4_experiment_audit.py (0 failures, identical output); added the final requirement table to docs/week4/Final_Quality_Gate.md.
+  - Rebuilt both reports, checked every PDF page, regenerated the evidence index and checksums, built the review package, committed on week4.
+- Not done by AI: the submission on the school system.
+- Outstanding: W4-R03 only partly met; oral exam not yet held.
+
 ## Template for new entries
 
 - Date:
