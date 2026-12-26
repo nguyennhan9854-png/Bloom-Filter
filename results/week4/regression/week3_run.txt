@@ -1,7 +1,7 @@
 BLOOM FILTER - WEEK 3 EXPERIMENTS (REAL DATA)
 Compiler: g++ 13.3.0, OS: Linux, build: release (NDEBUG)
 Word list: data/real/words_alpha.txt
-Output folder: /tmp/bloom_regression.mGDL94/w3
+Output folder: /tmp/bloom_regression.Tzs5Il/w3
 
 WEEK 3 EXPERIMENT RESULTS (REAL DATA: data/real/words_alpha.txt)
 Compiler: g++ 13.3.0, OS: Linux, build: release (NDEBUG)

@@ -1,5 +1,5 @@
-[  5%] Building CXX object CMakeFiles/bloom_core.dir/src/HashFunctions.cpp.o
-[ 11%] Building CXX object CMakeFiles/bloom_core.dir/src/BloomFilter.cpp.o
+[  5%] Building CXX object CMakeFiles/bloom_core.dir/src/BloomFilter.cpp.o
+[ 11%] Building CXX object CMakeFiles/bloom_core.dir/src/HashFunctions.cpp.o
 [ 17%] Building CXX object CMakeFiles/bloom_core.dir/src/DataGenerator.cpp.o
 [ 23%] Building CXX object CMakeFiles/bloom_core.dir/src/ExperimentStats.cpp.o
 [ 29%] Building CXX object CMakeFiles/bloom_core.dir/src/Experiment.cpp.o
@@ -14,10 +14,10 @@
 [ 70%] Linking CXX executable bloom_diagnostic
 [ 70%] Built target bloom_diagnostic
 [ 76%] Building CXX object CMakeFiles/bloom_week2.dir/tools/week2_experiments.cpp.o
-[ 82%] Linking CXX executable bloom_tests
-[ 82%] Built target bloom_tests
-[ 88%] Linking CXX executable bloom_week2
-[ 94%] Building CXX object CMakeFiles/bloom_week3.dir/tools/week3_experiments.cpp.o
-[ 94%] Built target bloom_week2
+[ 82%] Linking CXX executable bloom_week2
+[ 82%] Built target bloom_week2
+[ 88%] Building CXX object CMakeFiles/bloom_week3.dir/tools/week3_experiments.cpp.o
+[ 94%] Linking CXX executable bloom_tests
+[ 94%] Built target bloom_tests
 [100%] Linking CXX executable bloom_week3
 [100%] Built target bloom_week3
