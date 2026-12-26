@@ -32,7 +32,7 @@ Self-check of the script (results/week4/sanitizer/script_self_check.txt): on a c
 
 ## 4. Results (baseline: the submitted Week 3 commit)
 
-Run on commit 8cde18dc543ddb62dffac46212ea1a186bff0684 (branch week3 on GitHub), clean working tree, 2026-12-26 17:41 to 17:42 (UTC+7), Ubuntu 24.04.5 LTS, g++ 13.3.0, CMake 3.28.3.
+Run on commit 8cde18dc543ddb62dffac46212ea1a186bff0684 (branch week3 on GitHub), clean working tree, 2026-12-26 17:53 (UTC+7; first run 17:41, rerun after the smoke-test input was corrected to include the reset step), Ubuntu 24.04.5 LTS, g++ 13.3.0, CMake 3.28.3.
 
 - Build: configure and build exit code 0; sanitizer flags on all 11 compile commands and on the links; libasan.so.8 and libubsan.so.1 loaded.
 - Canaries: ASan heap-buffer-overflow reported, UBSan signed integer overflow reported, LeakSanitizer leak reported.

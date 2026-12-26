@@ -471,6 +471,23 @@ Work still awaiting student verification:
 - Found: five places still said "not pushed". Fixed in README.md, docs/Week3_Report.md (MD, DOCX, PDF), WEEK3_SUBMISSION_CONTENT.md, docs/PROJECT_PROGRESS.md; this entry added. These changes need one more push.
 - Outstanding: push this small update; optional tag week3.
 
+## Entry 29
+
+- Date: 2026-12-26 (17:37 to about 18:30, UTC+7)
+- AI tools: Claude (Anthropic), Claude Opus 5.5 (model name as shown in Claude's own system information). ChatGPT GPT-6.2 was used by the team to write the Week 4 master prompt (as stated in the prompt).
+- Purpose: Week 4 finalization after the lecturer's Week 3 review (sanitizer evidence, Windows log with SHA-256, time-stamped hours), final verification, final report, oral and demo preparation.
+- Prompt: "MASTER PROMPT - WEEK 4 FINALIZATION, VERIFICATION & ORAL DEFENSE" (saved unchanged as docs/week4/Week4_Master_Prompt.md).
+- What AI did:
+  - Audit of the repository and documents; branch week4 from origin/week3 (8cde18d).
+  - Found that week3_sanitizer_tests.txt is byte-identical to the normal test log (stdout only). Wrote tools/run_week4_sanitizers.sh (logged flags, build commands, ldd, canaries, stdout, stderr, exit codes) and ran it on 8cde18d; corrected W3-03.
+  - Wrote tools/collect_week4_windows_evidence.ps1 and tools/verify_week4_windows_evidence.py; added -OutDir/-BuildDir and stale-file removal to tools/run_week3_windows.ps1. The .ps1 scripts were not executed (no PowerShell in the workspace); the verifier was tested on a simulated folder made from Linux output (not kept).
+  - Wrote tools/summarize_hours.py and the empty Hours_Log.csv; tested the checker with wrong rows (not kept). No student hours were entered.
+  - Code review, GCC -fanalyzer and clang-tidy (no defect, no code change); tools/run_week4_regression.sh; tools/week4_experiment_audit.py (found the "lowest FPR at k = 7" wording issue; erratum).
+  - Documents: docs/week4/*.md, docs/Final_Report (MD, DOCX, PDF), docs/Week4_Report (MD, DOCX, PDF), AI_DECLARATION_WEEK4.md, WEEK4_SUBMISSION_CONTENT.md (draft), checklists, CHECKPOINT_WEEK4.json; report builder modes for Week 4 and Final (ASCII dash bullets).
+- Verification performed: sanitizer runs (canaries detected, 81/81, 0 reports), script self-check with a planted bug (FAILED as expected), regression (0 warnings, 81/81 Release and Debug, CTest, exact reproduction of Week 2 and Week 3 results, Python checks), experiment audit (0 failed checks), demo examples run in the console, rendered PDFs inspected.
+- Not done by AI (student-owned): Windows runs, time-stamped hours, oral practice for Week 4, confirmation of the final report, push and submission.
+- Outstanding: W4-R02 and W4-R03 pending; package named Review (not Final) until they are done.
+
 ## Template for new entries
 
 - Date:

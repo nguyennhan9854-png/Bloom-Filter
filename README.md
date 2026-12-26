@@ -3,7 +3,8 @@
 DSA final project. Class DASA240179E_01FIE. Instructor: Huynh Xuan Phung.
 Team: Nguyen Trong Nhan, Phan Van Hai Luan.
 
-Status: Week 3 done (2026-12-22, branch week3 on GitHub: https://github.com/nguyennhan9854-png/Bloom-Filter/tree/week3); Weeks 1 and 2 approved by the lecturer (tags week1, week2). Week 4 not started.
+Status: Week 4 in progress on branch week4 (2026-12-26): AI verification and documents done; the Windows run and the time-stamped hours are pending student action. Week 3 submitted (branch week3, 8cde18d); Weeks 1 and 2 approved by the lecturer (tags week1, week2).
+Final report: docs/Final_Report.md (also .docx and .pdf). Week 4 report: docs/Week4_Report.md. Week 4 documents and evidence: docs/week4/, results/week4/.
 Week 3 report: docs/Week3_Report.md (also .docx and .pdf). Week 3 results: results/week3/. Week 3 documents: docs/week3/. Real data: data/real/ (see data/README.md).
 Week 2 report: docs/Week2_Report.md (also .docx and .pdf). Week 2 results: results/week2/. Week 2 documents: docs/week2/.
 Week 1 report: docs/Week1_Report.md (also as docs/Week1_Report.docx and docs/Week1_Report.pdf, same content). Week 1.1 review fixes: docs/Week1_Review.md.
@@ -106,6 +107,16 @@ To save the test output on Windows:
 ```
 build\bloom_tests.exe > results\week1_final_test_results_windows.txt
 ```
+
+## Week 4 (2026-12-26)
+
+Lecturer's requests after Week 3: (1) real sanitizer evidence (the Week 3 sanitizer log was identical to the normal test log), (2) a full Windows log with SHA-256, (3) Week 4 hours with time stamps or concrete evidence.
+
+- Sanitizers (Linux): tools/run_week4_sanitizers.sh [source] [output] [label]. Builds with -fsanitize=address,undefined (compile and link), logs flags, build commands, ldd, three canaries, stdout, stderr and exit codes. Results: results/week4/sanitizer/.
+- Windows evidence: powershell -ExecutionPolicy Bypass -File tools\collect_week4_windows_evidence.ps1 -Student nhan (or luan). Output: results\week4\windows\<student>\run_<date>_<time>\ with SHA256SUMS.txt. Check a returned folder on Linux: python tools/verify_week4_windows_evidence.py <folder>.
+- Hours: add one row per real session to docs/week4/Hours_Log.csv, then python tools/summarize_hours.py.
+- Final regression (Linux): tools/run_week4_regression.sh (results/week4/regression/). Experiment re-check: python tools/week4_experiment_audit.py.
+- Student guides: docs/week4/Windows_Guide_Nhan.md, Windows_Guide_Luan.md, CHECKLIST_NHAN_WEEK4.md, CHECKLIST_LUAN_WEEK4.md.
 
 ## Week 3 (2026-12-22)
 

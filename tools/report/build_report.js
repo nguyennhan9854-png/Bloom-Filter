@@ -14,12 +14,18 @@ const SOURCE = process.argv[4] || "docs/Week1_Report.md";
 const md = fs.readFileSync(path.join(ROOT, SOURCE), "utf8").split("\n");
 const WEEK2 = SOURCE.includes("Week2");
 const WEEK3 = SOURCE.includes("Week3");
-const REPORT = WEEK3
+const WEEK4 = SOURCE.includes("Week4");
+const FINAL = SOURCE.includes("Final_Report");
+const REPORT = FINAL
+  ? { title: "Final Report", date: "2026-12-26", note: "Generated from docs/Final_Report.md. AI-assisted work; see the AI disclosure section." }
+  : WEEK4
+  ? { title: "Week 4 Report", date: "2026-12-26", note: "Generated from docs/Week4_Report.md. AI-assisted work; see the AI section." }
+  : WEEK3
   ? { title: "Week 3 Report", date: "2026-12-22", note: "Generated from docs/Week3_Report.md. AI-assisted work; see the AI section." }
   : WEEK2
   ? { title: "Week 2 Report", date: "2026-12-15", note: "Generated from docs/Week2_Report.md. AI-assisted work; see Section 27." }
   : { title: "Week 1 Report (Final)", date: "2026-12-07", note: "Generated from docs/Week1_Report.md. AI-assisted work; see Section 21." };
-const HEADER = WEEK3 ? "Bloom Filter - Week 3 Report" : WEEK2 ? "Bloom Filter - Week 2 Report" : "Bloom Filter - Week 1 Report";
+const HEADER = FINAL ? "Bloom Filter - Final Report" : WEEK4 ? "Bloom Filter - Week 4 Report" : WEEK3 ? "Bloom Filter - Week 3 Report" : WEEK2 ? "Bloom Filter - Week 2 Report" : "Bloom Filter - Week 1 Report";
 const sizeOf = (f) => JSON.parse(require("child_process").execSync(
   `python3 -c "from PIL import Image;import json,sys;print(json.dumps(Image.open(sys.argv[1]).size))" "${f}"`).toString());
 
@@ -195,9 +201,9 @@ const doc = new Document({
     ],
   },
   numbering: { config: [{ reference: "bullets", levels: [
-    { level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
+    { level: 0, format: LevelFormat.BULLET, text: (FINAL || WEEK4) ? "-" : "•", alignment: AlignmentType.LEFT,
       style: { paragraph: { indent: { left: 540, hanging: 270 }, spacing: { after: 60 } } } },
-    { level: 1, format: LevelFormat.BULLET, text: "◦", alignment: AlignmentType.LEFT,
+    { level: 1, format: LevelFormat.BULLET, text: (FINAL || WEEK4) ? "-" : "◦", alignment: AlignmentType.LEFT,
       style: { paragraph: { indent: { left: 1080, hanging: 270 }, spacing: { after: 60 } } } },
   ] }] },
   sections: [{

@@ -1,6 +1,6 @@
 # Project Progress
 
-Last updated: 2026-12-22 (Week 3 done, branch week3 pushed to GitHub on 2026-12-22: real dataset, default hash Mixed, 81 tests; fixes after the ChatGPT review; hours and oral practice confirmed by the team; Windows run not verified by Claude).
+Last updated: 2026-12-26 (Week 4 on branch week4: sanitizer evidence fixed, Windows evidence tools ready, hours log ready, final verification and reports done; Windows run and hours pending student action).
 Rules for working on this project: CLAUDE.md.
 
 ## Overall status
@@ -10,7 +10,7 @@ Rules for working on this project: CLAUDE.md.
 - Week 2: technical part done on 2026-12-15 (code, 69 tests, 50,000 + 50,000 experiments, charts, report), confirmed on Windows by Nhan. Nhan added T-NHAN-01 (70 tests), then Luan added T-LUAN-01 (71 tests, 71/71 PASS on Windows and Linux). Other student-owned Week 2 items are open (see below).
 - Week 2: approved by the lecturer (tag week2, commit 5075d5d on GitHub main).
 - Week 3: technical part done on 2026-12-22 on branch week3 (pushed to GitHub by Nhan on 2026-12-22, https://github.com/nguyennhan9854-png/Bloom-Filter/tree/week3): real dataset with a clear source, default hash strategy Mixed, real-data experiments, 81 tests (81/81 PASS on Linux), report. Hours (Nhan about 15 h, Luan about 16 h) and oral practice without notes confirmed by the team; fixes after ChatGPT GPT-6.2's independent review applied and rechecked.
-- Week 4: not started.
+- Week 4 (2026-12-26, branch week4, not pushed): lecturer's Week 3 review answered as far as possible without the students. W4-R01 sanitizer evidence: DONE (results/week4/sanitizer/). W4-R02 Windows log with SHA-256: PENDING STUDENT ACTION (tools and guides ready). W4-R03 time-stamped hours: PENDING STUDENT ACTION (docs/week4/Hours_Log.csv). Final report, Week 4 report, code review, regression, experiment audit, oral and demo material done by AI. Status details: docs/week4/Week4_Progress.md, docs/week4/Final_Quality_Gate.md.
 
 ## Week 1 history
 
